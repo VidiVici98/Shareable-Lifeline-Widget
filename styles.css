@@ -1,0 +1,83 @@
+/* Playfair Display Regular */
+@font-face {
+    font-family: 'Playfair Display';
+    src: url('assets/fonts/PlayfairDisplay-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+/* Playfair Display Italic */
+@font-face {
+    font-family: 'Playfair Display';
+    src: url('assets/fonts/PlayfairDisplay-Italic.ttf') format('trutype');
+    font-weight: 400;
+    font-style: italic;
+}
+
+/* Merriweather Variable (Weight + Optical Size) */
+@font-face {
+    font-family: 'Merriweather VF';
+    src: url('assets/fonts/Merriweather-VariableFont_opsz,wdth,wght.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+}
+
+/* Merriweather Italic */
+@font-face {
+    font-family: 'Merriweather VF';
+    src: url('assets/fonts/Merriweather-Italic-VariableFont_opsz,wdth,wght.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: italic;
+}
+
+#shareable-lifeline-widget {
+    max-width: 360px;
+    margin: 1.5rem auto;
+    padding: 1.5rem;
+    background: white;
+    border: 1px solid var(--color-border);
+    border-radius: var(--border-radius);
+    box-shadow: 0 2px 12px rgba(0, 0 , 0, 0.08);
+    font-family: var(--font-secondary)
+}
+
+#shareable-lifeline-widget h2 {
+    font-family: var(--font-primary);
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+    color: var(--color-accent);
+}
+
+#shareable-lifeline-widget a {
+    text-decoration: none;
+    color: var(--color-accent);
+    font-weight: 500;
+    transition: color 0.2s ease;
+}
+
+#shareable-lifeline-widget a:hover, #shareable-lifeline-widget a:focus {
+    color: var(--color-hover);
+    text-decoration: underline;
+}
+
+.tooltip {
+    position: relative;
+    cursor: help;
+}
+
+.tooltip::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 125%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #222;
+    color: white;
+    padding: 0.4rem 0.6rem;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+}
