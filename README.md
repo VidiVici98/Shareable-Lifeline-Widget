@@ -23,13 +23,13 @@ It empowers site owners to offer meaningful help without requiring a redesign or
 
 | File Name                 | Description                                                                |
 |---------------------------|----------------------------------------------------------------------------|
-| `lifeline.core`           | Shared HTML snippets and link definitions (imported by other components)   |
+| `lifeline-core.html`      | Shared HTML snippets and link definitions (imported by other components)   |
 | `lifeline-banner.html`    | Full-width top or bottom banner with lifeline messaging                    |
 | `lifeline-footer.html`    | Discreet footer strip with support links                                   |
 | `lifeline-float.html`     | Floating action button anchored to page corner (expandable)                |
 | `lifeline-modal.html`     | Standalone emergency overlay for urgent access                             |
 | `lifeline-nav-item.html`  | Single link element meant for navbars or dropdowns                         |
-| `lifeline-demo.html`      | Demo page showcasing all available components                              |
+| `demo.html`               | Demo page showcasing all available components                              |
 
 > Components may reference shared fonts, styles, or icon assets located in `/assets/`
 
@@ -39,21 +39,26 @@ It empowers site owners to offer meaningful help without requiring a redesign or
 
 ```
 shareable-lifeline-widget/ 
-│ ├── assets/ 
-| │ ├── fonts/ → Custom font files (if used) 
-│ | └── images/ → Icons, logos, and graphics 
-│ ├── components/ → Individual component files (.html) 
-│ | ├── lifeline-banner.html 
-│ | ├── lifeline-footer.html 
-│ | ├── lifeline-float.html 
-│ | ├── lifeline-modal.html 
-│ | ├── lifeline-nav-item.html 
-│ | ├── lifeline.core → Shared links/data used by multiple components 
-│ | └── ... 
-├── styles.css → Shared styles 
-├── demo.html → General index or demo 
-├── README.md → This file 
-└── LICENSE.txt → Project license
+   ├── assets/ 
+   │   ├──── fonts/
+   |   └──── images/
+   |
+   ├── widget/
+   |   ├──── lifeline-banner.html 
+   |   ├──── lifeline-footer.html 
+   |   ├──── lifeline-float.html 
+   |   ├──── lifeline-modal.html 
+   |   ├──── lifeline-nav-item.html 
+   |   ├──── lifeline-core.html
+   |   └──── styles.css
+   |
+   ├── demo/
+   |   ├──── demo-assets/ 
+   |   ├──── demo.html
+   |   └──── demo-README.md
+   |
+   ├── README.md
+   └── LICENSE.txt
 ```
 
 ---
@@ -88,6 +93,7 @@ Customize as Needed
 [x] Establish file structure  
 [x] Define initial components  
 [x] Write README scaffold  
+[ ] Skeletonize and safety check demo page
 [ ] Build each component with lifeline.core imports  
 [ ] Add accessibility pass  
 [ ] Finish user documentation  
