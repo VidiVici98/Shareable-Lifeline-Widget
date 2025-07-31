@@ -1,25 +1,37 @@
 # Shareable Lifeline Widget
+<br><br>
 
-> **“If one person finds hope through a single click, then we’ve done something right.”**
+>     “If even one person finds a reason to keep fighting, our efforts weren't in vain.”
 
-## 🔍 Purpose
+<br><br>
+
+[Mission & Philosophy](#mission--philosophy) | [Included Components](#included-components) | [Installation](#installation) | [Styles & Customization](#styles--customization) | [File Structure](#file-structure) | [Road Map](#roadmap) | [Contributions/Feedback](#contributing--feedback) | [Licensing & Attribution](#licensing--attribution)
+
+<br><br>
+
+## Mission & Philosophy
 
 The Shareable Lifeline Widget is a modular HTML/CSS toolkit designed to embed suicide prevention and mental health lifelines into websites — cleanly, unobtrusively, and accessibly.
 
 It empowers site owners to offer meaningful help without requiring a redesign or major tech overhead.
 
----
-
-## 🧠 Design Philosophy
-
-- ⚡ **Drop-In Simple** — No JavaScript dependencies, just copy/paste HTML and CSS
-- 🎨 **Non-Intrusive** — Integrates with any brand without hijacking style
+- ⚡ **Drop-In Implementation** — No JavaScript dependencies, just copy/paste HTML and CSS
+- 🎨 **Non-Intrusive** — Integrates with existing sites without hijacking style or branding
 - ♿ **Accessible** — Screen-reader friendly, keyboard-navigable, and mobile responsive
 - 🧱 **Modular** — Use one component or the full set — it all plays nicely
+- **Privacy-Oriented** — No trackers, referrals, or monitoring
 
----
+<br>
 
-## 🧩 Component List
+### *Intended Use Case*
+
+- Firearm retailer, manufacturer, or training websites
+- Online veteran and mental health communities
+- 
+
+<br><br>
+
+## Included Components
 
 | File Name                 | Description                                                                |
 |---------------------------|----------------------------------------------------------------------------|
@@ -31,17 +43,53 @@ It empowers site owners to offer meaningful help without requiring a redesign or
 | `lifeline-nav-item.html`  | Single link element meant for navbars or dropdowns                         |
 | `demo.html`               | Demo page showcasing all available components                              |
 
-> Components may reference shared fonts, styles, or icon assets located in `/assets/`
+>     Components may reference shared fonts, styles, or icon assets located in `/assets/`
 
----
+<br><br>
 
-## 📁 File Structure
+## Installation
+
+The goal is for this widget is to be easily added to existing webpages, without build tools or complex set up. This will likely be facilitated via a simple `<script>` tag or embed, though we are still too early in the widget's development process to say for certain what methods we will be offering out of the box.
+
+Ideally, even a novice web admin should be able to add the desired components without much difficulty and with as few outside dependancies as possible, if any.
+
+<br>
+
+### *Compatability & Dependencies*
+While it wouldn't be feasible to test every browser for compatability, we did ensure that the widget was operational on the following without major formatting or interactivety issues:
+
+|     Browser               |    Version       |   Conflicts / Notes |  
+|---------------------------|------------------|---------------------|  
+| FireFox                   |                  |                     |
+| Google Chrome             |                  |                     |
+| Safari                    |                  |                     |
+| Opera                     |                  |                     |
+| Internet Explorer         |                  |                     |
+
+<br><br>
+
+##  Styles & Customization
+
+This widget is designed to avoid global CSS conflicts by scoping all styles to internal containers.
+
+- `styles/shareable-lifeline.css`: Global styles for typography, layout, and accessibility
+- `assets/fonts`: Font files (optional)
+- `assets/images`: Icons, illustrations, or visual support
+
+**Customize as Needed**
+> Edit text, icons, or links — it’s yours to adapt.
+
+<br><br>
+
+## File Structure
+<details><summary>Click to Show Folder Organization</summary>
 
 ```
 shareable-lifeline-widget/ 
    ├── assets/ 
    │   ├──── fonts/
-   |   └──── images/
+   |   ├──── images/
+   |   └──── styles/
    |
    ├── widget/
    |   ├──── lifeline-banner.html 
@@ -49,10 +97,10 @@ shareable-lifeline-widget/
    |   ├──── lifeline-float.html 
    |   ├──── lifeline-modal.html 
    |   ├──── lifeline-nav-item.html 
-   |   ├──── lifeline-core.html
-   |   └──── styles.css
+   |   └──── lifeline-core.html
+
    |
-   ├── demo/
+   ├── demo/ **Non-Production/Demo Only**
    |   ├──── demo-assets/ 
    |   ├──── demo.html
    |   └──── demo-README.md
@@ -60,57 +108,30 @@ shareable-lifeline-widget/
    ├── README.md
    └── LICENSE.txt
 ```
+</details>
 
----
+<br><br>
 
-## 📦 Dependencies
+## Roadmap
+      [x] Establish file structure  
+      [x] Define initial components  
+      [x] Write README scaffold  
+      [-] Skeletonize and sanitize demo page  
+      [-] Build each component with lifeline-core imports  
+      [-] Finish customization and installation instructions  
+      [-] Compatability testing  
+      [-] Optional alternate styles (i.e. dark mode)  
+      [-] Optional JS support (if needed later)  
 
-- `styles.css`: Global styles for typography, layout, and accessibility
-- `assets/fonts`: Font files (optional)
-- `assets/images`: Icons, illustrations, or visual support
+<br><br>
 
----
+## Contributing / Feedback
+This project is not actively maintained nor accepting outside contributions, though you are free to adapt the work as you see fit. For feedback, you're welcome to [contact the original developer.](mailto:instructorhickman@modernwarriorschool.com)
 
-## 🧪 Getting Started
+<br><br>
 
-1. **Choose a Component**  
-   Pick what fits your site best: banner, footer, float, etc.
-
-2. **Copy and Paste the Snippet**  
-   Place it in your site’s HTML where appropriate.
-
-3. **Link the CSS**  
-   Add this line to your site’s `<head>`:
-   ```html
-   <link rel="stylesheet" href="/path/to/styles.css">
-
-Customize as Needed
- Edit text, icons, or links — it’s yours to adapt.
-
----
-
-## 📌 Roadmap
-[x] Establish file structure  
-[x] Define initial components  
-[x] Write README scaffold  
-[ ] Skeletonize and safety check demo page
-[ ] Build each component with lifeline.core imports  
-[ ] Add accessibility pass  
-[ ] Finish user documentation  
-[ ] Optional JS support (if needed later)  
-
----
-
-## 💬 Contributing / Feedback
-This toolkit is a work-in-progress. If you have feedback, use ideas from it, or want to adapt it for a community or mission — go for it. Just let us know what you create.
-
----
-
-## © License
+## Licensing & Attribution
 Creative Commons CC0 1.0 Universal  
 (Public Domain Dedication)
 
 To the extent possible under law, the creator of this work has waived all copyright and related or neighboring rights to this work. You can copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission.
-
----
-
