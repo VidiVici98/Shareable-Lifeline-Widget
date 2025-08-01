@@ -1,30 +1,31 @@
 # Shareable Lifeline Widget
-![CC0](https://img.shields.io/badge/license-CC0-lightgrey)  ![No JS Required](https://img.shields.io/badge/JS-required--no-brightgreen)  ![Made for Firearms Community](https://img.shields.io/badge/focus-2A%20Community-blue)
-<br><br>
-
->     “If even one person finds a reason to keep fighting, our efforts were well spent.”
+![CC0](https://img.shields.io/badge/license-CC0-lightgrey)  ![No JS Required](https://img.shields.io/badge/JS-required--no-brightgreen)
 
 <br>
 
-├─ [Mission & Philosophy](#mission--philosophy) ─┤├─ [Included Components](#included-components) ─┤├─ [Installation](#installation) ─┤├─ [Styles & Customization](#styles--customization) ─┤├─ [File Structure](#file-structure) ─┤├─ [Road Map](#roadmap) ─┤├─ [Contributions/Feedback](#contributing--feedback) ─┤├─ [Licensing & Attribution](#licensing--attribution) ─┤
+├─ [**Mission**](#mission--intent) ─┤├─ [**Components**](#included-components) ─┤├─ [**Quick Start**](#installation) ─┤├─ [**Customization**](#styles--customization) ─┤├─ [**File Structure**](#file-structure) ─┤├─ [**Contributions & Feedback**](#contributing--feedback) ─┤├─ [**Licensing & Attribution**](#licensing--attribution) ─┤
 
 <br>
 
-## Mission & Philosophy
+## Mission & Intent
 
-We built the Shareable Lifeline Widget because asking for help is hard-and getting it shouldn't be. This toolkit makes it effortless for firearm retailers, instructors, veterans' groups, and gun community websites to offer suicide prevention resources in a way that's unobtrusive, respectful and instantly accessible-with zero judgment, zero tracking, and zero maintenance.
+We built the **Shareable Lifeline Widget** because asking for help is hard-and getting it shouldn't be. This toolkit makes it effortless for firearm retailers, instructors, veterans' groups, and gun community websites to offer suicide prevention resources in a way that's unobtrusive, respectful and instantly accessible-with **Zero Judgment**, **Zero Tracking**, and **Zero Maintenance**.
 
 It lives in the background of your site, never stealing attention, but only a click away when it matters most.
 
-The Shareable Lifeline Widget is a modular HTML/CSS toolkit designed to seamlessly embed suicide prevention and mental health resources into existing websites without the need for a total overhaul. We did the heavy lifting, so all you have to do is copy over the code.
+The **Shareable Lifeline Widget** is a modular <abbr title="HyperText Markup Language">HTML</abbr> / <abbr title="Cascading Style Sheets">CSS</abbr> toolkit designed to seamlessly embed suicide prevention and mental health resources into existing websites without the need for a total overhaul. We did the heavy lifting, so all you have to do is copy over the code.
 
 The Second Amendment community has always taken pride in protecting those in need and serving our communities; this is just another way we continue to honor that commitment.
 
-   - **Drop-In Implementation** — No JavaScript required, just copy/paste HTML and CSS
-   - **Seamless Integration** — Integrates with existing sites without hijacking style or branding
-   - **Accessible, Always** — Screen-reader friendly, keyboard-navigable, and mobile responsive
-   - **Lightweight & Modular** — Use one component or the full set — it all plays nicely
-   - **Privacy-Oriented** — No trackers, referrals, or monitoring
+   - **Drop-In Implementation** ── No JavaScript required, just copy/paste HTML and CSS
+
+   - **Seamless Integration** ── Integrates with existing sites without hijacking style or branding
+
+   - **Accessible, Always** ── Screen-reader friendly, keyboard-navigable, and mobile responsive
+
+   - **Lightweight & Modular** ── Use one component or the full set — it all plays nicely
+
+   - **Privacy-Oriented** ── No trackers, referrals, or monitoring ─ shared-device-safe
 
 <br>
 
@@ -32,6 +33,8 @@ The Second Amendment community has always taken pride in protecting those in nee
 
    - Firearm retailer, manufacturer, or training websites
    - Online veteran and mental health communities
+
+[*Return to Top*](#shareable-lifeline-widget)
 
 <br><br>
 
@@ -41,15 +44,24 @@ To better meet the needs of host sites, our widget is modular, allowing one to i
 
 <br>
 
-<details><summary><strong>lifeline-core.html</strong> ────── <em>Shared HTML snippets and link definitions (imported by other components)</em></summary>
+<details><summary><strong><code>lifeline-core.html</code></strong> ────── <em>Shared HTML snippets and link definitions (imported by other components)</em></summary>
+<br>
 <table>
 <tr>
-<td style="width: 40%; vertical-align: top;">
-<img src="assets/images/previews/coming-soon.jpeg" alt="Alt Text" width="75%">
+<td style="width: 50%; vertical-align: top;">
+<strong>Mental Health Support</strong><br>
+<ul><li>988 Hotline</li>
+<li>Poison Control</li>
+<li>Veterans Crisis Line</li></ul>
 </td>
-<td style="width: 60%; vertical-align: middle;">
-<strong>Title</strong><br>
-<p>Sample Text</p>
+<td style="width: 50%; vertical-align: middle;">
+<strong>Domestic Violence Resources</strong><br>
+<ul><li>thehotline.org</li></ul>
+</td>
+</tr>
+<tr><td style="width: 50%; vertical-align: top;"><strong>Shared Computer Safe</strong>
+<ul><li>No Tracking or Data Collection</li>
+<li>Discrete With Panic Controls</li></ul>
 </td>
 </tr>
 </table>
@@ -57,7 +69,7 @@ To better meet the needs of host sites, our widget is modular, allowing one to i
 
 <br>
 
-<details><summary><strong>lifeline-banner.html</strong> ──── <em>Full-width top or bottom banner with lifeline messaging</em></summary>
+<details><summary><strong><code>lifeline-banner.html</code></strong> ──── <em>Full-width top or bottom banner with lifeline messaging</em></summary>
 <table>
 <tr>
 <td style="width: 40%; vertical-align: top;">
@@ -65,16 +77,17 @@ To better meet the needs of host sites, our widget is modular, allowing one to i
 </td>
 <td style="width: 60%; vertical-align: middle;">
 <strong>Primary Use Case</strong><br>
-<p>Ideal for high-visibilityplacement on pages aiming to make a strong, proactive statement about mental health support without disrupting the browsing flow</p>
+<ul><li>Ideal for high-visibilityplacement on pages aiming to make a strong, proactive statement about mental health support without disrupting the browsing flow</li></ul>
 <br>
 <strong>Implementation</strong>
-<p>Insert at the top or bottom of the <code>&lt;body&gt;</code> tag (can be fixed position or sticky)</p>
+<ul><li>Insert at the top or bottom of the <code>&lt;body&gt;</code> tag (can be fixed position or sticky)</li></ul>
 <br>
 <strong>Dependencies</strong>
-<p>lifeline-core.html (optional: /assets/)</p>
+<ul><li>lifeline-core.html</li>
+<li>assets/ (optional)</li></ul>
 <br>
 <strong>Notes</strong>
-<p>Avoid stacking with other banners for a clean presentation</p>
+<ul><li>Avoid stacking with other banners for a clean presentation</li></ul>
 </td>
 </tr>
 </table>
@@ -82,7 +95,7 @@ To better meet the needs of host sites, our widget is modular, allowing one to i
 
 <br>
 
-<details><summary><strong>lifeline-footer.html</strong> ───── <em>Discreet footer strip with support links</em></summary>
+<details><summary><strong><code>lifeline-footer.html</code></strong> ───── <em>Discreet footer strip with support links</em></summary>
 <table>
 <tr>
 <td style="width: 40%; vertical-align: top;">
@@ -90,16 +103,17 @@ To better meet the needs of host sites, our widget is modular, allowing one to i
 </td>
 <td style="width: 60%; vertical-align: middle;">
 <strong>Primary Use Case</strong><br>
-<p>Best for subtle, always-present support links. Non-intrusive and low-profile, yet always accessible. Great for "quiet support" without changing site layout</p>
+<ul><li>Best for subtle, always-present support links. Non-intrusive and low-profile, yet always accessible. Great for "quiet support" without changing site layout</li></ul>
 <br>
 <strong>Implementation</strong><br>
-<p>Place before the site's closing <code>&lt;/footer&gt;</code> or just before <code>&lt;/body&gt;</code></p>
+<ul><li>Place before the site's closing <code>&lt;/footer&gt;</code> or just before <code>&lt;/body&gt;</code></li></ul>
 <br>
 <strong>Dependencies</strong><br>
-<p>lifeline-core.html (optional: /assets/)</p>
+<ul><li>lifeline-core.html</li>
+<li>assets/ (optional)</li></ul>
 <br>
 <strong>Notes</strong><br>
-<p>Coexists with native footers and scales well on mobile</p>
+<ul><li>Coexists with native footers and scales well on mobile</li></ul>
 </td>
 </tr>
 </table>
@@ -107,7 +121,61 @@ To better meet the needs of host sites, our widget is modular, allowing one to i
 
 <br>
 
-<details><summary><strong>lifeline-float.html</strong> ────── <em>Floating action button anchored to page corner (expandable)</em></summary>
+<details><summary><strong><code>lifeline-float.html</code></strong> ────── <em>Floating action button anchored to page corner (expandable)</em></summary>
+<table>
+<tr>
+<td style="width: 40%; vertical-align: top;">
+<img src="assets/images/previews/coming-soon.jpeg" alt="Alt Text" width="75%">
+</td>
+<td style="width: 60%; vertical-align: middle;">
+<strong>Primary Use Case</strong><br>
+<ul><li>Floating utility bubble for quick, intuative access on mobile-oriented layouts</li></ul>
+<br>
+<strong>Implementation</strong><br>
+<ul><li>Drop in near bottom of <code>&lt;body&gt;</code></li>
+<li>Will float in the bottom-right corner by default</li></ul>
+<br>
+<strong>Dependencies</strong><br>
+<ul><li>lifeline-core.html</li>
+<li>assets/ (optional)</li></ul>
+<br>
+<strong>Notes</strong><br>
+<ul><li>May need position tuning if there are existing live chat widgets on the page</li></ul>
+</td>
+</tr>
+</table>
+</details>
+
+<br>
+
+<details><summary><strong><code>lifeline-modal.html</code></strong> ────── <em>Standalone emergency overlay for urgent access</em></summary>
+<table>
+<tr>
+<td style="width: 40%; vertical-align: top;">
+<img src="assets/images/previews/coming-soon.jpeg" alt="Alt Text" width="75%">
+</td>
+<td style="width: 60%; vertical-align: middle;">
+<strong>Primary Use Case</strong><br>
+<ul><li>Emergency overlays or "panic-button" style messages; great for sites that routinely respond to ongoing crisis or onboarding</li></ul>
+<br>
+<strong>Implementation</strong><br>
+<ul><li>Insert anywhere into the page <code>&lt;body&gt;</code></li></ul>
+<br>
+<strong>Dependencies</strong><br>
+<ul><li>lifeline-core.html</li>
+<li>assets/ (optional)</li>
+<li>JS trigger (optional)</li></ul>
+<br>
+<strong>Notes</strong><br>
+<ul><li>Can launch on page load or after user action</li></ul>
+</td>
+</tr>
+</table>
+</details>
+
+<br>
+
+<details><summary><strong><code>lifeline-nav-item.html</code></strong> ─── <em>Single link element meant for navbars or dropdowns</em></summary>
 <table>
 <tr>
 <td style="width: 40%; vertical-align: top;">
@@ -132,7 +200,7 @@ To better meet the needs of host sites, our widget is modular, allowing one to i
 
 <br>
 
-<details><summary><strong>lifeline-modal.html</strong> ───── <em>Standalone emergency overlay for urgent access</em></summary>
+<details><summary><strong><code>demo.html</code></strong> ────────────── <em>Preview page showcasing all available components in context</em></summary>
 <table>
 <tr>
 <td style="width: 40%; vertical-align: top;">
@@ -157,57 +225,9 @@ To better meet the needs of host sites, our widget is modular, allowing one to i
 
 <br>
 
-<details><summary><strong>lifeline-nav-item.html</strong> ─── <em>Single link element meant for navbars or dropdowns</em></summary>
-<table>
-<tr>
-<td style="width: 40%; vertical-align: top;">
-<img src="assets/images/previews/coming-soon.jpeg" alt="Alt Text" width="75%">
-</td>
-<td style="width: 60%; vertical-align: middle;">
-<strong>Primary Use Case</strong><br>
-<p>sample</p>
-<br>
-<strong>Implementation</strong><br>
-<p>sample</p>
-<br>
-<strong>Dependencies</strong><br>
-<p>sample</p>
-<br>
-<strong>Notes</strong><br>
-<p>sample</p>
-</td>
-</tr>
-</table>
-</details>
+>     Components may reference shared fonts, styles, or icon assets located in the assets/ folder
 
-<br>
-
-<details><summary><strong>demo.html</strong> ────────── <em>Preview page showcasing all available components in context</em></summary>
-<table>
-<tr>
-<td style="width: 40%; vertical-align: top;">
-<img src="assets/images/previews/coming-soon.jpeg" alt="Alt Text" width="75%">
-</td>
-<td style="width: 60%; vertical-align: middle;">
-<strong>Primary Use Case</strong><br>
-<p>sample</p>
-<br>
-<strong>Implementation</strong><br>
-<p>sample</p>
-<br>
-<strong>Dependencies</strong><br>
-<p>sample</p>
-<br>
-<strong>Notes</strong><br>
-<p>sample</p>
-</td>
-</tr>
-</table>
-</details>
-
-<br>
-
->     Components may reference shared fonts, styles, or icon assets located in `/assets/`
+[*Return to Top*](#shareable-lifeline-widget)
 
 <br><br>
 
@@ -221,7 +241,7 @@ Ideally, even a novice web admin should be able to add the desired components wi
 
 - **Inspecting The Demo**
 
-To give a better idea of how the Shareable Lifeline Widget looks and behaves than screenshots alone, demo.html is an offline/local mock webpage featuring the various widget components. To view it, simply download the repository and open demo/demo.html in any browser or HTML viewer. This page is **NOT** intended to be used on your live site, but solely exists to preview the tools in context.
+To give a better idea of how the **Shareable Lifeline Widget** looks and behaves than screenshots alone, <code>demo.html</code> is an offline/local mock webpage featuring the various widget components. To view it, simply download the repository and open <code>demo/demo.html</code> in any browser or HTML viewer. This page is **NOT** intended to be used on your live site, but solely exists to preview the tools in context.
 
 <br>
 
@@ -239,19 +259,27 @@ To make adoption and accessibility as easy as possible without being too bare bo
 
 >    *Unless otherwise noted, both desktop and mobile platforms were evaluated.* 
 
+[*Return to Top*](#shareable-lifeline-widget)
+
 <br><br>
 
 ##  Styles & Customization
 
 This widget is designed to avoid global CSS conflicts by scoping all styles to internal containers.
 
-- `assets/styles/`: Styles for typography, layout, and accessibility
-- `assets/fonts/`: Font files (optional)
-- `assets/images/`: Icons, illustrations, or visual support
+|                    |                                                 |
+|--------------------|--------------------------------------------------
+| `assets/styles/`   | Styles for typography, layout, and accessibility
+| `assets/fonts/`    | Font files (optional)
+| `assets/images/`   | Icons, illustrations, or visual support
 
-**Customize as Needed**  
+<br>
+
+- **Customize as Needed** 
 
 In addition to the default nuetral stylization, we made this widget as intuative as possible to adapt to your brand's existing look and feel.
+
+[*Return to Top*](#shareable-lifeline-widget)
 
 <br><br>
 
@@ -259,30 +287,34 @@ In addition to the default nuetral stylization, we made this widget as intuative
 <details><summary>Click to Show Folder Organization</summary>
 
 ```
-shareable-lifeline-widget/ 
-   ├── assets/ 
-   │   ├──── fonts/
-   |   ├──── images/
-   |   |   ├──── previews
-   |   └──── styles/
+📂 shareable-lifeline-widget/ 
+   ├── 📂 assets/ 
+   │   ├──── 📂 fonts/
+   |   ├──── 📂 images/
+   |   |   ├──── 📂 previews/
+   |   └──── 📂 styles/
    |
-   ├── widget/
-   |   ├──── lifeline-banner.html 
-   |   ├──── lifeline-footer.html 
-   |   ├──── lifeline-float.html 
-   |   ├──── lifeline-modal.html 
-   |   ├──── lifeline-nav-item.html 
-   |   └──── lifeline-core.html
+   ├── 📂 widget/
+   |   ├──── 📄 lifeline-banner.html 
+   |   ├──── 📄 lifeline-footer.html 
+   |   ├──── 📄 lifeline-float.html 
+   |   ├──── 📄 lifeline-modal.html 
+   |   ├──── 📄 lifeline-nav-item.html 
+   |   └──── 📄 lifeline-core.html
    |
-   ├── demo/
-   |   ├──── demo-assets/ 
-   |   ├──── demo.html
-   |   └──── demo-README.md
+   ├── 📂 demo/
+   |   ├──── 📂 demo-assets/ 
+   |   ├──── 📄 demo.html
+   |   └──── 📄 demo-README.md
    |
-   ├── README.md
-   └── LICENSE.txt
+   ├── 📄 README.md
+   └── 📄 LICENSE.txt
 ```
 </details>
+
+<br>
+
+[*Return to Top*](#shareable-lifeline-widget)
 
 <br><br>
 
@@ -298,14 +330,22 @@ shareable-lifeline-widget/
       [-] Optional alternate styles (i.e. dark mode)  
       [-] Optional JS support (if needed later)  
 
+[*Return to Top*](#shareable-lifeline-widget)
+
 <br><br>
 
-## Contributing / Feedback
-This project is not actively maintained nor accepting outside contributions, though you are free to adapt the work as you see fit. For feedback, you're welcome to [contact the original developer.](mailto:instructorhickman@modernwarriorschool.com)
+## Contributing & Feedback
+This project is not actively maintained nor accepting outside contributions, though you are free to adapt the work as you see fit. For feedback, questions or concerns, you're welcome to [contact the original developer.](mailto:instructorhickman@modernwarriorschool.com)
+
+[*Return to Top*](#shareable-lifeline-widget)
 
 <br><br>
 
 ## Licensing & Attribution
-- *Creative Commons CC0 1.0 Universal (Public Domain Dedication)*
+*Creative Commons CC0 1.0 Universal (Public Domain Dedication)*
+
+<br>
 
 >     To the extent possible under law, the creator of this work has waived all copyright and related or neighboring rights to this work. You can copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission.
+
+[*Return to Top*](#shareable-lifeline-widget)
