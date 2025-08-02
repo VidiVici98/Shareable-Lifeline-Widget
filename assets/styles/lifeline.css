@@ -1,3 +1,89 @@
+/* Global Scope Reset For Widget Only */
+[class^="lifeline-"], [class*="lifeline-"] {
+    box-sizing:border-box;
+    font-family: Playfair Display;
+    margin: 0;
+    padding: 0;
+}
+
+
+/*====================================================
+ Lifeline Banner 
+ ====================================================*/
+
+.lifeline-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding:1rem;
+    background-color: #f2f2f2;
+    color: #111;
+    border-radius: 6px;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+/* Visual / Image Container */
+.lifeline-banner-visual {
+    flex: 0 0 100px;
+    height: 100px;
+    background-color: #ccc;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Text Content */
+.lifeline-banner-content {
+    flex: 1 1 auto;
+    min-width: 200px;
+}
+
+/* Call-to-Action Buttons */
+.lifeline-banner-cta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.lifeline-banner-cta a {
+    display: inline-block;
+    text-align: center;
+    padding: 0.75rem 1 rem;
+    text-decoration: none;
+    background-color: #007BFF;
+    color: white;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.lifeline-banner-cta a:hover {
+    background-color: #0056b3;
+}
+
+/* Responsive: Mobile First */
+@media (min-width: 600px) {
+    .lifeline-banner {
+        flex-wrap: nowrap;
+    }
+
+    .lifeline-banner-cta {
+        flex-direction: row;
+        justify-content: flex-start;
+    }
+
+    .lifeline-banner-cta a {
+        flex: 1;
+    }
+}
+
+
+
+/*====================================================
+Widget Fonts
+====================================================*/
+
+
 /* Playfair Display Regular */
 @font-face {
     font-family: 'Playfair Display';
