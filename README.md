@@ -1,9 +1,6 @@
+<br><br><br>
 # Shareable Lifeline Widget
 ![CC0](https://img.shields.io/badge/license-CC0-lightgrey)  ![No JS Required](https://img.shields.io/badge/JS-required--no-brightgreen)
-
-<br>
-
-├─ [**Mission**](#mission--intent) ─┤├─ [**Components**](#included-components) ─┤├─ [**Quick Start**](#installation) ─┤├─ [**Customization**](#styles--customization) ─┤├─ [**File Structure**](#file-structure) ─┤├─ [**Contributions & Feedback**](#contributing--feedback) ─┤├─ [**Licensing & Attribution**](#licensing--attribution) ─┤
 
 <br>
 
@@ -27,18 +24,11 @@ The Second Amendment community has always taken pride in protecting those in nee
 
    - **Privacy-Oriented** ── No trackers, referrals, or monitoring ─ shared-device-safe
 
-<br>
-
-**Who's This For?**  
-
-   - Firearm retailer, manufacturer, or training websites
-   - Online veteran and mental health communities
-
 [*Return to Top*](#shareable-lifeline-widget)
 
 <br><br>
 
-## Included Components
+## Modular Components
 
 To better meet the needs of host sites, our widget is modular, allowing one to include only the components that best fit thier needs without unessecarry clutter. For more information and screenshots for each component, click on the dropdowns below:
 
@@ -183,16 +173,17 @@ To better meet the needs of host sites, our widget is modular, allowing one to i
 </td>
 <td style="width: 60%; vertical-align: middle;">
 <strong>Primary Use Case</strong><br>
-<p>sample</p>
+<ul><li>Designed to integrate with existing site navigation for those who want to quietly normalize access to support</li></ul>
 <br>
 <strong>Implementation</strong><br>
-<p>sample</p>
+<ul><li>Insert into existing menu navigation structure</li></ul>
 <br>
 <strong>Dependencies</strong><br>
-<p>sample</p>
+<ul><li>lifeline-core.html</li>
+<li>assets/ (optional)</li></ul>
 <br>
 <strong>Notes</strong><br>
-<p>sample</p>
+<ul><li>Adopts existing navigation styles by default</li></ul>
 </td>
 </tr>
 </table>
@@ -208,16 +199,16 @@ To better meet the needs of host sites, our widget is modular, allowing one to i
 </td>
 <td style="width: 60%; vertical-align: middle;">
 <strong>Primary Use Case</strong><br>
-<p>sample</p>
+<ul><li>Preview the appearance and functionality of each widget component in a controlled, neutral environment.</li></ul>
 <br>
 <strong>Implementation</strong><br>
-<p>sample</p>
+<ul><li>load file directly in browser or HTML previewer. Not for production use.</li></ul>
 <br>
 <strong>Dependencies</strong><br>
-<p>sample</p>
+<ul><li>All components and shared assets must be present and referenced correctly</li></ul>
 <br>
 <strong>Notes</strong><br>
-<p>sample</p>
+<ul><li>Screenshots can also be found in the <code>&lt;assets/previews&gt;<code> folder</li></ul>
 </td>
 </tr>
 </table>
@@ -225,7 +216,7 @@ To better meet the needs of host sites, our widget is modular, allowing one to i
 
 <br>
 
->     Components may reference shared fonts, styles, or icon assets located in the assets/ folder
+**Note:** Components may reference shared fonts, styles, or icon assets located in the <code>assets/</code> folder
 
 [*Return to Top*](#shareable-lifeline-widget)
 
@@ -233,15 +224,13 @@ To better meet the needs of host sites, our widget is modular, allowing one to i
 
 ## Installation
 
-The goal is for this widget is to be easily added to existing webpages, without build tools or complex set up. This will likely be facilitated via a simple `<script>` tag or embed, though we are still too early in the widget's development process to say for certain what methods we will be offering out of the box.
-
-Ideally, even a novice web admin should be able to add the desired components without much difficulty and with as few outside dependancies as possible, if any.
+The goal is for this widget is to be easily added to existing webpages, without build tools or complex set up. This will likely be facilitated via a simple `<script>` tag or embed, though we are still too early in the widget's development process to say for certain what methods we will be offering out of the box. Ideally, even a novice web admin should be able to add the desired components without much difficulty and with as few outside dependancies as possible, if any.
 
 <br>
 
 - **Inspecting The Demo**
 
-To give a better idea of how the **Shareable Lifeline Widget** looks and behaves than screenshots alone, <code>demo.html</code> is an offline/local mock webpage featuring the various widget components. To view it, simply download the repository and open <code>demo/demo.html</code> in any browser or HTML viewer. This page is **NOT** intended to be used on your live site, but solely exists to preview the tools in context.
+To give a better idea of how the **Shareable Lifeline Widget** looks and behaves than screenshots alone, <code>demo.html</code> is an offline / local mock webpage featuring the various widget components. To view it, simply download the repository and open <code>demo/demo.html</code> in any browser or HTML viewer. This page is **NOT** intended to be used on your live site, but solely exists to preview the tools in context.
 
 <br>
 
@@ -257,7 +246,7 @@ To make adoption and accessibility as easy as possible without being too bare bo
 | Opera                     |                  |                     |
 | Internet Explorer         |                  |                     |
 
->    *Unless otherwise noted, both desktop and mobile platforms were evaluated.* 
+<pre><em>Unless otherwise noted, both desktop and mobile platforms were evaluated.</em></pre>
 
 [*Return to Top*](#shareable-lifeline-widget)
 
@@ -267,23 +256,38 @@ To make adoption and accessibility as easy as possible without being too bare bo
 
 This widget is designed to avoid global CSS conflicts by scoping all styles to internal containers.
 
-|                    |                                                 |
-|--------------------|--------------------------------------------------
-| `assets/styles/`   | Styles for typography, layout, and accessibility
-| `assets/fonts/`    | Font files (optional)
-| `assets/images/`   | Icons, illustrations, or visual support
+<details><summary><strong>Default Style Attributes</strong></summary>
+
+- `assets/styles/`
+   - Styles for typography, layout, and accessibility
+
+- `assets/fonts/`
+
+- `assets/images/`
+   - Icons, illustrations, or visual support
+
+</details>
 
 <br>
 
-- **Customize as Needed** 
+<details><summary><strong>Customize Style Sheets Manually</strong></summary>
 
-In addition to the default nuetral stylization, we made this widget as intuative as possible to adapt to your brand's existing look and feel.
+In addition to the default neutral stylization, we made this widget as intuative as possible to adapt to your brand's existing look and feel.
+
+</details>
+
+<br>
 
 [*Return to Top*](#shareable-lifeline-widget)
 
 <br><br>
 
 ## File Structure
+
+By utilizing a unique, but intuitive naming convention, this repository won't conflict with existing HTML or CSS.
+
+<pre><strong>Important:</strong> If you change the name or locations of files within the repository, the widget may not function properly unless you update the paths defined within the widget files themselves accordingly!</pre>
+
 <details><summary>Click to Show Folder Organization</summary>
 
 ```
@@ -327,6 +331,7 @@ In addition to the default nuetral stylization, we made this widget as intuative
       [-] Skeletonize and sanitize demo page  
       [-] Finish customization and installation instructions  
       [-] Compatability testing  
+      [-] Spell Check README
       [-] Optional alternate styles (i.e. dark mode)  
       [-] Optional JS support (if needed later)  
 
@@ -346,6 +351,6 @@ This project is not actively maintained nor accepting outside contributions, tho
 
 <br>
 
->     To the extent possible under law, the creator of this work has waived all copyright and related or neighboring rights to this work. You can copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission.
+<pre>To the extent possible under law, the creator of this work has waived all copyright and related or neighboring rights to this work. You can copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission.</pre>
 
 [*Return to Top*](#shareable-lifeline-widget)
