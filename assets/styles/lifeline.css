@@ -1,6 +1,6 @@
 /* Global Scope Reset For Widget Only */
 [class^="lifeline-"], [class*="lifeline-"] {
-    box-sizing:border-box;
+    box-sizing: border-box;
     font-family: Playfair Display;
     margin: 0;
     padding: 0;
@@ -10,43 +10,66 @@
 /*====================================================
  Lifeline Banner 
  ====================================================*/
-
 .lifeline-banner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding:1rem;
-    background-color: #f2f2f2;
-    color: #111;
+    background-color: #c0dee7;
     border-radius: 6px;
-    gap: 1rem;
-    flex-wrap: wrap;
+    border-style: groove;
+    border-width: 3px;
+    border-color: #222;
+    align-items: right;
+}
+
+.lifeline-banner .lifeline-banner__inner {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    justify-content: space-between;
+    padding: 1rem;
+    background-color: #c0dee7;
+    color: #111;
+    gap: 1.5rem;
+    flex-wrap: nowrap;
 }
 
 /* Visual / Image Container */
-.lifeline-banner-visual {
-    flex: 0 0 100px;
-    height: 100px;
-    background-color: #ccc;
-    border-radius: 8px;
+.lifeline-banner .lifeline-banner__visual {
+    flex: 0 0 25%;
+    max-width: 151px;
     overflow: hidden;
+    height: 250px;
+    margin-left: 50px;
+    border-radius: 8px;
 }
 
 /* Text Content */
-.lifeline-banner-content {
+.lifeline-banner .lifeline-banner__content {
     flex: 1 1 auto;
     min-width: 200px;
+    margin-left: 50px;
+}
+
+.lifeline-banner .lifeline-banner__title {
+    margin-left: 2.5rem;
+    font-size: 2.5rem;
+    font-style: italic;
+}
+
+.lifeline-banner .lifeline-banner__desc {
+    font-style: italic;
 }
 
 /* Call-to-Action Buttons */
-.lifeline-banner-cta {
+
+.lifeline-banner .lifeline-banner__actions {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
     margin-top: 1rem;
+    width: 30%;
 }
 
-.lifeline-banner-cta a {
+.lifeline-banner .lifeline-banner__actions a {
     display: inline-block;
     text-align: center;
     padding: 0.75rem 1 rem;
@@ -57,11 +80,12 @@
     font-weight: bold;
 }
 
-.lifeline-banner-cta a:hover {
+.lifeline-banner .lifeline-banner__actions a:hover {
     background-color: #0056b3;
 }
 
 /* Responsive: Mobile First */
+/*
 @media (min-width: 600px) {
     .lifeline-banner {
         flex-wrap: nowrap;
@@ -76,7 +100,7 @@
         flex: 1;
     }
 }
-
+*/
 
 
 /*====================================================
@@ -115,6 +139,14 @@ Widget Fonts
     font-weight: 100 900;
     font-style: italic;
 }
+
+
+
+/*====================================================
+lifeline-core (antiquated)
+====================================================*/
+
+
 
 #shareable-lifeline-widget {
     max-width: 360px;
