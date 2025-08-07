@@ -69,7 +69,6 @@ header, nav, section, article, aside, footer, hgroup {
 html, body {
   font-family: 'Montserrat', sans-serif;
   font-weight: 400;
-  background-color: #fff;
   -ms-text-size-adjust: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -107,8 +106,8 @@ global styles
 */
 html,
 body {
-  background: #fff;
-  font-family: 'Montserrat', sans-serif;
+  background: hsl(160, 2%, 75%);
+  font-family: 'Playfair Display', sans-serif;
 }
 
 ::selection {
@@ -166,7 +165,7 @@ header
 */
 
 .background-header {
-  background-color: #fff!important;
+  background-color: #434749!important;
   height: 80px!important;
   position: fixed!important;
   top: 0px;
@@ -1139,10 +1138,11 @@ contact
 
 .contact-page {
   margin: 120px 0px;
+  background-color: #1e1e1e;
 }
 
 .contact-page .inner-content {
-  background-color: #f7f7f7;
+  background-color: #353535;
   border-radius: 7px;
   overflow: hidden;
 }
@@ -1163,7 +1163,7 @@ form#contact input {
   width: 100%;
   height: 46px;
   border-radius: 7px;
-  background-color: transparent;
+  background-color: #d3d3d3;
   border: 1px solid #8d99af;
   outline: none;
   font-size: 15px;
@@ -1214,7 +1214,7 @@ form#contact textarea {
   min-height: 140px;
   height: 140px;
   border-radius: 7px;
-  background-color: transparent;
+  background-color: #d3d3d3;
   border: 1px solid #8d99af;
   outline: none;
   font-size: 15px;
@@ -1512,7 +1512,7 @@ Pre Loader
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: #fff;
+    background-color: #c3c5cc;
     display: -webkit-box;
     display: flex;
     -webkit-box-align: center;

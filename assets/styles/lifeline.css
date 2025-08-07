@@ -177,12 +177,6 @@ lifeline-core (antiquated)
     color: var(--color-hover);
     text-decoration: underline;
 }
-
-.tooltip {
-    position: relative;
-    cursor: help;
-}
-
 .tooltip::after {
     content: attr(data-tooltip);
     position: absolute;
