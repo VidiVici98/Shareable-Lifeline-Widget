@@ -189,7 +189,8 @@ header
 
 .header-area {
   background-color: transparent;
-  border-bottom: 1px solid rgba(250,250,250,0.2);
+  border-bottom: 3px groove rgba(82, 92, 116, 0.35);
+  border-bottom-right-radius: 15px;
   position: fixed;
   top: 0px;
   left: 0px;
@@ -506,7 +507,7 @@ header
 .header-area.header-sticky .nav li a.active {
   color: #8d99af;
 }
-}
+
 
 @media (max-width: 1200px) {
   .header-area .main-nav .nav li {
@@ -1068,20 +1069,25 @@ Footer
 */
 
 footer {
-  border-top: 1px solid #eee;
-  padding-top: 80px;
+  border-top-width: 3px;
+  border-radius: 5px;
+  border-style: groove;
+  border-color: hsl(200, 1%, 50%);  padding-top: 45px;
+  background-image: url(/assets/images/fog.png);
+  background-size: cover;
 }
 
 footer h4 {
   font-size: 20px;
   font-weight: 700;
-  color: #8d99af;
+  color: #f1dd83;
   margin-bottom: 30px;
+  margin-left: 50px;
 }
 
 footer p,
 footer a {
-  color: #2a2a2a;
+  color: #f3e8e7;
 }
 
 footer .logo img {
@@ -1104,7 +1110,7 @@ footer .helpful-links ul li a {
 }
 
 footer .helpful-links ul li a:hover {
-  color: #8d99af;
+  color: #eed772;
   border-bottom: 1px solid #8d99af;
 }
 
@@ -1117,14 +1123,14 @@ footer .contact-us a {
 }
 
 footer .contact-us a:hover {
-  color: #8d99af;
+  color: #eed772;
   border-bottom: 1px solid #8d99af;
 }
 
 footer .sub-footer {
   text-align: center;
-  margin-top: 40px;
-  padding: 40px 0px;
+  margin-top: 20px;
+  padding: 20px 0px;
   border-top: 1px solid #eee;
 }
 
@@ -1274,8 +1280,8 @@ Page Heading
   background-repeat: no-repeat;
   background-position: center center;
   background-size: cover;
-  background-image: url(../images/heading-bg.jpg);
-  padding: 230px 0px 120px 0px;
+  background-image: url(/assets/images/fog.png);
+  padding: 150px 0px 75px 0px;
   position: relative;
   overflow: hidden;
 }
@@ -1768,4 +1774,4 @@ responsive
   .category-post .icon {
     transform: translateX(-22px);
   }
-}}
+}
