@@ -668,7 +668,7 @@ Banner Style
 .main-banner .top-text h6 {
   color: #fff;
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 900;
   text-transform: uppercase;
 }
 
@@ -1072,16 +1072,21 @@ footer {
   border-top-width: 3px;
   border-radius: 5px;
   border-style: groove;
-  border-color: hsl(200, 1%, 50%);  padding-top: 45px;
+  border-color: hsl(200, 1%, 50%);  
+  padding-top: 25px;
   background-image: url(/assets/images/fog.png);
   background-size: cover;
+  border-top: 3px groove #333;
+  border-top-right-radius: 15px;
+  border-top-left-radius: 15px;
 }
+
 
 footer h4 {
   font-size: 20px;
   font-weight: 700;
   color: #f1dd83;
-  margin-bottom: 30px;
+  margin-bottom: 15px;
   margin-left: 50px;
 }
 
@@ -1092,7 +1097,7 @@ footer a {
 
 footer .logo img {
   max-width: 163px;
-  margin-bottom: 30px;
+  margin-bottom: px;
 }
 
 footer .helpful-links {
@@ -1132,8 +1137,11 @@ footer .sub-footer {
   margin-top: 20px;
   padding: 20px 0px;
   border-top: 1px solid #eee;
+  font-style: italic;
 }
-
+footer .sub-footer p {
+  color: #757575;
+}
 
 
 /* 
@@ -1143,40 +1151,48 @@ contact
 */
 
 .contact-page {
-  margin: 120px 0px;
-  background-color: #1e1e1e;
+  margin: 150px 35px;
 }
 
 .contact-page .inner-content {
   background-color: #353535;
   border-radius: 7px;
   overflow: hidden;
+  border: 3px groove #8d99af;
+  box-shadow: 2px 6px 8px #101013;
 }
 
 .contact-page .inner-content #map {
-  margin-bottom: -8px;
   overflow: hidden;
-  border-top-left-radius: 7px;
-  border-bottom-left-radius: 7px;
+  border: 2px groove #111;
+  border-radius: 10px;
+  box-shadow: 2px 4px 6px #1e202cfd;
+
 }
 
 form#contact {
   position: relative;
   margin: 0px 60px 0px 45px;
+  border: 3px groove #151515;
+  border-radius: 15px;
+  padding: 2em;
+  background-color: #20272b;
+  box-shadow: 2px 4px 6px #15141b;
 }
 
 form#contact input {
   width: 100%;
   height: 46px;
-  border-radius: 7px;
-  background-color: #d3d3d3;
-  border: 1px solid #8d99af;
+  border-radius: 5px;
+  background-color: #c5c5c5;
+  border: 2px groove #151515;
   outline: none;
   font-size: 15px;
-  font-weight: 300;
-  color: #8d99af;
+  font-weight: bold;
+  color: #383333;
   padding: 0px 15px;
   margin-bottom: 30px;
+  box-shadow: 1px 2px 5px #050505;
 }
 
 form#contact ul li {
@@ -1207,8 +1223,9 @@ form#contact span {
 }
 
 form#contact input::placeholder {
-  color: #8d99af;
+  color: #505050;
   font-weight: 500;
+  text-shadow: 1px 1px 1px #464343;
 }
 
 form#contact textarea {
@@ -1220,19 +1237,21 @@ form#contact textarea {
   min-height: 140px;
   height: 140px;
   border-radius: 7px;
-  background-color: #d3d3d3;
+  background-color: #c5c5c5;
   border: 1px solid #8d99af;
   outline: none;
   font-size: 15px;
-  font-weight: 300;
-  color: #8d99af;
+  font-weight: 900;
+  color: #383333;
   padding: 15px;
   margin-bottom: 30px;
+  box-shadow: 1px 2px 5px #050505;
 }
 
 form#contact textarea::placeholder {
-  color: #8d99af;
+  color: #505050;
   font-weight: 500;
+  text-shadow: 1px 1px 1px #464343;
 }
 
 form#contact button {
@@ -1281,9 +1300,12 @@ Page Heading
   background-position: center center;
   background-size: cover;
   background-image: url(/assets/images/fog.png);
-  padding: 150px 0px 75px 0px;
+  padding: 125px 0px 30px 0px;
   position: relative;
   overflow: hidden;
+  border-bottom: 3px groove #333;
+  border-bottom-right-radius: 15px;
+  box-shadow: 2px 4px 6px #1e202cfd;
 }
 
 .page-heading .top-text {
@@ -1291,9 +1313,10 @@ Page Heading
 }
 
 .page-heading .top-text h6 {
-  color: #fff;
+  color: #b8aeae;
   font-size: 15px;
-  font-weight: 500;
+  font-weight: 250;
+  text-shadow: 1px 1px 1px #111;
   text-transform: uppercase;
 }
 
@@ -1301,9 +1324,12 @@ Page Heading
   color: #fff;
   line-height: 70px;
   font-size: 45px;
-  font-weight: 800;
+  font-weight: 550;
+  text-shadow: 2px 2px 1px #111;
+  font-style: italic;
   text-transform: capitalize;
   margin-top: 15px;
+  margin-left: 25px;
 }
 
 
@@ -1762,7 +1788,7 @@ responsive
     color: transparent;
   }
   .header-area .main-nav a .logo {
-    background-image: url(../images/black-logo.png);
+    background-image: url(../demo/demo-assets/images/MWS_Logo_Update.png);
     float: left;
   }
   .header-area .logo {
