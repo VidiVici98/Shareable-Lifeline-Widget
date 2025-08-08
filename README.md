@@ -326,9 +326,21 @@ By utilizing a unique, but intuitive naming convention, this repository won't co
       [x] Establish file structure  
       [x] Define initial components  
       [x] Write README scaffold  
-      [-] Build lifeline-core.html
-      [-] Build each component with lifeline-core imports  
-      [-] Skeletonize and sanitize demo page  
+      [x] Polish demo.html Style Sheets
+      [-] Remove demo.html Unused Classes
+      [x] Scaffolding For banner.html
+      [-] Polish Style Sheets For banner.html
+      [x] Template banner.html Raw Code Into demo.html
+      [-] Scaffolding For footer.html
+      [-] Polish For footer.html
+      [-] Scaffolding For float.html
+      [-] Polish For float.html
+      [-] Scaffolding For modal.html
+      [-] Polish For modal.html
+      [-] Scaffolding For nav-item.html
+      [-] Polish For nav-item.html
+      [?] Remove core.html?
+      [x] Skeletonize and sanitize demo page  
       [-] Finish customization and installation instructions  
       [-] Compatability testing  
       [-] Spell Check README

@@ -1079,6 +1079,7 @@ footer {
   border-top: 3px groove #333;
   border-top-right-radius: 15px;
   border-top-left-radius: 15px;
+  margin-top: 15%;
 }
 
 
@@ -1801,3 +1802,136 @@ responsive
     transform: translateX(-22px);
   }
 }
+
+.lifeline-banner {
+    background-color: #c0dee7;
+    border-radius: 6px;
+    border-top: 2px groove #333;
+    border-bottom: 2px groove #333;
+    align-items: right;
+    width: 120%;
+    margin-top: 12%;
+    margin-bottom: 12%;
+}
+
+.lifeline-banner .lifeline-banner__inner {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    width: 100%;
+    justify-content: space-between;
+    padding: 1rem;
+    background-color: #c0dee7;
+    color: #111;
+    gap: 1.5rem;
+    flex-wrap: nowrap;
+}
+
+/* Visual / Image Container */
+.lifeline-banner .lifeline-banner__visual {
+    flex: 0 0 25%;
+    max-width: 151px;
+    overflow: hidden;
+    height: 250px;
+    margin-left: 50px;
+    border-radius: 8px;
+}
+
+/* Text Content */
+.lifeline-banner .lifeline-banner__content {
+    flex: 1 1 auto;
+    min-width: 200px;
+    margin-left: 50px;
+}
+
+.lifeline-banner .lifeline-banner__title {
+    margin-left: 2.5rem;
+    font-size: 2.5rem;
+    font-style: italic;
+}
+
+.lifeline-banner .lifeline-banner__desc {
+    font-style: italic;
+}
+
+/* Call-to-Action Buttons */
+
+.lifeline-banner .lifeline-banner__actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 1rem;
+    width: 30%;
+}
+
+.lifeline-banner .lifeline-banner__actions a {
+    display: inline-block;
+    text-align: center;
+    padding: 0.75rem 1 rem;
+    text-decoration: none;
+    background-color: #007BFF;
+    color: white;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.lifeline-banner .lifeline-banner__actions a:hover {
+    background-color: #0056b3;
+}
+
+/* Responsive: Mobile First */
+/*
+@media (min-width: 600px) {
+    .lifeline-banner {
+        flex-wrap: nowrap;
+    }
+
+    .lifeline-banner-cta {
+        flex-direction: row;
+        justify-content: flex-start;
+    }
+
+    .lifeline-banner-cta a {
+        flex: 1;
+    }
+}
+*/
+
+
+/*====================================================
+Widget Fonts
+====================================================*/
+
+
+/* Playfair Display Regular */
+@font-face {
+    font-family: 'Playfair Display';
+    src: url('assets/fonts/PlayfairDisplay-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+/* Playfair Display Italic */
+@font-face {
+    font-family: 'Playfair Display';
+    src: url('assets/fonts/PlayfairDisplay-Italic.ttf') format('trutype');
+    font-weight: 400;
+    font-style: italic;
+}
+
+/* Merriweather Variable (Weight + Optical Size) */
+@font-face {
+    font-family: 'Merriweather VF';
+    src: url('assets/fonts/Merriweather-VariableFont_opsz,wdth,wght.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: normal;
+}
+
+/* Merriweather Italic */
+@font-face {
+    font-family: 'Merriweather VF';
+    src: url('assets/fonts/Merriweather-Italic-VariableFont_opsz,wdth,wght.ttf') format('truetype');
+    font-weight: 100 900;
+    font-style: italic;
+}
+
