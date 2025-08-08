@@ -1,9 +1,5 @@
 /*
-
-TemplateMo 564 Plot Listing
-
-https://templatemo.com/tm-564-plot-listing
-
+Shareable Lifeline Web-Widget Demo Page
 */
 
 /* ---------------------------------------------
@@ -1621,25 +1617,25 @@ responsive
 
 .lifeline-banner {
     background-color: #c0dee7;
-    border-radius: 15px;
+    border-radius: 35px;
     border-top: 2px groove #333;
     border-right: 2px groove #333;
     border-bottom: 2px groove #333;
     width: 85%;
     position: -webkit-sticky;
     position: sticky;
-    bottom: 0%;
-    margin-left: -15px;
+    bottom: -8%;
+    margin-left: -30px;
 }
 
 .demo-callout {
-  margin-left: 1%;
-  margin-right: 80%;
-  padding-left: 2%;
-  padding-right: 20%;
+  margin-left: 2%;
+  margin-right: 95%;
+  padding-left: 3%;
+  padding-right: 15%;
   background-color: rgb(54, 56, 54);
   color: #cdcf38;
-  font-size: 1.5rem;
+  font-size: 1rem;
   border-top-right-radius: 35px;
   border-top-left-radius: 10px;
   font-weight: 350;
@@ -1649,7 +1645,7 @@ responsive
   border: 2px groove #191a20;
   position: -webkit-sticky;
   position: sticky;
-  bottom: 20.75%;
+  bottom: 12.75%;
 }
 
 
