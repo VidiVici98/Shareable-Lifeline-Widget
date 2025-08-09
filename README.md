@@ -331,6 +331,7 @@ By utilizing a unique, but intuitive naming convention, this repository won't co
       [x] Scaffolding For banner.html
       [-] Polish Style Sheets For banner.html
       [x] Template banner.html Raw Code Into demo.html
+      [-] Add Collapse Button To banner.html 
       [-] Scaffolding For footer.html
       [-] Polish For footer.html
       [-] Scaffolding For float.html

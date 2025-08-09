@@ -913,25 +913,6 @@ footer .logo img {
   margin-bottom: px;
 }
 
-footer .helpful-links {
-  margin: 0px 45px;
-}
-
-footer .helpful-links ul li {
-  display: block;
-  margin-bottom: 15px;
-}
-
-footer .helpful-links ul li a {
-  font-size: 15px;
-  transition: all .3s;
-}
-
-footer .helpful-links ul li a:hover {
-  color: #eed772;
-  border-bottom: 1px solid #8d99af;
-}
-
 footer .contact-us p {
   margin-bottom: 25px;
 }
@@ -1775,3 +1756,120 @@ Widget Fonts
     font-style: italic;
 }
 
+/* Lifeline-Footer CSS
+   - Namespaced under .lifeline-footer
+   - Mobile-first, compact and accessible
+   - Customize via CSS variables at the top
+*/
+.lifeline-footer {
+  --lf-bg: transparent;                 /* override to match site if desired */
+  --lf-accent: #0b67ff;                 /* primary accent (links/icons) */
+  --lf-text: #fff;
+  --lf-muted: #6b7280;
+  --lf-radius: 8px;
+  --lf-gap: 8px;
+  
+  --lf-padding-horizontal: 12px;
+  --lf-max-width: 320px;                /* reasonable width for a column block */
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+
+.lifeline-footer__inner {
+  background: var(--lf-bg);
+  color: var(--lf-text);
+  padding: var(--lf-padding-vertical) var(--lf-padding-horizontal);
+  max-width: var(--lf-max-width);
+  border-radius: var(--lf-radius);
+  display: flex;
+  flex-direction: column;
+  gap: var(--lf-gap);
+  box-sizing: border-box;
+}
+
+/* Title */
+.lifeline-footer__title {
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.2;
+  color: var(--lf-text);
+}
+
+/* List reset */
+.lifeline-footer__list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+
+/* Each item */
+.lifeline-footer__item {
+  max-width: 150px;
+}
+
+/* Link styling */
+.lifeline-footer__link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  padding: 6px;
+  border-radius: 6px;
+  color: inherit;
+  transition: background .12s ease, transform .08s ease;
+  outline: none;
+}
+
+/* Icon */
+.lifeline-footer__icon {
+  display: inline-flex;
+  width: 22px;
+  height: 22px;
+  align-items: center;
+  justify-content: center;
+  color: var(--lf-accent);
+}
+
+/* Label and meta */
+.lifeline-footer__label {
+  font-size: 0.92rem;
+  line-height: 1;
+  color: var(--lf-text);
+}
+
+/* Hover / focus */
+.lifeline-footer__link:hover,
+.lifeline-footer__link:focus {
+  background: rgba(11,103,255,0.06); /* subtle highlight */
+  transform: translateY(-1px);
+  text-decoration: none;
+}
+
+.lifeline-footer__link:focus {
+  box-shadow: 0 0 0 3px rgba(11,103,255,0.12);
+  border-radius: 6px;
+}
+
+/* RESPONSIVE: When this block has more horizontal space, show in two columns */
+@media (min-width: 520px) {
+  .lifeline-footer__inner {
+    max-width: 420px;
+  }
+
+  /* grid two columns for items (makes it more compact) */
+  .lifeline-footer__list {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+}
+
+/* Compact variant if site wants an even smaller block */
+.lifeline-footer--compact .lifeline-footer__title {
+  display: none;
+}
+
+.lifeline-footer--compact .lifeline-footer__inner {
+  padding: 8px;
+  --lf-max-width: 260px;
+}
