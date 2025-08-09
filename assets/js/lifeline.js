@@ -25,3 +25,20 @@ document.addEventListener('DOMContentLoaded', () => {
     document.querySelector(`.lifeline-step[data-step="${nextStep}"]`).classList.add('active');
   });
 });
+
+/*Banner Expand/Collapse*/
+
+const banner = document.querySelector('.lifeline-banner');
+const expandBtn = document.querySelector('.banner-toggle');
+
+expandBtn.addEventListener('click', () => {
+  if (banner.classList.contains('expanded')) {
+    // collapse to minimized
+    banner.classList.remove('expanded');
+    banner.classList.add('closed');
+  } else if (banner.classList.contains('minimized')) {
+    banner.classList.remove('minimized');
+    banner.classList.add('expanded');
+  }
+});
+

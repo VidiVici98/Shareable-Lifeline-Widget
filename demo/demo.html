@@ -14,13 +14,14 @@
     <!-- Additional CSS -->
     <link rel="stylesheet" href="demo-assets/css/demo-page.css">
   <!-- ***** Preloader ***** -->
-  <div id="js-preloader" class="js-preloader">
-    <div class="preloader-inner">
-      <span class="dot"></span>
-      <div class="dots">
+    <div id="js-preloader" class="js-preloader">
+      <div class="preloader-inner">
+        <span class="dot"></span>
+        <div class="dots">
+        </div>
       </div>
     </div>
-  </div>
+  </head>
 <!--
 ------------------------
 Stickey Nav Header
@@ -29,35 +30,33 @@ Stickey Nav Header
   <header class="header-area header-sticky wow slideInDown" data-wow-duration="0.75s" data-wow-delay="0s">
     <div class="container">
       <div class="row">
-          <nav class="main-nav">
-            <!-- ***** Logo ***** -->
-            <a class="logo">
-            </a>
-            <!-- ***** Menu ***** -->
-            <ul class="nav">
-              <li><a>Home</a></li>
-              <li><a> Services</a></li>
-              <li><a>Contact</a></li>
+        <nav class="main-nav">
+          <!-- ***** Logo ***** -->
+          <a class="logo"></a>
+          <!-- ***** Menu ***** -->
+          <ul class="nav">
+            <li><a>Home</a></li>
+            <li><a> Services</a></li>
+            <li><a>Contact</a></li>
 <!--
 ------------------------
 nav-item.html Start
 ------------------------
 -->
-              <li><a>Crisis Intervention</a></li>
-              <ul>
-                <li></li>
-                <li></li>
-                <li></li>
-              </ul>
+            <li><a>Crisis Intervention</a></li>
+            <ul>
+              <li></li>
+              <li></li>
+              <li></li>
+            </ul>
 <!--
 ------------------------
 End nav-item.html
 ------------------------
 -->             
-            </ul>
-            <a class='menu-trigger'>
-                <span>Menu</span>
-            </a>
+          </ul>
+          <a class='menu-trigger'>
+              <span>Menu</span></a>
           </nav>
         </div>
       </div>
@@ -109,14 +108,12 @@ Text Section
 <div class="widget-text-section">
   <div class="text-content">
     <hr>
-      <div class="text-content-inner">
-    <h2>Why It Matters</h2>
-    <p>Making mental health resources more available online can save lives, but site owners shouldn't have to choose between supporting thier patrons and preseving thier site's design or performance.This toolkit helps bridge that gap queitly, respectfully, and effectively without the need to develop these assets from scratch.</p>
-    <p><strong>What Responsibility Looks Like</strong></p>
-    <p>No one expects you to be personally accountable for everyone in need, but this modular toolkit makes it easy to make life saving resources more accessible on your existing website.
-      Built with ease of integration in mind, we included thorough documentaion on how to install and customize our widget components for your site. You are free to use any or all of our pre-configured building blocks without attribution, even for commercial purposes (CC0 1.0 Public Domain).
-    </p>
-     </div>
+    <div class="text-content-inner">
+      <h2>Why It Matters</h2>
+      <p>Making mental health resources more available online can save lives, but site owners shouldn't have to choose between supporting thier patrons and preseving thier site's design or performance.This toolkit helps bridge that gap queitly, respectfully, and effectively without the need to develop these assets from scratch.</p>       <p><strong>What Responsibility Looks Like</strong></p>
+      <p>No one expects you to be personally accountable for everyone in need, but this modular toolkit makes it easy to make life saving resources more accessible on your existing website.
+      Built with ease of integration in mind, we included thorough documentaion on how to install and customize our widget components for your site. You are free to use any or all of our pre-configured building blocks without attribution, even for commercial purposes (CC0 1.0 Public Domain).</p>
+    </div>
     <hr>
   </div>
 </div>
@@ -193,27 +190,32 @@ Text Section
 Start banner.html
 ------------------------
 -->
-<section class="lifeline-banner" role="region" aria-label="Support Resources Banner">
+<section class="lifeline-banner minimized" role="region" aria-label="Support Resources Banner">
+
   <div class="lifeline-banner__inner">
-    <!--VISUAL SIDE-->
-    <div class="lifeline-banner__visual" aria-hidden="true">
-        <!--Hero Image-->
-        <img src="../assets/images/lifeline-phone-optimized-4.webp" alt="Phone Dialer Image">
-    </div>
-      <!--CONTENT SIDE-->
-      <div class="lifeline-banner__content">
-        <h2 class="lifeline-banner__title">Help Is Only A Call Or Click Away</h2>
-        <p class="lifeline-banner__desc">Free, Confidential Support is Available 24/7 Via the <strong>988 Lifeline</strong>. Whether You're In Crisis Or Just Need A Friendly Voice, Don't Delay.</p> 
-        <!--Action Links-->
-        <div class="lifeline-banner__actions">
-          <a href="tel:988" class="lifeline-cta-mobile">Call Now</a>
-          <a href="https://988lifeline.org/chat/" target="_blank" rel="noopener noreferrer" class="lifeline-banner__button">Chat Online</a>
-          <!--Optional Spanish Link (Need To Insert Accents And Punctuation Still)-->
-          <a href="https://988lifeline.org/help-yourself/en-espanol/" target="_blank" rel="noopener noreferrer">Necesitas ayuda en espanol?</a></p>
+          <button class="banner-toggle" aria-label="Banner Toggle Button"><b>^</b></button>
+
+        <!--VISUAL SIDE-->
+        <div class="lifeline-banner__visual" aria-hidden="true">
+            <!--Hero Image-->
+            <img src="../assets/images/lifeline-phone-optimized-4.webp" alt="Phone Dialer Image">
         </div>
-      </div>
-  </div>
-</section>
+
+        <!--CONTENT SIDE-->
+        <div class="lifeline-banner__content">
+            <h2 class="lifeline-banner__title">Help Is Only A Call Or Click Away</h2>
+            <p class="lifeline-banner__desc">Free, Confidential Support is Available 24/7 Via the <strong>988 Lifeline</strong>. Whether You're In Crisis Or Just Need A Friendly Voice, Don't Delay.</p> 
+        
+            <!--Action Links-->
+            <div class="lifeline-banner__actions">
+                <a href="tel:988" class="lifeline-cta-mobile">Call Now</a>
+                <a href="https://988lifeline.org/chat/" target="_blank" rel="noopener noreferrer" class="lifeline-banner__button">Chat Online</a>
+           </div>
+
+            <!--Optional Spanish Link (Need To Insert Accents And Punctuation Still)-->
+            <p class="lifeline-banner__alt-lang">Necesitas ayuda en espanol?<a href="https://988lifeline.org/help-yourself/en-espanol/" target="_blank" rel="noopener noreferrer">Haz clic aqui</a></p>
+        </div>
+ </section>
 <!--
 ------------------------
 End banner.html
@@ -241,7 +243,6 @@ Footer
 footer.html
 ------------------------
 -->
-<!-- Lifeline-Footer: drop this into an existing footer column -->
 <!-- Lifeline-Footer: drop this into an existing footer column -->
 <div class="lifeline-footer" role="region" aria-label="Crisis resources and support">
   <div class="lifeline-footer__inner">
@@ -288,19 +289,17 @@ footer.html
 End footer.html
 ------------------------
 -->
-        </div>
-        <div class="col-lg-4">
-          <div class="contact-us">
-            <h4>Contact Widget Developer</h4>
-            <p><a href="mailto:CustomerService@ModrenWarriorSchool.com">CustomerService@ModernWarriorSchool.com</a></p>
-            <p><a href="https://www.ModernWarriorSchool.com">ModernWarriorSchool.com</a></p>
           </div>
+            <div class="col-lg-4">
+              <div class="contact-us">
+                <h4>Contact Widget Developer</h4>
+                <p><a href="mailto:CustomerService@ModrenWarriorSchool.com">CustomerService@ModernWarriorSchool.com</a></p>
+                <p><a href="https://www.ModernWarriorSchool.com">ModernWarriorSchool.com</a></p>
+              </div>
             </div>
           </div>
           <div class="sub-footer">
-            <p>Copyright © 2025 Modern Warrior School LLC,  All Rights Reserved.
-            <br>
-			Design: Modern Warrior School LLC</p>
+            <p>Copyright © 2025 Modern Warrior School LLC,  All Rights Reserved.</p>
           </div>
         </div>
       </div>
@@ -313,41 +312,41 @@ Float.html
 -->
 <div class="lifeline-float">
   <button class="lifeline-float-btn" aria-label="Open Resources">
-    &#x1F6E0; <!--Placeholder Close Icon-->
+    &#x1F6E0; <!--Placeholder Floating Icon-->
   </button>
 </div>
-  <div class="lifeline-float-panel" aria-hidden="true">
-<div class="lifeline-panel-content">
-  <div class="lifeline-step active" data-step="1">
-    <p class="lifeline-message">Hi, how can I help you today?</p>
-    <div class="lifeline-options">
-      <button data-next="2">I'm feeling suicidal</button>
-      <button data-next="3">I'm in an abusive relationship</button>
-      <button data-next="4">I'm worried about someone else</button>
+<div class="lifeline-float-panel" aria-hidden="true">
+  <div class="lifeline-panel-content">
+    <div class="lifeline-step active" data-step="1">
+      <p class="lifeline-message">Hi, how can I help you today?</p>
+      <div class="lifeline-options">
+        <button data-next="2">I'm feeling suicidal</button>
+        <button data-next="3">I'm in an abusive relationship</button>
+        <button data-next="4">I'm worried about someone else</button>
+      </div>
+    </div>
+
+    <div class="lifeline-step" data-step="2">
+      <p class="lifeline-message">You are not alone. You can call or text <strong>988</strong> right now, or chat online.</p>
+      <a href="https://988lifeline.org/chat/" target="_blank" class="lifeline-link">Chat with 988 Lifeline</a>
+      <a href="tel:988" class="lifeline-link">Call 988</a>
+      <button data-next="1" class="lifeline-back">← Back</button>
+    </div>
+
+    <div class="lifeline-step" data-step="3">
+      <p class="lifeline-message">The National Domestic Violence Hotline is here 24/7.</p>
+      <a href="https://www.thehotline.org/" target="_blank" class="lifeline-link">Visit thehotline.org</a>
+      <a href="tel:18007997233" class="lifeline-link">Call 1-800-799-7233</a>
+      <button data-next="1" class="lifeline-back">← Back</button>
+    </div>
+
+    <div class="lifeline-step" data-step="4">
+      <p class="lifeline-message">You can share these resources with them or get advice for helping.</p>
+      <a href="https://988lifeline.org/help-someone-else/" target="_blank" class="lifeline-link">Helping Someone in Crisis</a>
+      <button data-next="1" class="lifeline-back">← Back</button>
     </div>
   </div>
-
-  <div class="lifeline-step" data-step="2">
-    <p class="lifeline-message">You are not alone. You can call or text <strong>988</strong> right now, or chat online.</p>
-    <a href="https://988lifeline.org/chat/" target="_blank" class="lifeline-link">Chat with 988 Lifeline</a>
-    <a href="tel:988" class="lifeline-link">Call 988</a>
-    <button data-next="1" class="lifeline-back">← Back</button>
-  </div>
-
-  <div class="lifeline-step" data-step="3">
-    <p class="lifeline-message">The National Domestic Violence Hotline is here 24/7.</p>
-    <a href="https://www.thehotline.org/" target="_blank" class="lifeline-link">Visit thehotline.org</a>
-    <a href="tel:18007997233" class="lifeline-link">Call 1-800-799-7233</a>
-    <button data-next="1" class="lifeline-back">← Back</button>
-  </div>
-
-  <div class="lifeline-step" data-step="4">
-    <p class="lifeline-message">You can share these resources with them or get advice for helping.</p>
-    <a href="https://988lifeline.org/help-someone-else/" target="_blank" class="lifeline-link">Helping Someone in Crisis</a>
-    <button data-next="1" class="lifeline-back">← Back</button>
-  </div>
 </div>
-  </div>
 <!--
 ------------------------
 End float.html
