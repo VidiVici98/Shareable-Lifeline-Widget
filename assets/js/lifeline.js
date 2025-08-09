@@ -1,3 +1,4 @@
+/*Float Button*/
 document.addEventListener('DOMContentLoaded', () => {
   const btn = document.querySelector('.lifeline-float-btn');
   const panel = document.querySelector('.lifeline-float-panel');
@@ -13,5 +14,14 @@ document.addEventListener('DOMContentLoaded', () => {
       panel.classList.remove('active');
       panel.setAttribute('aria-hidden', 'true');
     }
+  });
+});
+
+/*Float Content*/
+  document.querySelectorAll('[data-next]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const nextStep = btn.getAttribute('data-next');
+    document.querySelectorAll('.lifeline-step').forEach(step => step.classList.remove('active'));
+    document.querySelector(`.lifeline-step[data-step="${nextStep}"]`).classList.add('active');
   });
 });

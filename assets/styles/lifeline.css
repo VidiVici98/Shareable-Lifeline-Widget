@@ -333,7 +333,7 @@ lifeline-core (antiquated)
   --lifeline-float-panel-color: #333;
   --lifeline-float-shadow: 0 4px 12px rgba(0,0,0,0.3);
   --lifeline-float-z: 9999;
-  --lifeline-float-bottom: 20px;
+  --lifeline-float-bottom: 100px;
   --lifeline-float-right: 20px;
   --lifeline-float-transition: 0.3s ease;
 }
@@ -381,14 +381,20 @@ lifeline-core (antiquated)
   pointer-events: none;
   transition: opacity var(--lifeline-float-transition),
               transform var(--lifeline-float-transition);
-  transform: translate(0px, -100px);
-
+  bottom: 100px;
+  right: 100px;
+  z-index: var(--lifeline-float-z);
+  position: fixed;
 }
 
 .lifeline-float-panel.active {
   opacity: 1;
   pointer-events: auto;
-  transform: translate(-60px, -100px);
+  bottom: 100px;
+  right: 100px;
+  z-index: var(--lifeline-float-z);
+  position: fixed;
+
 }
 
 .lifeline-float-panel h3 {
@@ -402,4 +408,55 @@ lifeline-core (antiquated)
 
 .lifeline-float-panel a:hover {
   text-decoration: underline;
+}
+
+.lifeline-panel-content {
+  font-family: Arial, sans-serif;
+  color: #222;
+}
+
+.lifeline-step {
+  display: none;
+}
+
+.lifeline-step.active {
+  display: block;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.lifeline-message {
+  margin-bottom: 10px;
+  font-size: 1rem;
+}
+
+.lifeline-options button,
+.lifeline-link,
+.lifeline-back {
+  display: block;
+  width: 100%;
+  margin: 6px 0;
+  padding: 10px;
+  background: #0066cc;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  text-align: center;
+  font-size: 0.95rem;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.lifeline-options button:hover,
+.lifeline-link:hover,
+.lifeline-back:hover {
+  background: #004999;
+}
+
+.lifeline-back {
+  background: #555;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
 }

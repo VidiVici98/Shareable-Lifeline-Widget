@@ -3,11 +3,35 @@
     &#x1F6E0; <!--Placeholder Close Icon-->
   </button>
   <div class="lifeline-float-panel" aria-hidden="true">
-    <h3>Resources</h3>
-    <ul>
-      <li><a href="#">Example Link</a></li>
-      <li><a href="#">Example Link 2</a></li>
-      <li><a href="#">Example Link 3</a></li>
-    </ul>
+<div class="lifeline-panel-content">
+  <div class="lifeline-step active" data-step="1">
+    <p class="lifeline-message">Hi, how can I help you today?</p>
+    <div class="lifeline-options">
+      <button data-next="2">I'm feeling suicidal</button>
+      <button data-next="3">I'm in an abusive relationship</button>
+      <button data-next="4">I'm worried about someone else</button>
+    </div>
+  </div>
+
+  <div class="lifeline-step" data-step="2">
+    <p class="lifeline-message">You are not alone. You can call or text <strong>988</strong> right now, or chat online.</p>
+    <a href="https://988lifeline.org/chat/" target="_blank" class="lifeline-link">Chat with 988 Lifeline</a>
+    <a href="tel:988" class="lifeline-link">Call 988</a>
+    <button data-next="1" class="lifeline-back">← Back</button>
+  </div>
+
+  <div class="lifeline-step" data-step="3">
+    <p class="lifeline-message">The National Domestic Violence Hotline is here 24/7.</p>
+    <a href="https://www.thehotline.org/" target="_blank" class="lifeline-link">Visit thehotline.org</a>
+    <a href="tel:18007997233" class="lifeline-link">Call 1-800-799-7233</a>
+    <button data-next="1" class="lifeline-back">← Back</button>
+  </div>
+
+  <div class="lifeline-step" data-step="4">
+    <p class="lifeline-message">You can share these resources with them or get advice for helping.</p>
+    <a href="https://988lifeline.org/help-someone-else/" target="_blank" class="lifeline-link">Helping Someone in Crisis</a>
+    <button data-next="1" class="lifeline-back">← Back</button>
+  </div>
+</div>
   </div>
 </div>
