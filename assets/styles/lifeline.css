@@ -1,3 +1,6 @@
+/* ultimate-css-ignore-file */
+/* ultimate-css-ignore-file */
+/* ultimate-css-ignore-file */
 /* Global Scope Reset For Widget Only */
 [class^="lifeline-"], [class*="lifeline-"] {
     box-sizing: border-box;
@@ -6,116 +9,34 @@
     padding: 0;
 }
 
-
 /*====================================================
- Lifeline Banner 
- ====================================================*/
 
- .lifeline-banner {
-    background-color: #c0dee7;
-    border-radius: 35px;
-    border-top: 2px groove #333;
-    border-right: 2px groove #333;
-    border-bottom: 2px groove #333;
-    width: 85%;
-    position: -webkit-sticky;
-    position: sticky;
-    bottom: -8%;
-    margin-left: -30px;
-}
+Reusable Style Rules
 
-.lifeline-banner .lifeline-banner__inner {
-    display: flex;
-    flex-direction: row;
-    align-items: end;
-    width: 100%;
-    justify-content: space-between;
-    color: #111;
-    gap: 1.5rem;
-    flex-wrap: wrap;
-    padding-top: .5rem;
-}
-
-/* Visual / Image Container */
-.lifeline-banner .lifeline-banner__visual {
-    flex: 0 0 15%;
-    max-width: 151px;
-    overflow: hidden;
-    height: 150px;
-    margin-left: 50px;
-    border-radius: 8px;
-}
-
-/* Text Content */
-.lifeline-banner .lifeline-banner__content {
-    flex: 1 1 auto;
-    min-width: 200px;
-    margin-left: 50px;
-}
-
-.lifeline-banner .lifeline-banner__title {
-    margin-left: 2.5rem;
-    font-size: 2.5rem;
-    font-style: italic;
-}
-
-.lifeline-banner .lifeline-banner__desc {
-    font-style: italic;
-}
-
-/* Call-to-Action Buttons */
-
-.lifeline-banner .lifeline-banner__actions {
-    display: flex;
-    flex-direction: row;
-    gap: 0.5rem;
-    margin-top: .5rem;
-    margin-bottom: .5rem;
-    width: 60%;
-    align-items: end;
-}
-
-.lifeline-banner .lifeline-banner__actions a {
-    display: inline-block;
-    text-align: center;
-    text-decoration: none;
-    background-color: #3e4268;
-    color: white;
-    border: 2px groove #757575;
-    border-radius: 10px;
-    font-weight: bold;
-    width: 250px;
-    height: 50px;
-    align-content: center;
-
-}
-
-.lifeline-banner .lifeline-banner__actions a:hover {
-    background-color: #0056b3;
-}
-
-/* Responsive: Mobile First */
-/*
-@media (min-width: 600px) {
-    .lifeline-banner {
-        flex-wrap: nowrap;
-    }
-
-    .lifeline-banner-cta {
-        flex-direction: row;
-        justify-content: flex-start;
-    }
-
-    .lifeline-banner-cta a {
-        flex: 1;
-    }
-}
-*/
-
-/*====================================================
-Widget Fonts
 ====================================================*/
 
+:root {
+  --lifeline-float-size: 60px;
+  --lifeline-float-bg: #007bff;
+  --lifeline-float-color: #fff;
+  --lifeline-float-radius: 60%;
+  --lifeline-float-panel-width: 260px;
+  --lifeline-float-panel-bg:hsl(200, 1%, 69%);
+  --lifeline-float-panel-color: #333;
+  --lifeline-float-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  --lifeline-float-z: 9999;
+  --lifeline-float-bottom: 100px;
+  --lifeline-float-right: 20px;
+  --lifeline-float-transition: 0.3s ease;
+  --lf-bg: transparent;                 /* override to match site if desired */
+  --lf-accent: #0b67ff;                 /* primary accent (links/icons) */
+  --lf-text: #fff;
+  --lf-muted: #6b7280;
+  --lf-radius: 8px;
+  --lf-gap: 8px;
+  --lf-padding-horizontal: 12px;
+  --lf-max-width: 320px;                /* reasonable width for a column block */
+}
 
 /* Playfair Display Regular */
 @font-face {
@@ -149,76 +70,144 @@ Widget Fonts
     font-style: italic;
 }
 
-
-
 /*====================================================
-lifeline-core (antiquated)
+
+Lifeline Banner
+
 ====================================================*/
 
-
-
-#shareable-lifeline-widget {
-    max-width: 360px;
-    margin: 1.5rem auto;
-    padding: 1.5rem;
-    background: white;
-    border: 1px solid var(--color-border);
-    border-radius: var(--border-radius);
-    box-shadow: 0 2px 12px rgba(0, 0 , 0, 0.08);
-    font-family: var(--font-secondary)
+.lifeline-banner {
+    background-color: #c0dee7;
+    border-radius: 20px;
+    border-top: 2px groove #333;
+    border-right: 2px groove #333;
+    border-bottom: 2px groove #333;
+    width: 85%;
+    position: -webkit-sticky;
+    position: sticky;
+    bottom: -12%;
+    margin-left: -30px;
+    overflow: hidden;
+    transition: height 0.3 ease;
 }
 
-#shareable-lifeline-widget h2 {
-    font-family: var(--font-primary);
-    font-size: 1.4rem;
-    margin-bottom: 1rem;
-    color: var(--color-accent);
+.lifeline-banner .banner-toggle {
+  right: -95%;
+  bottom: 140px;
+  position: relative;
+  width: 25px;
+  height: 25px;
 }
 
-#shareable-lifeline-widget a {
+.lifeline-banner.expanded {
+  height: 175px;
+  bottom: 0;
+}
+
+.lifeline-banner.minimized {
+  height: 85px;
+  width: 85%;
+  bottom: 0;
+}
+
+.lifeline-banner.closed {
+  height: 0;
+  overflow: hidden;
+  display: none;
+}
+
+.lifeline-banner .lifeline-banner__inner {
+    display: flex;
+    flex-direction: row;
+    align-items: end;
+    width: 100%;
+    justify-content: space-between;
+    color: #111;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    padding-top: .5rem;
+}
+
+/* Visual / Image Container */
+.lifeline-banner .lifeline-banner__visual {
+    flex: 0 0 15%;
+    max-width: 151px;
+    overflow: hidden;
+    height: 150px;
+    margin-left: 50px;
+    border-radius: 8px;
+}
+
+/* Text Content */
+.lifeline-banner .lifeline-banner__content {
+    flex: 1 1 auto;
+    min-width: 200px;
+    margin-left: 50px;
+}
+
+.lifeline-banner .lifeline-banner__title {
+    margin-left: 2.5rem;
+    font-size: 2rem;
+    font-style: italic;
+}
+
+.lifeline-banner .lifeline-banner__desc {
+    font-style: italic;
+}
+
+/* Call-to-Action Buttons */
+
+.lifeline-banner .lifeline-banner__actions {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+    margin-top: .5rem;
+    margin-bottom: .5rem;
+    width: 60%;
+    align-items: end;
+}
+
+.lifeline-banner .lifeline-banner__actions a {
+    display: inline-block;
+    text-align: center;
     text-decoration: none;
-    color: var(--color-accent);
-    font-weight: 500;
-    transition: color 0.2s ease;
-}
-
-#shareable-lifeline-widget a:hover, #shareable-lifeline-widget a:focus {
-    color: var(--color-hover);
-    text-decoration: underline;
-}
-.tooltip::after {
-    content: attr(data-tooltip);
-    position: absolute;
-    bottom: 125%;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #222;
+    background-color: #3e4268;
     color: white;
-    padding: 0.4rem 0.6rem;
-    border-radius: 4px;
-    font-size: 0.75rem;
-    white-space: nowrap;
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.2s ease;
+    border: 2px groove #757575;
+    border-radius: 10px;
+    font-weight: bold;
+    width: 250px;
+    height: 50px;
+    align-content: center;
 }
 
-/* Lifeline-Footer CSS
-   - Namespaced under .lifeline-footer
-   - Mobile-first, compact and accessible
-   - Customize via CSS variables at the top
-*/
-.lifeline-footer {
-  --lf-bg: transparent;                 /* override to match site if desired */
-  --lf-accent: #0b67ff;                 /* primary accent (links/icons) */
-  --lf-text: #fff;
-  --lf-muted: #6b7280;
-  --lf-radius: 8px;
-  --lf-gap: 8px;
-  --lf-padding-horizontal: 12px;
-  --lf-max-width: 320px;                /* reasonable width for a column block */
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+.lifeline-banner .lifeline-banner__actions a:hover {
+    background-color: #0056b3;
 }
+
+/* Responsive: Mobile First */
+/*
+@media (min-width: 600px) {
+    .lifeline-banner {
+        flex-wrap: nowrap;
+    }
+
+    .lifeline-banner-cta {
+        flex-direction: row;
+        justify-content: flex-start;
+    }
+
+    .lifeline-banner-cta a {
+        flex: 1;
+    }
+}
+*/
+
+/*====================================================
+
+Lifeline-Footer
+
+====================================================*/
 
 .lifeline-footer__inner {
   background: var(--lf-bg);
@@ -250,7 +239,7 @@ lifeline-core (antiquated)
 
 /* Each item */
 .lifeline-footer__item {
-  max-width: 150px;
+  max-width: 175px;
 }
 
 /* Link styling */
@@ -320,23 +309,10 @@ lifeline-core (antiquated)
 }
 
 /*====================================================
- Lifeline Float
-====================================================*/
 
-:root {
-  --lifeline-float-size: 60px;
-  --lifeline-float-bg: #007bff;
-  --lifeline-float-color: #fff;
-  --lifeline-float-radius: 50%;
-  --lifeline-float-panel-width: 260px;
-  --lifeline-float-panel-bg: #656768;
-  --lifeline-float-panel-color: #333;
-  --lifeline-float-shadow: 0 4px 12px rgba(0,0,0,0.3);
-  --lifeline-float-z: 9999;
-  --lifeline-float-bottom: 100px;
-  --lifeline-float-right: 20px;
-  --lifeline-float-transition: 0.3s ease;
-}
+Lifeline Float
+
+====================================================*/
 
 .lifeline-float {
   position: fixed;
@@ -345,7 +321,7 @@ lifeline-core (antiquated)
   z-index: var(--lifeline-float-z);
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: center;
   gap: 10px;
 }
 
@@ -355,25 +331,51 @@ lifeline-core (antiquated)
   border: none;
   border-radius: var(--lifeline-float-radius);
   background: var(--lifeline-float-bg);
-  color: var(--lifeline-float-color);
-  font-size: 1.5rem;
+  font-size: 2rem;
   cursor: pointer;
   box-shadow: var(--lifeline-float-shadow);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: background var(--lifeline-float-transition);
 }
 
 .lifeline-float-btn:hover {
   background: darken(var(--lifeline-float-bg), 10%);
 }
 
+.lifeline-float-intro {
+  background: var(--lifeline-float-color);
+  border-radius: 12px;
+  padding: 4px 8px;
+  box-shadow: var(--lifeline-float-shadow);
+  font-size: 14px;
+  width: 175px;
+  opacity: 0;
+  transform: translateX(10px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+  position: fixed;
+  bottom: var(--lifeline-float-bottom);
+  right: var(--lifeline-float-right);
+  z-index: var(--lifeline-float-z);
+  font-weight: 600;
+  text-align: center;
+}
+
+.lifeline-float-intro.show-intro {
+  opacity: 1;
+  transform: translateX(0);
+  position: fixed;
+  bottom: 90px;
+  right: 80px;
+  z-index: var(--lifeline-float-z);
+}
+
 .lifeline-float-panel {
   width: var(--lifeline-float-panel-width);
   background: var(--lifeline-float-panel-bg);
   color: var(--lifeline-float-panel-color);
-  border: 2px groove #333;
+  border: 2px groove #afafaf;
   border-radius: 8px;
   box-shadow: var(--lifeline-float-shadow);
   padding: 25px;
@@ -394,7 +396,6 @@ lifeline-core (antiquated)
   right: 100px;
   z-index: var(--lifeline-float-z);
   position: fixed;
-
 }
 
 .lifeline-float-panel h3 {
@@ -411,7 +412,6 @@ lifeline-core (antiquated)
 }
 
 .lifeline-panel-content {
-  font-family: Arial, sans-serif;
   color: #222;
 }
 

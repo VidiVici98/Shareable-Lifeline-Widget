@@ -92,6 +92,7 @@ p {
 img {
   margin-bottom: -3px;
   width: 100%;
+  max-width: 100px;
   overflow: hidden;
 }
 
@@ -205,7 +206,7 @@ header
 }
 
 .header-area .main-nav a.logo {
-  background-image: url(../images/white-logo.png);
+  background-image: url(../images/MWS_Logo_Update.png);
   width: 166px;
   height: 58px;
   display: inline-block;
@@ -213,7 +214,7 @@ header
 }
 
 .background-header .main-nav a.logo {
-  background-image: url(../images/black-logo.png);
+  background-image: url(../images/MWS_Logo_Update.png);
   width: 164px;
   height: 58px;
   display: inline-block;
@@ -493,10 +494,6 @@ header
   background-color: #1e1e1e;
 }
 
-.header-area.header-sticky {
-  min-height: 80px;
-}
-
 .header-area .nav {
   margin-top: 30px;
 }
@@ -552,9 +549,7 @@ header
   .header-area .container {
     padding: 0px;
   }
-  .header-area .logo {
-    margin-left: 30px;
-  }
+
   .header-area .menu-trigger {
     display: block !important;
   }
@@ -600,19 +595,7 @@ header
     color: #8d99af!important;
   }
 
-  .header-area .main-nav .nav li.has-sub ul.sub-menu {
-    position: relative;
-    visibility: inherit;
-    opacity: 1;
-    z-index: 1;
-    transform: translateY(0%);
-    top: 0px;
-    width: 100%;
-    box-shadow: none;
-    height: 0px;
-    transition: all 0s;
-  }
-  
+
   .header-area .main-nav .nav li.submenu ul li a {
     font-size: 12px;
     font-weight: 400;
@@ -620,9 +603,7 @@ header
   .header-area .main-nav .nav li.submenu ul li a:hover:before {
     width: 0px;
   }
-  .header-area .main-nav .nav li.has-sub ul.sub-menu {
-    height: auto;
-  }
+
   .header-area .main-nav .nav li.has-sub:after {
     color: #3B566E;
     right: 30px;
@@ -648,16 +629,6 @@ Banner Style
 --------------------------------------------- 
 */
 
-.main-banner {
-  background-repeat: no-repeat;
-  background-position: center center;
-  background-size: cover;
-  background-image: url(../images/banner-bg.jpg);
-  padding: 290px 0px 180px 0px;
-  position: relative;
-  overflow: hidden;
-}
-
 .main-banner .top-text {
   text-align: center;
 }
@@ -676,42 +647,6 @@ Banner Style
   text-transform: capitalize;
   margin-top: 15px;
   margin-bottom: 45px;
-}
-
-.main-banner ul.categories {
-  width: 100%;
-  margin-top: 60px;
-  text-align: center;
-}
-
-.main-banner ul.categories li {
-  display: inline-block;
-  text-align: center;
-  width: 18%;
-}
-
-.main-banner ul.categories li a {
-  color: #fff;
-  text-align: center;
-  font-size: 15px;
-  margin-top: 15px;
-}
-
-.main-banner ul.categories li .icon {
-  display: block;
-  margin: 0 auto 12px auto;
-  width: 66px;
-  height: 66px;
-  border-radius: 50%;
-  text-align: center;
-  line-height: 62px;
-  color: #8d99af;
-  background-color: #fff;
-  transition: all .5s;
-}
-
-.main-banner ul.categories li a:hover .icon {
-  background-color: #2b2d42;
 }
 
 .main-banner ul.categories li .icon img {
@@ -736,16 +671,6 @@ form#search-form input {
   color: #2a2a2a;
   font-size: 15px;
   outline: none;
-}
-
-.form-select:focus {
-  box-shadow: none;
-}
-
-form#search-form input.searchText {
-  border-left: 1px solid #8d99af;
-  border-right: 1px solid #8d99af;
-  padding: 0px 30px;
 }
 
 form#search-form input::placeholder {
@@ -777,103 +702,6 @@ form#search-form button i {
   margin-right: 10px;
 }
 
-
-
-/*
----------------------------------------
-Popular Categories
----------------------------------------
-*/
-
-.popular-categories {
-  margin-top: 120px;
-}
-
-.popular-categories .section-heading {
-  text-align: center;
-  margin-bottom: 80px;
-}
-
-.popular-categories .naccs {
-  position: relative;
-  background-color: #2b2d42;
-  border-radius: 7px;
-}
-
-.popular-categories .icon {
-  display: inline-block;
-  width: 66px;
-  height: 66px;
-  border-radius: 50%;
-  text-align: center;
-  line-height: 62px;
-  color: #8d99af;
-  background-color: #fff;
-  margin-right: 15px;
-}
-
-.popular-categories .icon img {
-  max-width: 27px;
-}
-
-.popular-categories .naccs .menu div.first-thumb {
-  border-top-left-radius: 7px;
-}
-
-.popular-categories .naccs .menu div.last-thumb {
-  margin-bottom: 0px;
-  border-bottom-left-radius: 7px;
-}
-
-.popular-categories .naccs .menu div {
-  color: #fff;
-  font-size: 15px;
-  background-color: #8d99af;
-  margin-bottom: 1px;
-  height: 126px;
-  text-align: left;
-  padding: 0px 15px;
-  line-height: 126px;
-  cursor: pointer;
-  position: relative;
-  transition: 1s all cubic-bezier(0.075, 0.82, 0.165, 1);
-}
-
-.popular-categories .naccs .menu div.active,
-.popular-categories .naccs .menu div.active .thumb {
-  background-color: #2b2d42;
-}
-
-.popular-categories ul.nacc {
-  position: relative;
-  min-height: 100%;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  transition: 0.5s all cubic-bezier(0.075, 0.82, 0.165, 1);
-}
-
-.popular-categories ul.nacc li {
-  opacity: 0;
-  transform: translateX(-50px);
-  position: absolute;
-  list-style: none;
-  transition: 1s all cubic-bezier(0.075, 0.82, 0.165, 1);
-}
-
-.popular-categories ul.nacc li.active {
-  transition-delay: 0.3s;
-  position: relative;
-  z-index: 2;
-  opacity: 1;
-  transform: translateX(0px);
-}
-
-.popular-categories ul.nacc li {
-  width: 100%;
-}
-
-
 /*
 ---------------------------------------------
 Footer
@@ -903,19 +731,18 @@ footer h4 {
   text-align: center;
 }
 
-footer p,
+footer p {
+  color: #f3e8e7;
+  text-align: left;
+  display: inline-block;
+  padding-top: 10px;
+}
+
 footer a {
   color: #f3e8e7;
   text-align: center;
-}
-
-footer .logo img {
-  max-width: 163px;
-  margin-bottom: 3%;
-  margin-top: -7%;
-}
-
-footer .contact-us p {
+  display: inline-block;
+  padding-top: 15px;
 }
 
 footer .contact-us a {
@@ -1594,440 +1421,4 @@ responsive
   .category-post .icon {
     transform: translateX(-22px);
   }
-}
-
-/*====================================================
-Lifeline Banner
-====================================================*/
-
-.lifeline-banner {
-    background-color: #c0dee7;
-    border-radius: 20px;
-    border-top: 2px groove #333;
-    border-right: 2px groove #333;
-    border-bottom: 2px groove #333;
-    width: 85%;
-    position: -webkit-sticky;
-    position: sticky;
-    bottom: -12%;
-    margin-left: -30px;
-    overflow: hidden;
-    transition: height 0.3 ease;
-}
-
-
-.lifeline-banner .banner-toggle {
-  right: -95%;
-  bottom: 140px;
-  position: relative;
-  width: 25px;
-  height: 25px;
-}
-
-.lifeline-banner.expanded {
-  height: 175px;
-  bottom: 0;
-}
-
-.lifeline-banner.minimized {
-  height: 85px;
-  width: 85%;
-  bottom: 0;
-}
-
-.lifeline-banner.closed {
-  height: 0;
-  overflow: hidden;
-  display: none;
-}
-
-
-
-.lifeline-banner .lifeline-banner__inner {
-    display: flex;
-    flex-direction: row;
-    align-items: end;
-    width: 100%;
-    justify-content: space-between;
-    color: #111;
-    gap: 1.5rem;
-    flex-wrap: wrap;
-    padding-top: .5rem;
-}
-
-/* Visual / Image Container */
-.lifeline-banner .lifeline-banner__visual {
-    flex: 0 0 15%;
-    max-width: 151px;
-    overflow: hidden;
-    height: 150px;
-    margin-left: 50px;
-    border-radius: 8px;
-}
-
-/* Text Content */
-.lifeline-banner .lifeline-banner__content {
-    flex: 1 1 auto;
-    min-width: 200px;
-    margin-left: 50px;
-}
-
-
-.lifeline-banner .lifeline-banner__title {
-    margin-left: 2.5rem;
-    font-size: 2rem;
-    font-style: italic;
-}
-
-.lifeline-banner .lifeline-banner__desc {
-    font-style: italic;
-}
-
-/* Call-to-Action Buttons */
-
-.lifeline-banner .lifeline-banner__actions {
-    display: flex;
-    flex-direction: row;
-    gap: 0.5rem;
-    margin-top: .5rem;
-    margin-bottom: .5rem;
-    width: 60%;
-    align-items: end;
-}
-
-.lifeline-banner .lifeline-banner__actions a {
-    display: inline-block;
-    text-align: center;
-    text-decoration: none;
-    background-color: #3e4268;
-    color: white;
-    border: 2px groove #757575;
-    border-radius: 10px;
-    font-weight: bold;
-    width: 250px;
-    height: 50px;
-    align-content: center;
-
-}
-
-.lifeline-banner .lifeline-banner__actions a:hover {
-    background-color: #0056b3;
-}
-
-/* Responsive: Mobile First */
-/*
-@media (min-width: 600px) {
-    .lifeline-banner {
-        flex-wrap: nowrap;
-    }
-
-    .lifeline-banner-cta {
-        flex-direction: row;
-        justify-content: flex-start;
-    }
-
-    .lifeline-banner-cta a {
-        flex: 1;
-    }
-}
-*/
-
-
-/*====================================================
-Widget Fonts
-====================================================*/
-
-
-/* Playfair Display Regular */
-@font-face {
-    font-family: 'Playfair Display';
-    src: url('assets/fonts/PlayfairDisplay-Regular.ttf') format('truetype');
-    font-weight: 400;
-    font-style: normal;
-}
-
-/* Playfair Display Italic */
-@font-face {
-    font-family: 'Playfair Display';
-    src: url('assets/fonts/PlayfairDisplay-Italic.ttf') format('trutype');
-    font-weight: 400;
-    font-style: italic;
-}
-
-/* Merriweather Variable (Weight + Optical Size) */
-@font-face {
-    font-family: 'Merriweather VF';
-    src: url('assets/fonts/Merriweather-VariableFont_opsz,wdth,wght.ttf') format('truetype');
-    font-weight: 100 900;
-    font-style: normal;
-}
-
-/* Merriweather Italic */
-@font-face {
-    font-family: 'Merriweather VF';
-    src: url('assets/fonts/Merriweather-Italic-VariableFont_opsz,wdth,wght.ttf') format('truetype');
-    font-weight: 100 900;
-    font-style: italic;
-}
-
-/*====================================================
-
-Lifeline-Footer
-   - Namespaced under .lifeline-footer
-   - Mobile-first, compact and accessible
-   - Customize via CSS variables at the top
-====================================================*/
-
-.lifeline-footer {
-  --lf-bg: transparent;                 /* override to match site if desired */
-  --lf-accent: #0b67ff;                 /* primary accent (links/icons) */
-  --lf-text: #fff;
-  --lf-muted: #6b7280;
-  --lf-radius: 8px;
-  --lf-gap: 8px;
-  --lf-padding-horizontal: 12px;
-  --lf-max-width: 320px;                /* reasonable width for a column block */
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
-}
-
-.lifeline-footer__inner {
-  background: var(--lf-bg);
-  color: var(--lf-text);
-  padding: var(--lf-padding-vertical) var(--lf-padding-horizontal);
-  max-width: var(--lf-max-width);
-  border-radius: var(--lf-radius);
-  display: flex;
-  flex-direction: column;
-  gap: var(--lf-gap);
-  box-sizing: border-box;
-}
-
-/* Title */
-.lifeline-footer__title {
-  font-weight: 700;
-  font-size: 20px;
-  color: var(--lf-text);
-}
-
-/* List reset */
-.lifeline-footer__list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: grid;
-  gap: 8px;
-}
-
-/* Each item */
-.lifeline-footer__item {
-  max-width: 175px;
-}
-
-/* Link styling */
-.lifeline-footer__link {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  padding: 6px;
-  border-radius: 6px;
-  color: inherit;
-  transition: background .12s ease, transform .08s ease;
-  outline: none;
-}
-
-/* Icon */
-.lifeline-footer__icon {
-  display: inline-flex;
-  width: 22px;
-  height: 22px;
-  align-items: center;
-  justify-content: center;
-  color: var(--lf-accent);
-}
-
-/* Label and meta */
-.lifeline-footer__label {
-  font-size: 0.92rem;
-  line-height: 1;
-  color: var(--lf-text);
-}
-
-/* Hover / focus */
-.lifeline-footer__link:hover,
-.lifeline-footer__link:focus {
-  background: rgba(11,103,255,0.06); /* subtle highlight */
-  transform: translateY(-1px);
-  text-decoration: none;
-}
-
-.lifeline-footer__link:focus {
-  box-shadow: 0 0 0 3px rgba(11,103,255,0.12);
-  border-radius: 6px;
-}
-
-/* RESPONSIVE: When this block has more horizontal space, show in two columns */
-@media (min-width: 520px) {
-  .lifeline-footer__inner {
-    max-width: 420px;
-  }
-
-  /* grid two columns for items (makes it more compact) */
-  .lifeline-footer__list {
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-}
-
-/* Compact variant if site wants an even smaller block */
-.lifeline-footer--compact .lifeline-footer__title {
-  display: none;
-}
-
-.lifeline-footer--compact .lifeline-footer__inner {
-  padding: 8px;
-  --lf-max-width: 260px;
-}
-
-/*====================================================
- Lifeline Float
-====================================================*/
-
-:root {
-  --lifeline-float-size: 60px;
-  --lifeline-float-bg: #007bff;
-  --lifeline-float-color: #fff;
-  --lifeline-float-radius: 50%;
-  --lifeline-float-panel-width: 260px;
-  --lifeline-float-panel-bg:hsl(200, 1%, 69%);
-
-  --lifeline-float-panel-color: #333;
-  --lifeline-float-shadow: 0 4px 12px rgba(0,0,0,0.3);
-  --lifeline-float-z: 9999;
-  --lifeline-float-bottom: 100px;
-  --lifeline-float-right: 20px;
-  --lifeline-float-transition: 0.3s ease;
-}
-
-.lifeline-float {
-  position: fixed;
-  bottom: var(--lifeline-float-bottom);
-  right: var(--lifeline-float-right);
-  z-index: var(--lifeline-float-z);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 10px;
-}
-
-.lifeline-float-btn {
-  width: var(--lifeline-float-size);
-  height: var(--lifeline-float-size);
-  border: none;
-  border-radius: var(--lifeline-float-radius);
-  background: var(--lifeline-float-bg);
-  color: var(--lifeline-float-color);
-  font-size: 1.5rem;
-  cursor: pointer;
-  box-shadow: var(--lifeline-float-shadow);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: background var(--lifeline-float-transition);
-}
-
-.lifeline-float-btn:hover {
-  background: darken(var(--lifeline-float-bg), 10%);
-}
-
-.lifeline-float-panel {
-  width: var(--lifeline-float-panel-width);
-  background: var(--lifeline-float-panel-bg);
-  color: var(--lifeline-float-panel-color);
-  border: 2px groove #afafaf;
-  border-radius: 8px;
-  box-shadow: var(--lifeline-float-shadow);
-  padding: 25px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity var(--lifeline-float-transition),
-              transform var(--lifeline-float-transition);
-  bottom: 100px;
-  right: 100px;
-  z-index: var(--lifeline-float-z);
-  position: fixed;
-}
-
-.lifeline-float-panel.active {
-  opacity: 1;
-  pointer-events: auto;
-  bottom: 100px;
-  right: 100px;
-  z-index: var(--lifeline-float-z);
-  position: fixed;
-
-}
-
-.lifeline-float-panel h3 {
-  margin-bottom: 10%;
-}
-
-.lifeline-float-panel a {
-  color: #007bff;
-  text-decoration: none;
-}
-
-.lifeline-float-panel a:hover {
-  text-decoration: underline;
-}
-
-.lifeline-panel-content {
-  font-family: Arial, sans-serif;
-  color: #222;
-}
-
-.lifeline-step {
-  display: none;
-}
-
-.lifeline-step.active {
-  display: block;
-  animation: fadeIn 0.3s ease-in-out;
-}
-
-.lifeline-message {
-  margin-bottom: 10px;
-  font-size: 1rem;
-}
-
-.lifeline-options button,
-.lifeline-link,
-.lifeline-back {
-  display: block;
-  width: 100%;
-  margin: 6px 0;
-  padding: 10px;
-  background: #0066cc;
-  color: white;
-  border: none;
-  border-radius: 4px;
-  text-align: center;
-  font-size: 0.95rem;
-  cursor: pointer;
-  text-decoration: none;
-}
-
-.lifeline-options button:hover,
-.lifeline-link:hover,
-.lifeline-back:hover {
-  background: #004999;
-}
-
-.lifeline-back {
-  background: #555;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(5px); }
-  to { opacity: 1; transform: translateY(0); }
 }

@@ -331,22 +331,17 @@ By utilizing a unique, but intuitive naming convention, this repository won't co
       [x] Scaffolding For banner.html
       [-] Polish Style Sheets For banner.html
       [x] Template banner.html Raw Code Into demo.html
-      [-] Add Collapse Button To banner.html 
-      [-] Scaffolding For footer.html
+      [x] Add Collapse Button To banner.html 
+      [x] Scaffolding For footer.html
       [-] Polish For footer.html
-      [-] Scaffolding For float.html
+      [x] Scaffolding For float.html
       [-] Polish For float.html
-      [-] Scaffolding For modal.html
-      [-] Polish For modal.html
       [-] Scaffolding For nav-item.html
       [-] Polish For nav-item.html
-      [?] Remove core.html?
       [x] Skeletonize and sanitize demo page  
       [-] Finish customization and installation instructions  
       [-] Compatability testing  
-      [-] Spell Check README
-      [-] Optional alternate styles (i.e. dark mode)  
-      [-] Optional JS support (if needed later)  
+      [-] Update README  
 
 [*Return to Top*](#shareable-lifeline-widget)
 

@@ -26,6 +26,22 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 });
 
+/*Float Intro Bubble*/
+// Wait for DOM
+document.addEventListener("DOMContentLoaded", () => {
+  const float = document.getElementById("lifeline-float-intro");
+
+  // Show intro bubble on load
+  setTimeout(() => {
+    float.classList.add("show-intro");
+  }, 500);
+
+  // Hide intro after a few seconds
+  setTimeout(() => {
+    float.classList.remove("show-intro");
+  }, 5000);
+});
+
 /*Banner Expand/Collapse*/
 
 const banner = document.querySelector('.lifeline-banner');
