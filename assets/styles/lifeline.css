@@ -11,7 +11,7 @@
 
 /*====================================================
 
-Reusable Style Rules
+Reusable Style Variables
 
 ====================================================*/
 
@@ -23,11 +23,11 @@ Reusable Style Rules
   --lifeline-float-panel-width: 260px;
   --lifeline-float-panel-bg:hsl(200, 1%, 69%);
   --lifeline-float-panel-color: #333;
-  --lifeline-float-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  --lifeline-float-shadow: 1px 2px 4px rgba(0,0,0,0.3);
   --lifeline-float-z: 9999;
   --lifeline-float-bottom: 100px;
   --lifeline-float-right: 20px;
-  --lifeline-float-transition: 0.3s ease;
+  --lifeline-float-transition: 0.4s ease-in-out;
   --lf-bg: transparent;                 /* override to match site if desired */
   --lf-accent: #0b67ff;                 /* primary accent (links/icons) */
   --lf-text: #fff;
@@ -83,12 +83,11 @@ Lifeline Banner
     border-right: 2px groove #333;
     border-bottom: 2px groove #333;
     width: 85%;
-    position: -webkit-sticky;
-    position: sticky;
-    bottom: -12%;
+    bottom: 0;
     margin-left: -30px;
-    overflow: hidden;
     transition: height 0.3 ease;
+    overflow: hidden;
+    position:fixed;
 }
 
 .lifeline-banner .banner-toggle {
@@ -101,13 +100,10 @@ Lifeline Banner
 
 .lifeline-banner.expanded {
   height: 175px;
-  bottom: 0;
 }
 
 .lifeline-banner.minimized {
   height: 85px;
-  width: 85%;
-  bottom: 0;
 }
 
 .lifeline-banner.closed {
@@ -343,7 +339,7 @@ Lifeline Float
   background: darken(var(--lifeline-float-bg), 10%);
 }
 
-.lifeline-float-intro {
+.lifeline-float-bubble {
   background: var(--lifeline-float-color);
   border-radius: 12px;
   padding: 4px 8px;
@@ -351,8 +347,8 @@ Lifeline Float
   font-size: 14px;
   width: 175px;
   opacity: 0;
-  transform: translateX(10px);
-  transition: opacity 0.3s ease, transform 0.3s ease;
+  transform: translateX(100px);
+  transition: opacity var(--lifeline-float-transition), transform var(--lifeline-float-transition);
   pointer-events: none;
   position: fixed;
   bottom: var(--lifeline-float-bottom);
@@ -360,15 +356,31 @@ Lifeline Float
   z-index: var(--lifeline-float-z);
   font-weight: 600;
   text-align: center;
+  border: 2px groove #007bff;
 }
 
-.lifeline-float-intro.show-intro {
+.bubble-tail {
+  position: fixed;
+  width: 25px;
+  height: 20px;
+  background: var(--lifeline-float-color);
+  bottom: 5px;
+  right: -15px;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
+  box-shadow: var(--lifeline-float-shadow);
+  opacity: 1;
+  pointer-events: none;
+  z-index: var(--lifeline-float-z);
+}
+
+.lifeline-float-bubble.show-intro {
   opacity: 1;
   transform: translateX(0);
   position: fixed;
-  bottom: 90px;
-  right: 80px;
+  bottom: 120px;
+  right: 95px;
   z-index: var(--lifeline-float-z);
+
 }
 
 .lifeline-float-panel {
