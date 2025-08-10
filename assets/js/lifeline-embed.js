@@ -5,6 +5,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   const widgets = [
     { containerId: 'lifeline-float-container', widgetHTMLUrl: '/widget/lifeline-float.html' },
     { containerId: 'lifeline-banner-container', widgetHTMLUrl: '/widget/lifeline-banner.html' },
+    { containerId: 'lifeline-footer-container', widgetHTMLUrl: '/widget/lifeline-footer.html' },
+    { containerId: 'lifeline-nav-item-container', widgetHTMLUrl: '/widget/lifeline-nav-item.html' },
     // Add more widgets here as needed
   ];
 
@@ -12,11 +14,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   async function fetchAndInjectWidget(containerId, widgetHTMLUrl) {
     const container = document.getElementById(containerId);
     if (!container) return; // No container? Skip.
-
     try {
       const response = await fetch(widgetHTMLUrl);
       if (!response.ok) throw new Error(`Failed to load widget from ${widgetHTMLUrl}`);
-
       const htmlText = await response.text();
       container.innerHTML = htmlText;
     } catch (error) {
@@ -37,27 +37,23 @@ document.addEventListener('DOMContentLoaded', async () => {
     // Add more 'else if' cases for other widgets as needed
   }
 });
-
 // ===== Your widget initialization functions below =====
 
 function initFloatWidget() {
       /*Float Button*/
   const btn = document.querySelector('.lifeline-float-btn');
   const panel = document.querySelector('.lifeline-float-panel');
-
   btn.addEventListener('click', (e) => {
     e.stopPropagation(); // Prevent click from bubbling up
     panel.classList.toggle('active');
     panel.setAttribute('aria-hidden', !panel.classList.contains('active'));
   });
-
   document.addEventListener('click', (e) => {
     if (!panel.contains(e.target) && !btn.contains(e.target)) {
       panel.classList.remove('active');
       panel.setAttribute('aria-hidden', 'true');
     }
 });
-
 /*Float Content*/
   document.querySelectorAll('[data-next]').forEach(btn => {
   btn.addEventListener('click', () => {
@@ -66,7 +62,6 @@ function initFloatWidget() {
     document.querySelector(`.lifeline-step[data-step="${nextStep}"]`).classList.add('active');
   });
 });
-
 /*Float Intro Bubble*/
   const float = document.getElementById("lifeline-float-bubble");
   if (float) {
@@ -81,22 +76,76 @@ function initFloatWidget() {
 }
 
 function initBannerWidget() {
+  const banner = document.querySelector('.lifeline-banner');
+  const toggleBtn = document.querySelector('.banner-toggle');
+  const idleTimeout = 8000; // 8 seconds before auto-close
+  let idleTimer;
 
-/*Banner Expand/Collapse*/
-const banner = document.querySelector('.lifeline-banner');
-const expandBtn = document.querySelector('.banner-toggle');
-
-expandBtn.addEventListener('click', () => {
-  if (banner.classList.contains('expanded')) {
-    // collapse to minimized
-    banner.classList.remove('expanded');
-    banner.classList.add('closed');
-  } else if (banner.classList.contains('minimized')) {
-    banner.classList.remove('minimized');
+  // Set banner state helpers
+  function setExpanded() {
     banner.classList.add('expanded');
+    banner.classList.remove('minimized', 'closed');
+    toggleBtn.style.display = 'block';
   }
-  });
-  console.log('Banner widget initialized');
-}
 
-// Add more init functions as you need
+  function setMinimized() {
+    banner.classList.add('minimized');
+    banner.classList.remove('expanded', 'closed');
+    toggleBtn.style.display = 'block';
+  }
+
+  function setClosed() {
+    banner.classList.add('closed');
+    banner.classList.remove('expanded', 'minimized');
+    toggleBtn.style.display = 'block';
+  }
+
+  // Auto-close banner after idleTimeout
+  function resetIdleTimer() {
+    clearTimeout(idleTimer);
+    if (!banner.classList.contains('closed')) {
+      idleTimer = setTimeout(() => {
+        setClosed();
+      }, idleTimeout);
+    }
+  }
+
+  // Scroll closes banner immediately
+  function onScroll() {
+    if (!banner.classList.contains('closed')) {
+      setClosed();
+      clearTimeout(idleTimer);
+    }
+  }
+
+  // Toggle button cycles through states
+  toggleBtn.addEventListener('click', () => {
+    if (banner.classList.contains('expanded')) {
+      setClosed();
+    } else if (banner.classList.contains('minimized')) {
+      setExpanded();
+    } else if (banner.classList.contains('closed')) {
+      setExpanded();
+    } else {
+      // Fallback to expanded if no state
+      setExpanded();
+    }
+    resetIdleTimer();
+  });
+
+  // Reset timer on user interaction with banner
+  ['mouseenter', 'mousemove', 'click', 'touchstart'].forEach(evt => {
+    banner.addEventListener(evt, resetIdleTimer);
+  });
+
+  // Throttle scroll event to avoid firing too often
+  let scrollTimeout;
+  window.addEventListener('scroll', () => {
+    if (scrollTimeout) clearTimeout(scrollTimeout);
+    scrollTimeout = setTimeout(onScroll, 100);
+  });
+
+  // Initialize: start minimized and start timer
+  setMinimized();
+  resetIdleTimer();
+};
