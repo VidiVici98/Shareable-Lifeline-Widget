@@ -1,4 +1,3 @@
-
 /* Global Scope Reset For Widget Only */
 [class^="lifeline-"], [class*="lifeline-"] {
     box-sizing: border-box;
@@ -10,7 +9,7 @@
 
 /*====================================================
 
-Reusable Style Variables
+Reusable Scoped Variables
 
 ====================================================*/
 
@@ -19,15 +18,18 @@ Reusable Style Variables
   --lifeline-global-primary: rgb(0, 123, 255);
   --lifeline-global-secondary: rgb(51, 51, 51);
   --lifeline-global-accent: rgb(206, 206, 206);
+  --lifeline-global-border-base: 1px;
+  --lifeline-global-border-medium: calc(var(--lifeline-global-border-base) * 2);
+  --lifeline-global-border-large: calc(var(--lifeline-global-border-base) * 3);
 
   --lifeline-float-button-bg: var(--lifeline-global-primary);
-  --lifeline-float-button-border: 3px groove var(--lifeline-global-secondary);
+  --lifeline-float-button-border: var(--lifeline-global-border-large) groove var(--lifeline-global-secondary);
   --lifeline-float-shadow: 2px 4px 4px rgba(0,0,0,0.4);
   --lifeline-float-pulse-interval: 10s;
   --lifeline-float-button-text: var(--lifeline-global-accent);
   --lifeline-float-bubble-bg: var(--lifeline-global-accent);
   --lifeline-float-bubble-radius: 8px;
-  --lifeline-float-bubble-border: 2px groove var(--lifeline-global-primary);
+  --lifeline-float-bubble-border: var(--lifeline-global-border-medium) groove var(--lifeline-global-primary);
   --lifeline-float-panel-width: 260px;
   --lifeline-float-panel-bg:rgba(175, 176, 177, 0.8);
   --lifeline-float-panel-color: var(--lifeline-global-secondary);
@@ -35,7 +37,6 @@ Reusable Style Variables
   --lifeline-float-transition: .6s ease-in-out;
   --lifeline-float-size: 80px;
   --lifeline-float-radius: 60%;
-  --lifeline-float-position: fixed;
   --lifeline-float-bottom: 95px;
   --lifeline-float-right: 10px;
 
@@ -49,11 +50,30 @@ Reusable Style Variables
 
   --lifeline-banner-bg: linear-gradient(#273533f2, #47607cdc); 
   --lifeline-banner-text: var(--lifeline-global-accent);  
-  --lifeline-banner-border: 2px groove var(--lifeline-global-secondary);
+  --lifeline-banner-border: var(--lifeline-global-border-medium) groove var(--lifeline-global-secondary);
   --lifeline-banner-radius: 0.5rem;  
   --lifeline-banner-bottom: 0;    
   --lifeline-banner-button-bg: var(--lifeline-global-secondary);
   --lifeline-banner-button-spacing: 0.5rem;
+  --lifeline-banner-image-phonePop-Y: 25px;
+  --lifeline-banner-image-phonePop-repeat: 2;
+  --lifeline-banner-image-phonePop-idle-delay: 60s;
+  
+}
+
+/* Playfair Display */
+@font-face {
+    font-family: 'Playfair Display';
+    src: url('assets/fonts/PlayfairDisplay-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'Playfair Display';
+    src: url('assets/fonts/PlayfairDibordersplay-Italic.ttf') format('truetype');
+    font-weight: 400;
+    font-style: italic;
 }
 
 /*====================================================
@@ -91,15 +111,15 @@ Lifeline Banner
 }
 
 .lifeline-banner.expanded {
-  height: 120px;
+  height: 7.5rem;
 }
 
 .lifeline-banner.minimized {
-  height: 70px;
+  height: 4.375rem;
 }
 
 .lifeline-banner.closed {
-  height: 10px;
+  height: .625rem;
 }
 
 .lifeline-banner .lifeline-banner__inner {
@@ -109,31 +129,42 @@ Lifeline Banner
     width: 100%;
     justify-content: space-between;
     color: var(--lifeline-banner-text);
-    gap: 0.5rem;
+    gap: 8px;
     flex-wrap: wrap;
-    padding-top: .5rem;
+    padding-top: 8px;
 }
 
 /* Visual / Image Container */
-.lifeline-banner.expanded .lifeline-banner__visual {
+.lifeline-banner .lifeline-banner__visual {
     overflow: visible;
-    height: 200px;
+    height: 12.5rem;
     margin-left: 150px;
     position: absolute;
 }
 
-.lifeline-banner.minimized .lifeline-banner__visual {
-    overflow: visible;
-    height: 180px;
-    margin-left: 150px;
-    position: absolute;
+.lifeline-banner .lifeline-banner-image {
+  transform: scale(1.5) translateY(30px);
 }
 
-.lifeline-banner.closed .lifeline-banner__visual {
-    overflow: visible;
-    height: 180px;
-    margin-left: 150px;
-    position: absolute;
+.lifeline-banner.minimized .lifeline-banner-image{
+  animation: phonePop 1.25s ease 8s var(--lifeline-banner-image-phonePop-repeat);
+}
+
+ .lifeline-banner.closed .lifeline-banner-image{
+  animation: phonePop 1.25s ease var(--lifeline-banner-image-phonePop-idle-delay) var(--lifeline-banner-image-phonePop-repeat), 
+  phonePop 1.25s ease calc(var(--lifeline-banner-image-phonePop-idle-delay) * 2) var(--lifeline-banner-image-phonePop-repeat), 
+  phonePop 1.25s ease calc(var(--lifeline-banner-image-phonePop-idle-delay) * 3) var(--lifeline-banner-image-phonePop-repeat);
+ }
+
+.lifeline-banner.minimized:hover .lifeline-banner-image,
+.lifeline-banner.closed:hover .lifeline-banner-image, 
+.lifeline-banner.expanded:hover .lifeline-banner-image {
+  animation: phonePop 1.25s ease var(--lifeline-banner-image-phonePop-repeat);
+}
+
+@keyframes phonePop {
+  0%, 49.9%, 50.1% 100% { transform: translateY(30) scale(1.5); }
+  50% { transform: translateY(var(--lifeline-banner-image-phonePop-Y)) scale(1.5); }
 }
 
 /* Text Content */
@@ -147,16 +178,15 @@ Lifeline Banner
     font-size: 1.75rem;
     font-style: italic;
     font-weight: bold;
-    text-shadow: 1px 2px 2px #111;
+    text-shadow: .0625rem .125rem .125rem #111;
 }
 
 .lifeline-banner .lifeline-banner__desc {
-
     color: var(--lifeline-banner-text);
     font-size: 1rem;
     font-style: italic;
-    line-height: 1.25rem;
-    text-shadow: 1px 2px 2px #111;
+    line-height: 1.25em;
+    text-shadow: .0625rem .125rem .125rem #111;
 }
 
 /* Call-to-Action Buttons */
@@ -180,8 +210,8 @@ Lifeline Banner
     border: var(--lifeline-banner-border);
     border-radius: var( --lifeline-footer-radius);
     font-weight: bold;
-    width: 150px;
-    height: 30px;
+    width: 9.375rem;
+    height: 1.75rem;
     align-content: end;
 }
 
@@ -233,7 +263,7 @@ Lifeline-Footer
 }
 
 /* List reset */
-.lifeline-footer__list {
+.lifeline-footer__inner .lifeline-footer__list {
   list-style: none;
   padding: 0;
   margin: 0;
@@ -242,12 +272,12 @@ Lifeline-Footer
 }
 
 /* Each item */
-.lifeline-footer__item {
+.lifeline-footer__inner .lifeline-footer__item {
   max-width: 175px;
 }
 
 /* Link styling */
-.lifeline-footer__link {
+.lifeline-footer__inner .lifeline-footer__link {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -260,21 +290,21 @@ Lifeline-Footer
 }
 
 /* Label and meta */
-.lifeline-footer__label {
+.lifeline-footer__inner .lifeline-footer__label {
   font-size: 1rem;
   line-height: 1;
   color: var(--lifeline-footer-text);
 }
 
 /* Hover / focus */
-.lifeline-footer__link:hover,
+.lifeline-footer__inner .lifeline-footer__link:hover,
 .lifeline-footer__link:focus {
   background: rgba(11,103,255,0.06); 
   transform: translateY(-1px);
   text-decoration: none;
 }
 
-.lifeline-footer__link:focus {
+.lifeline-footer__inner .lifeline-footer__link:focus {
   box-shadow: 0 0 0 3px rgba(11,103,255,0.12);
   border-radius: var( --lifeline-footer-radius);
 }
@@ -309,7 +339,7 @@ Lifeline Float
 ====================================================*/
 
 .lifeline-float {
-  position: var(--lifeline-float-position);
+  position: fixed;
   bottom: var(--lifeline-float-bottom);
   right: var(--lifeline-float-right);
   z-index: 9999;
@@ -319,7 +349,7 @@ Lifeline Float
   gap: 10px;
 }
 
-.lifeline-float-btn {
+.lifeline-float .lifeline-float-btn {
   width: var(--lifeline-float-size);
   height: var(--lifeline-float-size);
   border: 8px groove rgba(0, 0, 0, 0);
@@ -349,24 +379,24 @@ Lifeline Float
   }
 }
 
-.lifeline-float-btn:hover {
+.lifeline-float .lifeline-float-btn:hover {
   background: radial-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.0)) !important;
   backdrop-filter: blur(4px) !important;
   border: 3px groove rgba(0, 0, 0, .1) !important;
 }
 
-.lifeline-float-bubble {
+.lifeline-float .lifeline-float-bubble {
   background: var(--lifeline-float-bubble-bg);
   border-radius: var(--lifeline-float-bubble-radius);
   padding: 4px 8px;
   box-shadow: var(--lifeline-float-shadow);
   font-size: 1rem;
-  width: 175px;
+  width: 11rem;
   opacity: 0;
   transform: translateX(100px);
   transition: opacity var(--lifeline-float-transition), transform var(--lifeline-float-transition);
   pointer-events: none;
-  position: var(--lifeline-float-position);
+  position: fixed;
   bottom: var(--lifeline-float-bottom);
   right: var(--lifeline-float-right);
   font-weight: bold;
@@ -374,10 +404,10 @@ Lifeline Float
   border: var(--lifeline-float-bubble-border);
 }
 
-.bubble-tail {
-  position: var(--lifeline-float-position);
-  width: 25px;
-  height: 20px;
+.lifeline-float .bubble-tail {
+  position: fixed;
+  width: 1.5625rem;
+  height: 1.25rem;
   background: var(--lifeline-float-bubble-bg);
   bottom: 5px;
   right: -15px;
@@ -387,15 +417,15 @@ Lifeline Float
   pointer-events: none;
 }
 
-.lifeline-float-bubble.show-intro {
+.lifeline-float .lifeline-float-bubble.show-intro {
   opacity: 1;
   transform: translateX(0);
-  position: var(--lifeline-float-position);
+  position: fixed;
   bottom: 120px;
   right: 95px;
 }
 
-.lifeline-float-panel {
+.lifeline-float .lifeline-float-panel {
   width: var(--lifeline-float-panel-width);
   background: var(--lifeline-float-panel-bg);
   backdrop-filter: blur(4px);
@@ -410,41 +440,42 @@ Lifeline Float
               transform var(--lifeline-float-transition);
   bottom: var(--lifeline-float-panel-margin);
   right: var(--lifeline-float-panel-margin);
-  position: var(--lifeline-float-position);
+  position: fixed;
 }
 
-.lifeline-float-panel.active {
+.lifeline-float .lifeline-float-panel.active {
   opacity: 1;
   pointer-events: auto;
   bottom: var(--lifeline-float-panel-margin);
   right: var(--lifeline-float-panel-margin);
-  position: var(--lifeline-float-position);
+  position: fixed;
+  text-align: center;
 }
 
-.lifeline-float-panel h3 {
+.lifeline-float .lifeline-float-panel h3 {
   margin-bottom: 10%;
 }
 
-.lifeline-float-panel a {
+.lifeline-float .lifeline-float-panel a {
   color: var(--lifeline-float-button-text);
   text-decoration: none;
 }
 
-.lifeline-float-panel a:hover {
+.lifeline-float .lifeline-float-panel a:hover {
   text-decoration: underline;
 }
 
-.lifeline-panel-content {
+.lifeline-float .lifeline-panel-content {
   color: #222;
 }
 
-.lifeline-step {
+.lifeline-float .lifeline-step {
   display: none;
 }
 
-.lifeline-step.active {
+.lifeline-float .lifeline-step.active {
   display: block;
-  animation: lifeline-float-step-fadeIn 0.6s ease-in-out;
+  animation: lifeline-float-step-fadeIn var(--lifeline-float-transition);
 }
 
 @keyframes lifeline-float-step-fadeIn {
@@ -452,13 +483,13 @@ Lifeline Float
   to { opacity: 1; transform: translateY(0); }
 }
 
-.lifeline-message {
+.lifeline-float .lifeline-message {
   margin-bottom: 10px;
   font-size: 1rem;
   font-weight: bold;
 }
 
-.lifeline-options button,
+.lifeline-float .lifeline-options button,
 .lifeline-link,
 .lifeline-back {
   display: block;
@@ -475,28 +506,12 @@ Lifeline Float
   text-decoration: none;
 }
 
-.lifeline-options button:hover,
+.lifeline-float .lifeline-options button:hover,
 .lifeline-link:hover,
 .lifeline-back:hover {
   background: var(--lifeline-float-button-bg);
 }
 
-.lifeline-back {
+.lifeline-float .lifeline-back {
   background: #555;
-}
-
-/* Playfair Display Regular */
-@font-face {
-    font-family: 'Playfair Display';
-    src: url('assets/fonts/PlayfairDisplay-Regular.ttf') format('truetype');
-    font-weight: 400;
-    font-style: normal;
-}
-
-/* Playfair Display Italic */
-@font-face {
-    font-family: 'Playfair Display';
-    src: url('assets/fonts/PlayfairDisplay-Italic.ttf') format('truetype');
-    font-weight: 400;
-    font-style: italic;
 }
