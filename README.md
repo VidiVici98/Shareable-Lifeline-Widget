@@ -339,8 +339,10 @@ By utilizing a unique, but intuitive naming convention, this repository won't co
       [-] Scaffolding For nav-item.html
       [-] Polish For nav-item.html
       [x] Skeletonize and sanitize demo page  
-      [-] Finish customization and installation instructions  
+      [-] Finish customization and installation instructions
+      [-] Configure intro.js for guided walk-through of demo.html
       [-] Compatability testing  
+      [-] Ensure Proper Class/ID Names and Scoping
       [-] Update README  
 
 [*Return to Top*](#shareable-lifeline-widget)

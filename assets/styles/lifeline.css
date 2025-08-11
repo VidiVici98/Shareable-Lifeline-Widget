@@ -2,7 +2,8 @@
 /* Global Scope Reset For Widget Only */
 [class^="lifeline-"], [class*="lifeline-"] {
     box-sizing: border-box;
-    font-family: Playfair Display, sans-serif;
+    font-family: 'Playfair Display', sans-serif;
+    font-size: 16px;
     margin: 0;
     padding: 0;
 }
@@ -14,36 +15,44 @@ Reusable Style Variables
 ====================================================*/
 
 :root {
-  --lifeline-float-bg: rgb(0, 123, 255);
-  --lifeline-float-shadow: 1px 2px 4px rgba(0,0,0,0.3);
-  --lifeline-float-button-text: rgb(209, 209, 209);
-  --lifeline-float-bubble-bg: rgb(209, 209, 209);
+
+  --lifeline-global-primary: rgb(0, 123, 255);
+  --lifeline-global-secondary: rgb(51, 51, 51);
+  --lifeline-global-accent: rgb(206, 206, 206);
+
+  --lifeline-float-button-bg: var(--lifeline-global-primary);
+  --lifeline-float-button-border: 3px groove var(--lifeline-global-secondary);
+  --lifeline-float-shadow: 2px 4px 4px rgba(0,0,0,0.4);
+  --lifeline-float-pulse-interval: 10s;
+  --lifeline-float-button-text: var(--lifeline-global-accent);
+  --lifeline-float-bubble-bg: var(--lifeline-global-accent);
   --lifeline-float-bubble-radius: 8px;
-  --lifeline-float-bubble-border: 2px groove var(--lifeline-float-bg);
+  --lifeline-float-bubble-border: 2px groove var(--lifeline-global-primary);
   --lifeline-float-panel-width: 260px;
-  --lifeline-float-panel-bg:rgb(175, 176, 177);
-  --lifeline-float-panel-color: rgb(51, 51, 51);
-  --lifeline-float-transition: 0.4s ease-in-out;
-  --lifeline-float-size: 70px;
+  --lifeline-float-panel-bg:rgba(175, 176, 177, 0.8);
+  --lifeline-float-panel-color: var(--lifeline-global-secondary);
+  --lifeline-float-panel-margin: 100px;
+  --lifeline-float-transition: .6s ease-in-out;
+  --lifeline-float-size: 80px;
   --lifeline-float-radius: 60%;
   --lifeline-float-position: fixed;
-  --lifeline-float-bottom: 100px;
-  --lifeline-float-right: 20px;
-  --lifeline-float-z: 9999;
+  --lifeline-float-bottom: 95px;
+  --lifeline-float-right: 10px;
+
   --lifeline-footer-bg: transparent;                 
-  --lifeline-footer-text: rgb(209, 209, 209);
+  --lifeline-footer-text: var(--lifeline-global-accent);
   --lifeline-footer-muted: rgb(107, 114, 128);
   --lifeline-footer-radius: 8px;
   --lifeline-footer-gap: 8px;
   --lifeline-footer-padding-horizontal: 12px;
   --lifeline-footer-max-width: 320px;
 
-  --lifeline-banner-bg: rgba(39, 53, 51, 0.95); 
-  --lifeline-banner-text: rgb(175, 176, 177);  
-  --lifeline-banner-border: 2px groove var(--lifeline-banner-button-bg);
+  --lifeline-banner-bg: linear-gradient(#273533f2, #47607cdc); 
+  --lifeline-banner-text: var(--lifeline-global-accent);  
+  --lifeline-banner-border: 2px groove var(--lifeline-global-secondary);
   --lifeline-banner-radius: 0.5rem;  
   --lifeline-banner-bottom: 0;    
-  --lifeline-banner-button-bg: rgb(51, 51, 51);
+  --lifeline-banner-button-bg: var(--lifeline-global-secondary);
   --lifeline-banner-button-spacing: 0.5rem;
 }
 
@@ -58,17 +67,17 @@ Lifeline Banner
     border-radius: 20px;
     border-bottom-right-radius: 0;
     border-bottom-left-radius: 0;
-    border-top: var(--lifeline-banner-border);
-    border-right: var(--lifeline-banner-border);
-    border-bottom: var(--lifeline-banner-border);
+    border: var(--lifeline-banner-border);
+    border-left: none;
     width: 85%;
     bottom: var(--lifeline-banner-bottom);
-    margin-left: -5rem;
+    margin-left: -100px;
     overflow: visible;
-    position:fixed;
+    position: fixed;
     backdrop-filter: blur(4px);
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4),
-    2px 4px 8px rgba(0,0,0,0.6);
+    box-shadow: 
+                2px 4px 6px rgba(0,0,0,0.3), 
+                4px 6px 8px rgba(17, 17, 17, 0.5);
 }
 
 .lifeline-banner .banner-toggle {
@@ -137,7 +146,7 @@ Lifeline Banner
 .lifeline-banner .lifeline-banner__title {
     font-size: 1.75rem;
     font-style: italic;
-    font-weight: bolder;
+    font-weight: bold;
     text-shadow: 1px 2px 2px #111;
 }
 
@@ -183,7 +192,7 @@ Lifeline Banner
 .lifeline-banner__alt-lang{
     text-align: right;
     margin-right: 5%;
-    font-size: .8rem;
+    font-size: 1rem;
 }
 
 
@@ -244,7 +253,7 @@ Lifeline-Footer
   gap: 10px;
   text-decoration: none;
   padding: 6px;
-  border-radius: var( --lifeline-footer-radius);
+  border-radius: var(--lifeline-footer-radius);
   color: inherit;
   transition: transform .08s ease;
   outline: none;
@@ -303,7 +312,7 @@ Lifeline Float
   position: var(--lifeline-float-position);
   bottom: var(--lifeline-float-bottom);
   right: var(--lifeline-float-right);
-  z-index: var(--lifeline-float-z);
+  z-index: 9999;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -313,23 +322,42 @@ Lifeline Float
 .lifeline-float-btn {
   width: var(--lifeline-float-size);
   height: var(--lifeline-float-size);
-  border: none;
+  border: 8px groove rgba(0, 0, 0, 0);
+  border-radius: var(--lifeline-float-radius);
   background: transparent;
   font-size: 2rem;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
- 
+  animation: pulse var(--lifeline-float-pulse-interval) ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 84%, 87%, 100% {
+    background: transparent;
+    border: 8px groove rgba(0, 0, 0, .0);
+  }
+    85% {
+    background: radial-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.0));
+    border: 3px groove rgba(0, 0, 0, .1);
+  }
+
+    84.5%, 86% {
+    background: radial-gradient(rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0.0));
+    border: 6px groove rgba(0, 0, 0, .05);
+  }
 }
 
 .lifeline-float-btn:hover {
-  background: darken(var(--lifeline-float-bg), 10%);
+  background: radial-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.0)) !important;
+  backdrop-filter: blur(4px) !important;
+  border: 3px groove rgba(0, 0, 0, .1) !important;
 }
 
 .lifeline-float-bubble {
   background: var(--lifeline-float-bubble-bg);
-  border-radius: var( --lifeline-float-bubble-radius);
+  border-radius: var(--lifeline-float-bubble-radius);
   padding: 4px 8px;
   box-shadow: var(--lifeline-float-shadow);
   font-size: 1rem;
@@ -341,7 +369,6 @@ Lifeline Float
   position: var(--lifeline-float-position);
   bottom: var(--lifeline-float-bottom);
   right: var(--lifeline-float-right);
-  z-index: var(--lifeline-float-z);
   font-weight: bold;
   text-align: center;
   border: var(--lifeline-float-bubble-border);
@@ -358,7 +385,6 @@ Lifeline Float
   box-shadow: var(--lifeline-float-shadow);
   opacity: 1;
   pointer-events: none;
-  z-index: var(--lifeline-float-z);
 }
 
 .lifeline-float-bubble.show-intro {
@@ -367,12 +393,12 @@ Lifeline Float
   position: var(--lifeline-float-position);
   bottom: 120px;
   right: 95px;
-  z-index: var(--lifeline-float-z);
 }
 
 .lifeline-float-panel {
   width: var(--lifeline-float-panel-width);
   background: var(--lifeline-float-panel-bg);
+  backdrop-filter: blur(4px);
   color: var(--lifeline-float-panel-color);
   border: var(--lifeline-float-bubble-border);
   border-radius: var(--lifeline-float-bubble-radius);
@@ -382,18 +408,16 @@ Lifeline Float
   pointer-events: none;
   transition: opacity var(--lifeline-float-transition),
               transform var(--lifeline-float-transition);
-  bottom: 100px;
-  right: 100px;
-  z-index: var(--lifeline-float-z);
+  bottom: var(--lifeline-float-panel-margin);
+  right: var(--lifeline-float-panel-margin);
   position: var(--lifeline-float-position);
 }
 
 .lifeline-float-panel.active {
   opacity: 1;
   pointer-events: auto;
-  bottom: 100px;
-  right: 100px;
-  z-index: var(--lifeline-float-z);
+  bottom: var(--lifeline-float-panel-margin);
+  right: var(--lifeline-float-panel-margin);
   position: var(--lifeline-float-position);
 }
 
@@ -420,7 +444,12 @@ Lifeline Float
 
 .lifeline-step.active {
   display: block;
-  animation: fadeIn 0.3s ease-in-out;
+  animation: lifeline-float-step-fadeIn 0.6s ease-in-out;
+}
+
+@keyframes lifeline-float-step-fadeIn {
+  from { opacity: 0; transform: translateY(50px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .lifeline-message {
@@ -436,9 +465,9 @@ Lifeline Float
   width: 100%;
   margin: 6px 0;
   padding: 10px;
-  background: var(--lifeline-float-bg);
+  background: var(--lifeline-float-button-bg);
   color: var(--lifeline-float-button-text);
-  border: none;
+  border: var(--lifeline-float-button-border);
   border-radius: var( --lifeline-float-bubble-radius);
   text-align: center;
   font-size: 1rem;
@@ -449,16 +478,11 @@ Lifeline Float
 .lifeline-options button:hover,
 .lifeline-link:hover,
 .lifeline-back:hover {
-  background: var(--lifeline-float-bg);
+  background: var(--lifeline-float-button-bg);
 }
 
 .lifeline-back {
   background: #555;
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; transform: translateY(5px); }
-  to { opacity: 1; transform: translateY(0); }
 }
 
 /* Playfair Display Regular */
@@ -472,23 +496,7 @@ Lifeline Float
 /* Playfair Display Italic */
 @font-face {
     font-family: 'Playfair Display';
-    src: url('assets/fonts/PlayfairDisplay-Italic.ttf') format('trutype');
+    src: url('assets/fonts/PlayfairDisplay-Italic.ttf') format('truetype');
     font-weight: 400;
-    font-style: italic;
-}
-
-/* Merriweather Variable (Weight + Optical Size) */
-@font-face {
-    font-family: 'Merriweather VF';
-    src: url('assets/fonts/Merriweather-VariableFont_opsz,wdth,wght.ttf') format('truetype');
-    font-weight: 100 900;
-    font-style: normal;
-}
-
-/* Merriweather Italic */
-@font-face {
-    font-family: 'Merriweather VF';
-    src: url('assets/fonts/Merriweather-Italic-VariableFont_opsz,wdth,wght.ttf') format('truetype');
-    font-weight: 100 900;
     font-style: italic;
 }

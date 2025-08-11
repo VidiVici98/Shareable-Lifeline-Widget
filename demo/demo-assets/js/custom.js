@@ -50,11 +50,13 @@
 
     });
 
-	
+	// IntroJS Widget Walkthrough
 
-	
-
-
-
-
+  document.addEventListener('DOMContentLoaded'), () => {
+    introJs.tour().start();
+    introJsl.hint().addHints();
+  }
 })(window.jQuery);
+
+
+
