@@ -78,7 +78,7 @@ function initFloatWidget() {
 function initBannerWidget() {
   const banner = document.querySelector('.lifeline-banner');
   const toggleBtn = document.querySelector('.banner-toggle');
-  const idleTimeout = 8000; // 8 seconds before auto-close
+  const idleTimeout = 12000; // 8 seconds before auto-close
   let idleTimer;
 
   // Set banner state helpers
@@ -128,7 +128,7 @@ function initBannerWidget() {
       setExpanded();
     } else {
       // Fallback to expanded if no state
-      setExpanded();
+      setMinimized();
     }
     resetIdleTimer();
   });
@@ -142,7 +142,7 @@ function initBannerWidget() {
   let scrollTimeout;
   window.addEventListener('scroll', () => {
     if (scrollTimeout) clearTimeout(scrollTimeout);
-    scrollTimeout = setTimeout(onScroll, 100);
+    scrollTimeout = setTimeout(onScroll, 3000);
   });
 
   // Initialize: start minimized and start timer
