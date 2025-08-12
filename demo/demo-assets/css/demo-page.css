@@ -1,25 +1,10 @@
 /*
 Shareable Lifeline Web-Widget Demo Page
-*/
-
-/* ---------------------------------------------
-Table of contents
-------------------------------------------------
-01. font & reset css
-02. reset
-03. global styles
-04. header
-05. banner
-06. features
-07. testimonials
-08. contact
-09. footer
-10. preloader
-11. search
-12. portfolio
-
---------------------------------------------- */
 /* 
+
+
+
+
 ---------------------------------------------
 font & reset css
 --------------------------------------------- 
@@ -122,20 +107,6 @@ body {
     overflow-x: hidden;
   }
  
-
-.main-white-button a {
-  display: inline-block;
-  background-color: #fff;
-  font-size: 15px;
-  font-weight: 400;
-  color: #2a2a2a;
-  text-transform: capitalize;
-  padding: 12px 25px;
-  border-radius: 7px;
-  letter-spacing: 0.25px;
-  transition: all .3s;
-}
-
 .main-white-button a i {
   margin-right: 10px;
   width: 22px;
@@ -147,12 +118,7 @@ body {
   text-align: center;
   font-size: 12px;
   line-height: 22px;
-}
-
-.main-white-button a:hover {
-  background-color: #8d99af;
-  color: #fff;
-}
+  }
 }
 
 /* 
@@ -169,11 +135,6 @@ header
   left: 0px;
   right: 0px;
   box-shadow: 0px 0px 10px rgba(0,0,0,0.15)!important;
-}
-
-.background-header .logo,
-.background-header .main-nav .nav li a {
-  color: #a2f1f1!important;
 }
 
 .background-header .main-nav .nav li:hover a {
@@ -621,8 +582,6 @@ header
   }
 }
 
-
-
 /* 
 ---------------------------------------------
 Banner Style
@@ -647,10 +606,6 @@ Banner Style
   text-transform: capitalize;
   margin-top: 15px;
   margin-bottom: 45px;
-}
-
-.main-banner ul.categories li .icon img {
-  max-width: 27px;
 }
 
 form#search-form {
@@ -953,204 +908,6 @@ Page Heading
   margin-left: 25px;
 }
 
-/*
----------------------------------------
-Category Post
----------------------------------------
-*/
-
-.category-post {
-  overflow: hidden;
-  margin-top: 0px;
-  margin-bottom: 120px;
-}
-
-.category-post .naccs {
-  position: relative;
-  border-radius: 7px;
-}
-
-.category-post .icon {
-  display: inline-block;
-  width: 66px;
-  height: 66px;
-  border-radius: 50%;
-  text-align: center;
-  line-height: 62px;
-  color: #8d99af;
-  background-color: #fff;
-  margin-right: 15px;
-}
-
-.category-post .naccs .menu div h4 {
-  position: absolute;
-  left: 81px;
-  top: 50%;
-  color: #fff;
-  transform: translateY(-50%);
-  font-size: 15px;
-  font-weight: 400;
-  width: 100%;
-  display: inline;
-}
-
-.category-post .icon img {
-  max-width: 27px;
-}
-
-.category-post .naccs .menu div.first-thumb  {
-  border-bottom-left-radius: 7px;
-}
-
-.category-post .naccs .menu div.last-thumb {
-  margin-bottom: 0px;
-  border-bottom-right-radius: 7px;
-}
-
-.category-post .naccs .menu div {
-  color: #fff;
-  margin: 0px;
-  width: 20%;
-  font-size: 10px;
-  background-color: #8d99af;
-  height: 132px;
-  line-height: 132px;
-  display: inline-block;
-  text-align: left;
-  cursor: pointer;
-  position: relative;
-  transition: 1s all cubic-bezier(0.075, 0.82, 0.165, 1);
-}
-
-.category-post .naccs .menu div .thumb {
-  padding: 30px 0px;
-  margin-left: 25px;
-  margin-right: 25px;
-}
-
-.category-post .naccs .menu div.active,
-.category-post .naccs .menu div.active .thumb {
-  background-color: #2b2d42;
-}
-
-.category-post ul.nacc {
-  position: relative;
-  min-height: 100%;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  transition: 0.5s all cubic-bezier(0.075, 0.82, 0.165, 1);
-}
-
-.category-post ul.nacc li {
-  opacity: 0;
-  transform: translateX(-50px);
-  position: absolute;
-  list-style: none;
-  transition: 1s all cubic-bezier(0.075, 0.82, 0.165, 1);
-}
-
-.category-post ul.nacc li.active {
-  transition-delay: 0.3s;
-  position: relative;
-  z-index: 2;
-  opacity: 1;
-  transform: translateX(0px);
-}
-
-.category-post ul.nacc li {
-  width: 100%;
-}
-
-.category-post .nacc .thumb h4 {
-  color: #2a2a2a;
-  font-size: 20px;
-  font-weight: 700;
-  line-height: 35px;
-  margin-bottom: 25px;
-}
-
-.category-post .nacc .thumb .main-white-button {
-  text-align: right;
-  margin-top: 40px;
-}
-
-.category-post .nacc .thumb .main-white-button a {
-  background-color: #8d99af;
-  color: #fff;
-}
-
-.category-post .nacc .thumb .main-white-button a i {
-  background-color: #fff;
-  color: #8d99af;
-}
-
-.category-post .top-content {
-  margin-top: 80px;
-  padding-bottom: 60px;
-  border-bottom: 1px solid #eee;
-  margin-bottom: 60px;
-}
-
-.category-post .description {
-  padding-bottom: 60px;
-  border-bottom: 1px solid #eee;
-  margin-bottom: 60px;
-}
-
-.category-post .general-info p {
-  margin-bottom: 30px;
-}
-
-.category-post .top-content .top-icon {
-  background-color: #2b2d42;
-  width: 250px;
-  height: 132px;
-  border-radius: 7px;
-  position: relative;
-  padding: 30px;
-  display: inline-block;
-}
-
-.category-post .top-content .top-icon h4 {
-  position: absolute;
-  left: 30px;
-  top: 50%;
-  color: #fff;
-  transform: translateY(-50%);
-  font-size: 15px;
-  font-weight: 400;
-  width: 100%;
-  display: inline;
-}
-
-.category-post .top-content .top-icon .icon {
-  display: inline-block;
-  width: 66px;
-  height: 66px;
-  border-radius: 50%;
-  text-align: center;
-  line-height: 62px;
-  color: #8d99af;
-  background-color: #fff;
-  margin-right: 15px;
-  left: 0;
-}
-
-.category-post .nacc .thumb .text-icon img {
-  max-width: 30px;
-  margin-right: 10px;
-}
-
-.category-post .nacc .thumb span.list-item {
-  font-size: 15px;
-  color: #8d99af;
-  font-weight: 500;
-  line-height: 30px;
-}
-
-
-
 /* 
 ---------------------------------------------
 Pre Loader
@@ -1258,56 +1015,8 @@ responsive
 */
 
 @media (max-width: 1200px) {
-  .popular-categories .icon {
-    margin-left: 50%;
-    transform: translateX(-33px);
-    text-align: center;
-    display: inline-block;
-  }
-  .category-post .naccs .menu div.active .thumb {
-    position: relative;
-  }
-  .category-post .icon {
-    position: absolute;
-    left: 50%;
-    transform: translateX(15px);
-  }
-  .category-post .top-content .top-icon h4 { 
-    left: 86px;
-  }
   form#search-form {
     padding: 30px;
-  }
-  .popular-categories .naccs .menu .thumb,
-  .category-post .naccs .menu div h4 {
-    color: transparent;
-  }
-  .recent-listing .item .right-content,
-  .listing-page .item .right-content {
-    padding: 30px;
-    position: relative;
-  }
-  .recent-listing .item .right-content h4,
-  .listing-page .item .right-content h4 {
-    margin-bottom: 10px;
-  }
-  .recent-listing .item .right-content .main-white-button,
-  .listing-page .item .right-content .main-white-button {
-    left: 30px;
-    bottom: -30px;
-  }
-  .recent-listing .item .right-content span.price,
-  .listing-page .item .right-content span.price {
-    margin-top: 15px;
-  }
-  .recent-listing .item .right-content ul.rate,
-  .listing-page .item .right-content ul.rate {
-    left: 30px;
-    top: -5px;
-  }
-  .recent-listing .item .right-content span.details,
-  .listing-page .item .right-content span.details {
-    margin-bottom: 15px;
   }
 }
 
@@ -1321,78 +1030,10 @@ responsive
   form#search-form button {
     border-radius: 7px;
   }
-  .listing-page .naccs .menu {
-    margin-bottom: 30px;
-  }
-  .popular-categories .nacc .thumb .left-text {
-    margin: 30px;
-  }
-  .popular-categories .nacc .thumb .right-image {
-    padding: 0px;
-    margin: 0px 30px 30px 30px;
-    display: block;
-  }
-  .popular-categories .naccs .menu div.first-thumb {
-    border-top-right-radius: 7px;
-  }
-  .popular-categories .naccs .menu div.last-thumb {
-    border-bottom-left-radius: 0px;
-  }
-  .recent-listing .item .left-image,
-  .listing-page .item .left-image {
-    float: none;
-    width: 100%;
-  }
-  .category-post .top-content .top-icon .icon {
-    left: 45%;
-  }
-  .recent-listing .item .left-image,
-  .listing-page .item .left-image {
-    border-bottom-left-radius: 0px;
-    border-top-right-radius: 7px;
-  }
-  .recent-listing .item .listing-item,
-  .listing-page .item .listing-item {
-    display: inline-block;
-  }
-  .recent-listing .item .right-content ul.rate,
-  .listing-page .item .right-content ul.rate {
-    top: 20px;
-  }
-  .recent-listing .item .right-content .main-white-button,
-  .listing-page .item .right-content .main-white-button {
-    position: relative;
-    left: 0px;
-    bottom: 0px;
-    margin-top: 30px;
-  }
-  .recent-listing .item .right-content h4 {
-    margin-top: 20px;
-  }
   footer {
     text-align: center;
   }
-  footer .about,
-  footer .helpful-links {
-    margin-bottom: 45px;
-  }
-  .category-post .icon {
-    transform: translateX(0px);
-  }
-  .category-post .top-content .top-icon,
-  .category-post .nacc .thumb .main-white-button a {
-    text-align: center;
-    width: 100%;
-  }
-  .category-post .nacc .thumb .main-white-button  {
-    margin-top: 30px;
-  }
-  .category-post .top-content .top-icon .icon {
-    margin-left: -60px;
-  }
-  .category-post .top-content .top-icon h4 {
-    left: 86px;
-  }
+
   .description .text-icon {
     margin-top: 30px;
   }
@@ -1403,9 +1044,6 @@ responsive
 }
 
 @media (max-width: 767px) {
-  .main-banner ul .categories li a {
-    color: transparent;
-  }
   .header-area .main-nav a .logo {
     background-image: url(../demo/demo-assets/images/MWS_Logo_Update.png);
     float: left;
@@ -1415,8 +1053,5 @@ responsive
   }
   .header-area .main-nav .menu-trigger {
     right: 15px;
-  }
-  .category-post .icon {
-    transform: translateX(-22px);
   }
 }

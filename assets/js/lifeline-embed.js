@@ -149,8 +149,10 @@ function wait(ms) {
 
 function initBannerWidget() {
   const banner = document.querySelector('.lifeline-banner-main');
-  const toggleBtn = document.querySelector('.lifeline-banner-toggle path');
-  const idleTimeout = 8000; // 8 seconds before auto-close
+  const toggleBtn = document.getElementById("lifeline-banner-hero-image");
+  const expandBtn = document.getElementById("lifeline-banner-close-btn");
+  const collapseBtn = document.getElementById("lifeline-banner-collapse-btn");
+  const idleTimeout = 3000; // 8 seconds before auto-close
   let idleTimer;
 
   // Set banner state helpers
@@ -158,12 +160,16 @@ function initBannerWidget() {
     banner.classList.add('expanded');
     banner.classList.remove('minimized', 'closed');
     toggleBtn.style.display = 'block';
+    collapseBtn.style.display = 'block';
+    expandBtn.style.display = 'none';
   }
 
   function setMinimized() {
     banner.classList.add('minimized');
     banner.classList.remove('expanded', 'closed');
     toggleBtn.style.display = 'block';
+    collapseBtn.style.display = 'none';
+    expandBtn.style.display = 'block';
   }
 
   function setClosed() {
@@ -197,6 +203,26 @@ function initBannerWidget() {
     } else if (banner.classList.contains('minimized')) {
       setExpanded();
     } else if (banner.classList.contains('closed')) {
+      setExpanded();
+    } else {
+      // Fallback to expanded if no state
+      setMinimized();
+    }
+    resetIdleTimer();
+  });
+
+ collapseBtn.addEventListener('click', () => {
+    if (banner.classList.contains('expanded')) {
+      setClosed();
+    } else {
+      // Fallback to expanded if no state
+      setMinimized();
+    }
+    resetIdleTimer();
+  });
+
+   expandBtn.addEventListener('click', () => {
+    if (banner.classList.contains('minimized')) {
       setExpanded();
     } else {
       // Fallback to expanded if no state

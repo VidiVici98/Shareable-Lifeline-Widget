@@ -84,10 +84,7 @@ Lifeline Banner
 
 .lifeline-banner-main {
     background: var(--lifeline-banner-bg);
-    border-radius: 20px;
-    border-bottom-right-radius: 0;
-    border-bottom-left-radius: 0;
-    border-top-right-radius: 0;
+    border-top-right-radius: 10px;
     border: var(--lifeline-banner-border);
     border-left: none;
     width: 85%;
@@ -99,15 +96,16 @@ Lifeline Banner
     box-shadow: 
                 2px 4px 6px rgba(0,0,0,0.3), 
                 4px 6px 8px rgba(17, 17, 17, 0.5);
+    transition: height .6s ease-in-out;
 }
 
-.lifeline-banner-main .lifeline-banner-toggle {
-  right: -1.35%;
-  top: -72px;
+.lifeline-banner-main .lifeline-banner-toggle-btn {
+  right: 15px;
+  top: 5px;
   position: absolute;
-  color: rgba(39, 53, 51, 0.95);
-  backdrop-filter: blur(4px);
-  transform: scale(-1, .4);
+  height: 30px;
+  width: 30px;
+  color: rgba(15, 15, 15, 0.85);
 }
 
 .lifeline-banner-main.expanded {
