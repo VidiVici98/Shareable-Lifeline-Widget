@@ -330,12 +330,19 @@ By utilizing a unique, but intuitive naming convention, this repository won't co
       [-] Remove demo.html Unused Classes
       [x] Scaffolding For banner.html
       [-] Polish Style Sheets For banner.html
+         [-] Phone Slide Animation
+         [-] Smooth Open/Close Animation
+         [-] Action Buttons
       [x] Template banner.html Raw Code Into demo.html
       [x] Add Collapse Button To banner.html 
       [x] Scaffolding For footer.html
       [-] Polish For footer.html
       [x] Scaffolding For float.html
       [-] Polish For float.html
+         [?] Additional Pop-up Bubbles/Messages?
+         [-] Finish Decision Tree Options & Resources
+         [-] Toggle All Widgets Button
+         [-] Click To Hide Bubble
       [-] Scaffolding For nav-item.html
       [-] Polish For nav-item.html
       [x] Skeletonize and sanitize demo page  

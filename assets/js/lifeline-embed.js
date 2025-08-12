@@ -63,16 +63,88 @@ function initFloatWidget() {
   });
 });
 /*Float Intro Bubble*/
-  const float = document.getElementById("lifeline-float-bubble");
-  if (float) {
-   // Show intro bubble on load
-  setTimeout(() =>
-    float.classList.add("show-intro"), 500);
-  // Hide intro after a few seconds
-  setTimeout(() => 
-    float.classList.remove("show-intro"), 5000);
+// ---------- Typewriter + Backspace cycling (replace the old cycle code) ----------
+const float = document.getElementById("lifeline-float-bubble");
+const messageElem = document.getElementById("lifeline-float-bubble-message");
+  
+if (float && messageElem) {
+  const messages = [
+    "You don’t have to struggle alone.",
+    "Help is available 24/7.",
+    ];
+
+  let msgIndex = 0;
+  const delayBeforeStart = 10000;   // 10s before first show
+  const typeSpeed = 70;             // ms per char typing
+  const backspaceSpeed = 70;        // ms per char backspace
+  const pauseAfterType = 2000;      // pause after fully typed (ms)
+  const pauseBetweenMessages = 1200; // pause after backspace before next (ms)
+  const cyclesToRun = 1;            // how many full passes through messages (1 = do it once)
+
+function wait(ms) {
+    return new Promise(resolve => 
+      setTimeout(resolve, ms))
+    }
+
+  function typeText(text) {
+    return new Promise(resolve => {
+      messageElem.textContent = "";
+      let i = 0;
+      function step() {
+        if (i < text.length) {
+          messageElem.textContent += text.charAt(i++);
+          setTimeout(step, typeSpeed);
+        } else {
+          // finished typing
+          setTimeout(resolve, pauseAfterType);
+        }
+      }
+      step();
+    });
+  }
+
+  function backspaceText() {
+    return new Promise(resolve => {
+      let txt = messageElem.textContent;
+      function step() {
+        if (txt.length > 0) {
+          txt = txt.slice(0, -1);
+          messageElem.textContent = txt;
+          setTimeout(step, backspaceSpeed);
+        } else {
+          setTimeout(resolve, 0);
+        }
+      }
+      step();
+    });
+  }
+
+  async function runCycle() {
+    let cycles = 0;
+    while (cycles < cyclesToRun) {
+      for (let i = 0; i < messages.length; i++) {
+        await typeText(messages[i]);
+        await backspaceText();
+        await new Promise(r => setTimeout(r, pauseBetweenMessages));
+      }
+      cycles++;
+    }
+    // finished: hide bubble (optional)
+    float.classList.remove("show-intro");
+  }
+
+  // Start after delay: show bubble, then run type/backspace cycle
+  setTimeout(() => {
+    float.classList.add("show-intro");
+    // ensure message starts empty and visible
+    messageElem.textContent = "";
+    wait(pauseBetweenMessages).then(() => 
+    {
+    runCycle();
+  });
+  }, delayBeforeStart);
+
 }
-  console.log('Float widget initialized');
 }
 
 function initBannerWidget() {
