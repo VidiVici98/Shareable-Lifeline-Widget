@@ -82,11 +82,12 @@ Lifeline Banner
 
 ====================================================*/
 
-.lifeline-banner {
+.lifeline-banner-main {
     background: var(--lifeline-banner-bg);
     border-radius: 20px;
     border-bottom-right-radius: 0;
     border-bottom-left-radius: 0;
+    border-top-right-radius: 0;
     border: var(--lifeline-banner-border);
     border-left: none;
     width: 85%;
@@ -100,29 +101,28 @@ Lifeline Banner
                 4px 6px 8px rgba(17, 17, 17, 0.5);
 }
 
-.lifeline-banner .banner-toggle {
-  right: -93%;
-  top: -150px;
-  position: relative;
-  width: 50px;
-  height: 30px;
-  background: var(--lifeline-banner-bg);
+.lifeline-banner-main .lifeline-banner-toggle {
+  right: -1.35%;
+  top: -72px;
+  position: absolute;
+  color: rgba(39, 53, 51, 0.95);
   backdrop-filter: blur(4px);
+  transform: scale(-1, .4);
 }
 
-.lifeline-banner.expanded {
+.lifeline-banner-main.expanded {
   height: 7.5rem;
 }
 
-.lifeline-banner.minimized {
+.lifeline-banner-main.minimized {
   height: 4.375rem;
 }
 
-.lifeline-banner.closed {
+.lifeline-banner-main.closed {
   height: .625rem;
 }
 
-.lifeline-banner .lifeline-banner__inner {
+.lifeline-banner-main .lifeline-banner__inner {
     display: flex;
     flex-direction: row;
     align-items: end;
@@ -135,31 +135,31 @@ Lifeline Banner
 }
 
 /* Visual / Image Container */
-.lifeline-banner .lifeline-banner__visual {
+.lifeline-banner-main .lifeline-banner__visual {
     overflow: visible;
     height: 12.5rem;
     margin-left: 150px;
     position: absolute;
 }
 
-.lifeline-banner .lifeline-banner-image {
+.lifeline-banner-main .lifeline-banner-hero-image {
   transform: scale(1.5) translateY(30px);
 }
 
-.lifeline-banner.minimized .lifeline-banner-image{
+.lifeline-banner-main.minimized .lifeline-banner-hero-image{
   animation: phonePop 1.25s ease 8s var(--lifeline-banner-image-phonePop-repeat);
 }
 
- .lifeline-banner.closed .lifeline-banner-image{
+ .lifeline-banner-main.closed .lifeline-banner-hero-image{
   animation: phonePop 1.25s ease var(--lifeline-banner-image-phonePop-idle-delay) var(--lifeline-banner-image-phonePop-repeat), 
   phonePop 1.25s ease calc(var(--lifeline-banner-image-phonePop-idle-delay) * 2) var(--lifeline-banner-image-phonePop-repeat), 
   phonePop 1.25s ease calc(var(--lifeline-banner-image-phonePop-idle-delay) * 3) var(--lifeline-banner-image-phonePop-repeat);Shareable Lifeline Widget
   
  }
 
-.lifeline-banner.minimized:hover .lifeline-banner-image,
-.lifeline-banner.closed:hover .lifeline-banner-image, 
-.lifeline-banner.expanded:hover .lifeline-banner-image {
+.lifeline-banner-main.minimized:hover .lifeline-banner-hero-image,
+.lifeline-banner-main.closed:hover .lifeline-banner-hero-image, 
+.lifeline-banner-main.expanded:hover .lifeline-banner-hero-image {
   animation: phonePop 1.25s ease var(--lifeline-banner-image-phonePop-repeat);
 }
 
@@ -169,20 +169,20 @@ Lifeline Banner
 }
 
 /* Text Content */
-.lifeline-banner .lifeline-banner__content {
+.lifeline-banner-main .lifeline-banner__content {
     flex: 1 1 auto;
     min-width: 360px;
     text-align: center;
 }
 
-.lifeline-banner .lifeline-banner__title {
+.lifeline-banner-main .lifeline-banner__title {
     font-size: 1.75rem;
     font-style: italic;
     font-weight: bold;
     text-shadow: .0625rem .125rem .125rem #111;
 }
 
-.lifeline-banner .lifeline-banner__desc {
+.lifeline-banner-main .lifeline-banner__desc {
     color: var(--lifeline-banner-text);
     font-size: 1rem;
     font-style: italic;
@@ -192,7 +192,7 @@ Lifeline Banner
 
 /* Call-to-Action Buttons */
 
-.lifeline-banner .lifeline-banner__actions {
+.lifeline-banner-main .lifeline-banner__actions {
     display: flex;
     flex-direction: row;
     gap: var(--lifeline-banner-button-spacing);
@@ -202,7 +202,7 @@ Lifeline Banner
     align-items: end;
 }
 
-.lifeline-banner .lifeline-banner__actions a {
+.lifeline-banner-main .lifeline-banner__actions a {
     display: inline-block;
     text-align: center;
     text-decoration: none;
@@ -216,11 +216,11 @@ Lifeline Banner
     align-content: end;
 }
 
-.lifeline-banner .lifeline-banner__actions a:hover {
+.lifeline-banner-main .lifeline-banner__actions a:hover {
     background-color: var(--lifeline-banner-text);
 }
 
-.lifeline-banner__alt-lang{
+.lifeline-banner-main .lifeline-banner__alt-lang{
     text-align: right;
     margin-right: 5%;
     font-size: 1rem;

@@ -148,8 +148,8 @@ function wait(ms) {
 }
 
 function initBannerWidget() {
-  const banner = document.querySelector('.lifeline-banner');
-  const toggleBtn = document.querySelector('.banner-toggle');
+  const banner = document.querySelector('.lifeline-banner-main');
+  const toggleBtn = document.querySelector('.lifeline-banner-toggle path');
   const idleTimeout = 8000; // 8 seconds before auto-close
   let idleTimer;
 
