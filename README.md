@@ -1,6 +1,6 @@
 <br><br><br>
 # Shareable Lifeline Widget
-![CC0](https://img.shields.io/badge/license-CC0-lightgrey)  ![No JS Required](https://img.shields.io/badge/JS-required--no-brightgreen)
+![CC0](https://img.shields.io/badge/license-CC0-lightgrey) 
 
 <br>
 
@@ -14,7 +14,7 @@ The **Shareable Lifeline Widget** is a modular <abbr title="HyperText Markup Lan
 
 The Second Amendment community has always taken pride in protecting those in need and serving our communities; this is just another way we continue to honor that commitment.
 
-   - **Drop-In Implementation** ── No JavaScript required, just copy/paste HTML and CSS
+   - **Drop-In Implementation** ── 
 
    - **Seamless Integration** ── Integrates with existing sites without hijacking style or branding
 
@@ -226,6 +226,69 @@ To better meet the needs of host sites, our widget is modular, allowing one to i
 
 The goal is for this widget is to be easily added to existing webpages, without build tools or complex set up. This will likely be facilitated via a simple `<script>` tag or embed, though we are still too early in the widget's development process to say for certain what methods we will be offering out of the box. Ideally, even a novice web admin should be able to add the desired components without much difficulty and with as few outside dependancies as possible, if any.
 
+- **HTML component files**: Separate files for each widget part (e.g., banner.html, float.html, footer.html, nav-item.html)  
+- **JavaScript**: A single `shareable-lifeline-widget-bundle.js` file that fetches and injects the HTML components into your page while also allowing them to display dynamic, user driven content.  
+- **CSS**: A single `shareable-lifeline-widget-bundle.css` file with all default styles for the widgets.  
+<br>
+
+1. **Add CSS and JavaScript to your webpage**
+<br>
+Place the `<link>` tag within the `<head>` of your HTML file:
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+
+<link rel="stylesheet" href="path/to/shareable-lifeline-widget-bundle.css">
+
+  </head>
+```
+<br>
+
+2. **Then place the `<script>` tag just before the `</body>` of your HTML file:**
+
+```html
+  <body>
+
+<script defer src="path/to/shareable-lifeline-widget-bundle.js"></script>
+   </body>
+</html>
+```
+
+<br>
+
+3. **Replace "path/to/" with the actual paths on your server.**
+<br><br>
+
+4. **Add widget containers to your HTML**
+In the places where you want the widgets to appear, add empty container elements with the following IDs:
+
+```html
+<!-- Banner widget -->
+<div id="lifeline-banner-container"></div>
+
+<!-- Floating widget -->
+<div id="lifeline-float-container"></div>
+
+<!-- Footer widget -->
+<div id="lifeline-footer-container"></div>
+
+<!-- Navigation item widget -->
+<div id="lifeline-nav-item-container"></div>
+```
+
+<br>
+
+You can include any or all of these containers depending on which widgets you want to use. When your page loads, the JavaScript file will automatically fetch the corresponding HTML components and insert them inside these containers, rendering the widgets on your page.
+
+**Note:**
+*Make sure your server supports fetching these HTML component files via HTTP(S)
+You do not need to include all widget containers if you don't want all widget parts
+The JavaScript and CSS files must be accessible from the page where you include them.*
+
+
+
 <br>
 
 - **Inspecting The Demo**
@@ -246,7 +309,7 @@ To make adoption and accessibility as easy as possible without being too bare bo
 | Opera                     |                  |                     |
 | Internet Explorer         |                  |                     |
 
-<pre><em>Unless otherwise noted, both desktop and mobile platforms were evaluated.</em></pre>
+<em>Unless otherwise noted, both desktop and mobile platforms were evaluated.</em>
 
 [*Return to Top*](#shareable-lifeline-widget)
 
@@ -295,21 +358,25 @@ By utilizing a unique, but intuitive naming convention, this repository won't co
    ├── 📂 assets/ 
    │   ├──── 📂 fonts/
    |   ├──── 📂 images/
-   |   |   ├──── 📂 previews/
-   |   └──── 📂 styles/
+   |   ├──── 📂 styles/
+   |   └──── 📂 js/
    |
    ├── 📂 widget/
    |   ├──── 📄 lifeline-banner.html 
    |   ├──── 📄 lifeline-footer.html 
    |   ├──── 📄 lifeline-float.html 
-   |   ├──── 📄 lifeline-modal.html 
-   |   ├──── 📄 lifeline-nav-item.html 
-   |   └──── 📄 lifeline-core.html
+   |   └──── 📄 lifeline-nav-item.html 
    |
    ├── 📂 demo/
    |   ├──── 📂 demo-assets/ 
-   |   ├──── 📄 demo.html
-   |   └──── 📄 demo-README.md
+   |   ├──── 📂 demo-vender/
+   |   |     └──── 📂 demo-vender/ 
+   |   |           ├──── 📂 bootstrap/
+   |   |           |      ├──── 📂 css/
+   |   |           |      └──── 📂 js/
+   |   |           ├──── 📂 introjs/
+   |   |           └──── 📂 jquery/
+   |   └──── 📄 demo-page.html
    |
    ├── 📄 README.md
    └── 📄 LICENSE.txt
@@ -323,36 +390,23 @@ By utilizing a unique, but intuitive naming convention, this repository won't co
 <br><br>
 
 ## Roadmap
-      [x] Establish file structure  
-      [x] Define initial components  
-      [x] Write README scaffold  
-      [x] Polish demo.html Style Sheets
+
       [?] Remove demo.html Unused Classes
-      [x] Scaffolding For banner.html
       [-] Polish Style Sheets For banner.html
          [-] Phone Slide Animation
-         [x] Smooth Open/Close Animation
          [-] Action Buttons
-      [x] Template banner.html Raw Code Into demo.html
-      [x] Add Collapse Button To banner.html 
-      [x] Scaffolding For footer.html
       [-] Polish For footer.html
-      [x] Scaffolding For float.html
       [-] Polish For float.html
-         [x] Additional Pop-up Bubbles/Messages?
          [-] Finish Decision Tree Options & Resources
          [-] Toggle All Widgets Button
          [-] Click To Hide Bubble
       [-] Scaffolding For nav-item.html
       [-] Polish For nav-item.html
-      [x] Skeletonize and sanitize demo page  
       [-] Finish customization and installation instructions
       [-] Configure intro.js for guided walk-through of demo.html
       [-] Compatability testing  
       [-] Ensure Proper Class/ID Names and Scoping
       [-] Update README  
-
-[*Return to Top*](#shareable-lifeline-widget)
 
 <br><br>
 
@@ -368,6 +422,6 @@ This project is not actively maintained nor accepting outside contributions, tho
 
 <br>
 
-<pre>To the extent possible under law, the creator of this work has waived all copyright and related or neighboring rights to this work. You can copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission.</pre>
+To the extent possible under law, the creator of this work has waived all copyright and related or neighboring rights to this work. You can copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission.
 
 [*Return to Top*](#shareable-lifeline-widget)

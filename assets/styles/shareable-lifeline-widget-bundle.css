@@ -163,7 +163,7 @@ Lifeline Banner
 }
 
 @keyframes lifeline-banner-phonePop {
-  0%, 49.9%, 50.1% 100% { transform: translateY(30) scale(1.5); }
+  0%, 49.9%, 50.1%, 100% { transform: translateY(30) scale(1.5); }
   50% { transform: translateY(var(--lifeline-banner-image-phonePop-Y)) scale(1.5); }
 }
 
