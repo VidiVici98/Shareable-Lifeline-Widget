@@ -10,7 +10,7 @@ We built the **Shareable Lifeline Widget** because asking for help is hard-and g
 
 It lives in the background of your site, never stealing attention, but only a click away when it matters most.
 
-The **Shareable Lifeline Widget** is a modular <abbr title="HyperText Markup Language">HTML</abbr> / <abbr title="Cascading Style Sheets">CSS</abbr> toolkit designed to seamlessly embed suicide prevention and mental health resources into existing websites without the need for a total overhaul. We did the heavy lifting, so all you have to do is copy over the code.
+The **Shareable Lifeline Widget** is a modular web toolkit designed to seamlessly embed suicide prevention and mental health resources into existing websites without the need for a total overhaul. We did the heavy lifting, so all you have to do is copy over the code.
 
 The Second Amendment community has always taken pride in protecting those in need and serving our communities; this is just another way we continue to honor that commitment.
 
@@ -34,31 +34,6 @@ To better meet the needs of host sites, our widget is modular, allowing one to i
 
 <br>
 
-<details><summary><strong><code>lifeline-core.html</code></strong> ────── <em>Shared HTML snippets and link definitions (imported by other components)</em></summary>
-<br>
-<table>
-<tr>
-<td style="width: 50%; vertical-align: top;">
-<strong>Mental Health Support</strong><br>
-<ul><li>988 Hotline</li>
-<li>Poison Control</li>
-<li>Veterans Crisis Line</li></ul>
-</td>
-<td style="width: 50%; vertical-align: middle;">
-<strong>Domestic Violence Resources</strong><br>
-<ul><li>thehotline.org</li></ul>
-</td>
-</tr>
-<tr><td style="width: 50%; vertical-align: top;"><strong>Shared Computer Safe</strong>
-<ul><li>No Tracking or Data Collection</li>
-<li>Discrete With Panic Controls</li></ul>
-</td>
-</tr>
-</table>
-</details> 
-
-<br>
-
 <details><summary><strong><code>lifeline-banner.html</code></strong> ──── <em>Full-width top or bottom banner with lifeline messaging</em></summary>
 <table>
 <tr>
@@ -72,38 +47,8 @@ To better meet the needs of host sites, our widget is modular, allowing one to i
 <strong>Implementation</strong>
 <ul><li>Insert at the top or bottom of the <code>&lt;body&gt;</code> tag (can be fixed position or sticky)</li></ul>
 <br>
-<strong>Dependencies</strong>
-<ul><li>lifeline-core.html</li>
-<li>assets/ (optional)</li></ul>
-<br>
 <strong>Notes</strong>
 <ul><li>Avoid stacking with other banners for a clean presentation</li></ul>
-</td>
-</tr>
-</table>
-</details> 
-
-<br>
-
-<details><summary><strong><code>lifeline-footer.html</code></strong> ───── <em>Discreet footer strip with support links</em></summary>
-<table>
-<tr>
-<td style="width: 40%; vertical-align: top;">
-<img src="assets/images/previews/coming-soon.jpeg" alt="Alt Text" width="75%">
-</td>
-<td style="width: 60%; vertical-align: middle;">
-<strong>Primary Use Case</strong><br>
-<ul><li>Best for subtle, always-present support links. Non-intrusive and low-profile, yet always accessible. Great for "quiet support" without changing site layout</li></ul>
-<br>
-<strong>Implementation</strong><br>
-<ul><li>Place before the site's closing <code>&lt;/footer&gt;</code> or just before <code>&lt;/body&gt;</code></li></ul>
-<br>
-<strong>Dependencies</strong><br>
-<ul><li>lifeline-core.html</li>
-<li>assets/ (optional)</li></ul>
-<br>
-<strong>Notes</strong><br>
-<ul><li>Coexists with native footers and scales well on mobile</li></ul>
 </td>
 </tr>
 </table>
@@ -115,7 +60,7 @@ To better meet the needs of host sites, our widget is modular, allowing one to i
 <table>
 <tr>
 <td style="width: 40%; vertical-align: top;">
-<img src="assets/images/previews/coming-soon.jpeg" alt="Alt Text" width="75%">
+<img src="" alt="Alt Text" width="75%">
 </td>
 <td style="width: 60%; vertical-align: middle;">
 <strong>Primary Use Case</strong><br>
@@ -124,10 +69,6 @@ To better meet the needs of host sites, our widget is modular, allowing one to i
 <strong>Implementation</strong><br>
 <ul><li>Drop in near bottom of <code>&lt;body&gt;</code></li>
 <li>Will float in the bottom-right corner by default</li></ul>
-<br>
-<strong>Dependencies</strong><br>
-<ul><li>lifeline-core.html</li>
-<li>assets/ (optional)</li></ul>
 <br>
 <strong>Notes</strong><br>
 <ul><li>May need position tuning if there are existing live chat widgets on the page</li></ul>
@@ -138,64 +79,11 @@ To better meet the needs of host sites, our widget is modular, allowing one to i
 
 <br>
 
-<details><summary><strong><code>lifeline-modal.html</code></strong> ────── <em>Standalone emergency overlay for urgent access</em></summary>
+<details><summary><strong><code>demo-page.html</code></strong> ────────────── <em>Preview page showcasing all available components in context</em></summary>
 <table>
 <tr>
 <td style="width: 40%; vertical-align: top;">
-<img src="assets/images/previews/coming-soon.jpeg" alt="Alt Text" width="75%">
-</td>
-<td style="width: 60%; vertical-align: middle;">
-<strong>Primary Use Case</strong><br>
-<ul><li>Emergency overlays or "panic-button" style messages; great for sites that routinely respond to ongoing crisis or onboarding</li></ul>
-<br>
-<strong>Implementation</strong><br>
-<ul><li>Insert anywhere into the page <code>&lt;body&gt;</code></li></ul>
-<br>
-<strong>Dependencies</strong><br>
-<ul><li>lifeline-core.html</li>
-<li>assets/ (optional)</li>
-<li>JS trigger (optional)</li></ul>
-<br>
-<strong>Notes</strong><br>
-<ul><li>Can launch on page load or after user action</li></ul>
-</td>
-</tr>
-</table>
-</details>
-
-<br>
-
-<details><summary><strong><code>lifeline-nav-item.html</code></strong> ─── <em>Single link element meant for navbars or dropdowns</em></summary>
-<table>
-<tr>
-<td style="width: 40%; vertical-align: top;">
-<img src="assets/images/previews/coming-soon.jpeg" alt="Alt Text" width="75%">
-</td>
-<td style="width: 60%; vertical-align: middle;">
-<strong>Primary Use Case</strong><br>
-<ul><li>Designed to integrate with existing site navigation for those who want to quietly normalize access to support</li></ul>
-<br>
-<strong>Implementation</strong><br>
-<ul><li>Insert into existing menu navigation structure</li></ul>
-<br>
-<strong>Dependencies</strong><br>
-<ul><li>lifeline-core.html</li>
-<li>assets/ (optional)</li></ul>
-<br>
-<strong>Notes</strong><br>
-<ul><li>Adopts existing navigation styles by default</li></ul>
-</td>
-</tr>
-</table>
-</details>
-
-<br>
-
-<details><summary><strong><code>demo.html</code></strong> ────────────── <em>Preview page showcasing all available components in context</em></summary>
-<table>
-<tr>
-<td style="width: 40%; vertical-align: top;">
-<img src="assets/images/previews/coming-soon.jpeg" alt="Alt Text" width="75%">
+<img src="" alt="Alt Text" width="75%">
 </td>
 <td style="width: 60%; vertical-align: middle;">
 <strong>Primary Use Case</strong><br>
@@ -204,11 +92,8 @@ To better meet the needs of host sites, our widget is modular, allowing one to i
 <strong>Implementation</strong><br>
 <ul><li>load file directly in browser or HTML previewer. Not for production use.</li></ul>
 <br>
-<strong>Dependencies</strong><br>
-<ul><li>All components and shared assets must be present and referenced correctly</li></ul>
-<br>
 <strong>Notes</strong><br>
-<ul><li>Screenshots can also be found in the <code>&lt;assets/previews&gt;<code> folder</li></ul>
+<ul><li>Screenshots can also be found in the <code>&lt;demo/demo-assets/&gt;<code> folder</li></ul>
 </td>
 </tr>
 </table>
@@ -223,10 +108,8 @@ To better meet the needs of host sites, our widget is modular, allowing one to i
 <br><br>
 
 ## Installation
-
-The goal is for this widget is to be easily added to existing webpages, without build tools or complex set up. This will likely be facilitated via a simple `<script>` tag or embed, though we are still too early in the widget's development process to say for certain what methods we will be offering out of the box. Ideally, even a novice web admin should be able to add the desired components without much difficulty and with as few outside dependancies as possible, if any.
-
-- **HTML component files**: Separate files for each widget part (e.g., banner.html, float.html, footer.html, nav-item.html)  
+<br>
+- **HTML component files**: Separate files for each widget part (e.g., lifeline-banner.html, lifeline-float.html, etc)  
 - **JavaScript**: A single `shareable-lifeline-widget-bundle.js` file that fetches and injects the HTML components into your page while also allowing them to display dynamic, user driven content.  
 - **CSS**: A single `shareable-lifeline-widget-bundle.css` file with all default styles for the widgets.  
 <br>
@@ -251,7 +134,7 @@ Place the `<link>` tag within the `<head>` of your HTML file:
 ```html
   <body>
 
-<script defer src="path/to/shareable-lifeline-widget-bundle.js"></script>
+<script src="path/to/shareable-lifeline-widget-bundle.js"></script>
    </body>
 </html>
 ```
@@ -270,12 +153,6 @@ In the places where you want the widgets to appear, add empty container elements
 
 <!-- Floating widget -->
 <div id="lifeline-float-container"></div>
-
-<!-- Footer widget -->
-<div id="lifeline-footer-container"></div>
-
-<!-- Navigation item widget -->
-<div id="lifeline-nav-item-container"></div>
 ```
 
 <br>
@@ -287,13 +164,11 @@ You can include any or all of these containers depending on which widgets you wa
 You do not need to include all widget containers if you don't want all widget parts
 The JavaScript and CSS files must be accessible from the page where you include them.*
 
-
-
 <br>
 
 - **Inspecting The Demo**
 
-To give a better idea of how the **Shareable Lifeline Widget** looks and behaves than screenshots alone, <code>demo.html</code> is an offline / local mock webpage featuring the various widget components. To view it, simply download the repository and open <code>demo/demo.html</code> in any browser or HTML viewer. This page is **NOT** intended to be used on your live site, but solely exists to preview the tools in context.
+To give a better idea of how the **Shareable Lifeline Widget** looks and behaves than screenshots alone, <code>demo-page.html</code> is an offline / local mock webpage featuring the various widget components. To view it, simply download the repository and open <code>demo/demo-page.html</code> in any browser or HTML viewer. This page is **NOT** intended to be used on your live site, but solely exists to preview the tools in context.
 
 <br>
 
@@ -363,9 +238,7 @@ By utilizing a unique, but intuitive naming convention, this repository won't co
    |
    ├── 📂 widget/
    |   ├──── 📄 lifeline-banner.html 
-   |   ├──── 📄 lifeline-footer.html 
-   |   ├──── 📄 lifeline-float.html 
-   |   └──── 📄 lifeline-nav-item.html 
+   |   └──── 📄 lifeline-float.html 
    |
    ├── 📂 demo/
    |   ├──── 📂 demo-assets/ 
@@ -391,21 +264,17 @@ By utilizing a unique, but intuitive naming convention, this repository won't co
 
 ## Roadmap
 
-      [?] Remove demo.html Unused Classes
+      [?] Remove demo-page.html Unused Classes
       [-] Polish Style Sheets For banner.html
          [-] Phone Slide Animation
          [-] Action Buttons
-      [-] Polish For footer.html
       [-] Polish For float.html
          [-] Finish Decision Tree Options & Resources
          [-] Toggle All Widgets Button
          [-] Click To Hide Bubble
-      [-] Scaffolding For nav-item.html
-      [-] Polish For nav-item.html
       [-] Finish customization and installation instructions
-      [-] Configure intro.js for guided walk-through of demo.html
+      [-] Configure introJs for guided walk-through of demo-page.html
       [-] Compatability testing  
-      [-] Ensure Proper Class/ID Names and Scoping
       [-] Update README  
 
 <br><br>

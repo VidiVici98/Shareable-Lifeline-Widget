@@ -5,9 +5,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const widgets = [
     { containerId: 'lifeline-float-container', widgetHTMLUrl: '/widget/lifeline-float.html' },
     { containerId: 'lifeline-banner-container', widgetHTMLUrl: '/widget/lifeline-banner.html' },
-    { containerId: 'lifeline-footer-container', widgetHTMLUrl: '/widget/lifeline-footer.html' },
-    { containerId: 'lifeline-nav-item-container', widgetHTMLUrl: '/widget/lifeline-nav-item.html' },
-    // Add more widgets here as needed
+   // Add more widgets here as needed
   ];
 
   // Function to fetch widget HTML and inject into container div
@@ -39,8 +37,11 @@ document.addEventListener('DOMContentLoaded', async () => {
 });
 // ===== Your widget initialization functions below =====
 
+//
+//Float Widget Functions
+//
+
 function initFloatWidget() {
-      /*Float Button*/
   const btn = document.querySelector('.lifeline-float-btn');
   const panel = document.querySelector('.lifeline-float-panel');
   btn.addEventListener('click', (e) => {
@@ -146,6 +147,10 @@ function wait(ms) {
 
 }
 }
+
+//
+// Banner Widget Functions
+//
 
 function initBannerWidget() {
   const banner = document.querySelector('.lifeline-banner-main');
