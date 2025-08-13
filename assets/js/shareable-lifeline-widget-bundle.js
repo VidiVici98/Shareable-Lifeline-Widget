@@ -58,8 +58,8 @@ function initFloatWidget() {
   document.querySelectorAll('[data-next]').forEach(btn => {
   btn.addEventListener('click', () => {
     const nextStep = btn.getAttribute('data-next');
-    document.querySelectorAll('.lifeline-step').forEach(step => step.classList.remove('active'));
-    document.querySelector(`.lifeline-step[data-step="${nextStep}"]`).classList.add('active');
+    document.querySelectorAll('.lifeline-float-step').forEach(step => step.classList.remove('active'));
+    document.querySelector(`.lifeline-float-step[data-step="${nextStep}"]`).classList.add('active');
   });
 });
 /*Float Intro Bubble*/

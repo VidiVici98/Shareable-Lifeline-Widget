@@ -1,72 +1,78 @@
-<div class="lifeline-float">
+<div class="lifeline-float-main">
   <button class="lifeline-float-btn" aria-label="Open Resources">
-      <img src="../assets/images/livesaver.svg">
+      <img src="../assets/images/lifeline-float-icon.svg">
   </button>
 
 <div class="lifeline-float-bubble" id="lifeline-float-bubble">
    <p id="lifeline-float-bubble-message"></p>
-   <div class="bubble-tail"></div>
+   <div class="lifeline-float-bubble-tail"></div>
 </div>
 <div class="lifeline-float-panel" aria-hidden="true">
    <div class="lifeline-float-panel-tail"></div>
 
   <!--Initial Options-->
-  <div class="lifeline-step active" data-step="start">
-    <p class="lifeline-message">What's Going On?</p>
-    <button class="lifeline-link" data-next="suicide">I'm feeling suicidal</button>
-    <button class="lifeline-link" data-next="unsafe-living">Unsafe living situation</button>
-    <button class="lifeline-link" data-next="worried-about-someone">Worried about someone</button>
+  <div class="lifeline-float-step active" data-step="start">
+    <p class="lifeline-float-message">What's Going On?</p>
+    <button class="lifeline-float-link" data-next="suicide">I'm feeling suicidal</button>
+    <button class="lifeline-float-link" data-next="unsafe-living">Unsafe living situation</button>
+    <button class="lifeline-float-link" data-next="worried-about-someone">Worried about someone</button>
   </div>
 
   <!--Suicidal Feelings-->
-  <div class="lifeline-step" data-step="suicide">
-    <p class="lifeline-message">What's Going On?</p>
-    <button class="lifeline-link" data-next="immediate-help">I need immediate help</button>
-    <button class="lifeline-link" data-next="talk-to-someone">Want to talk to someone</button>
-    <button class="lifeline-back" data-next="start">Back</button>
+  <div class="lifeline-float-step" data-step="suicide">
+    <p class="lifeline-float-message">How can I help?</p>
+    <button class="lifeline-float-link" data-next="immediate-help">I need immediate help</button>
+    <button class="lifeline-float-link" data-next="talk-to-someone">I want to talk to someone</button>
+    <button class="lifeline-float-back" data-next="start">Back</button>
   </div>
 
   <!--Unsafe Living-->
-  <div class="lifeline-step" data-step="unsafe-living">
-    <p class="lifeline-message">What's Going On?</p>
-    <button class="lifeline-link" data-next="domestic-violence">Domestic violence</button>
-    <button class="lifeline-link" data-next="homelessness">Homelessness</button>
-    <button class="lifeline-back" data-next="start">Back</button>
+  <div class="lifeline-float-step" data-step="unsafe-living">
+    <p class="lifeline-float-message">Tell me more.</p>
+    <button class="lifeline-float-link" data-next="domestic-violence">Domestic violence</button>
+    <button class="lifeline-float-link" data-next="homelessness">Homelessness</button>
+    <button class="lifeline-float-back" data-next="start">Back</button>
   </div>
 
   <!--Immediate Help-->
-  <div class="lifeline-step" data-step="immediate-help">
-    <p class="lifeline-message">If you or someone else is in immediate danger, please call <strong>911</strong> or your local emergency services.</p>
-    <a class="lifeline-link" href="tel:988">Call The 988 Crisis Helpline</a>
-    <button class="lifeline-back" data-next="start">Back</button>
+  <div class="lifeline-float-step" data-step="immediate-help">
+    <p class="lifeline-float-message">If you or someone else is in danger, please call <strong>911</strong> or emergency services.</p>
+    <a class="lifeline-float-link" href="tel:988" rel="noopener noreferrer">988 Crisis Helpline</a>
+    <button class="lifeline-float-back" data-next="start">Back</button>
   </div>
 
 
 <!--Homlessness Resources-->
-<div class="lifeline-step" data-step="homelessness">
-  <p class="lifeline-message"></p>
-  <button class="lifeline-back" data-next="start">Back</button>
+<div class="lifeline-float-step" data-step="homelessness">
+  <p class="lifeline-float-message">How can I help?</p>
+  <button class="lifeline-float-link">Food Assistance</button>
+  <button class="lifeline-float-link">Emergency Housing</button>
+  <button class="lifeline-float-back" data-next="start">Back</button>
 </div>
 
 
 <!--Domestic Violence-->
-<div class="lifeline-step" data-step="domestic-violence">
-  <p class="lifeline-message"></p>
-  <button class="lifeline-back" data-next="start">Back</button>
+<div class="lifeline-float-step" data-step="domestic-violence">
+  <p class="lifeline-float-message">You aren't in this alone. Your safety is my priority</p>
+  <a class="lifeline-float-link" href="thehotline.org" target="_blank" rel="noopener noreferrer">Private and Discrete Assistance Online</a>
+  <button class="lifeline-float-back" data-next="start">Back</button>
 </div>
 
 
 <!--Talk To Someone-->
-<div class="lifeline-step" data-step="talk-to-someone">
-  <p class="lifeline-message"></p>
-  <button class="lifeline-back" data-next="start">Back</button>
+<div class="lifeline-float-step" data-step="talk-to-someone">
+  <p class="lifeline-float-message">We all struggle sometimes, but you aren't alone.</p>
+  <a class="lifeline-float-link" href="" target="_blank" rel="noopener noreferrer">Find Support & Outreach Groups</a>
+  <button class="lifeline-float-back" data-next="start">Back</button>
 </div>
 
 
 <!--Worried About Someone-->
-<div class="lifeline-step" data-step="worried-about-someone">
-  <p class="lifeline-message"></p>
-  <button class="lifeline-back" data-next="start">Back</button>
+<div class="lifeline-float-step" data-step="worried-about-someone">
+  <p class="lifeline-float-message">What has you concerned?</p>
+  <button class="lifeline-float-link" href="" rel="noopener noreferrer">Substance Abuse</button>
+  <button class="lifeline-float-link" data-next="suicide">Mental Health</button>
+  <button class="lifeline-float-back" data-next="start">Back</button>
 </div>
 </div>
 </div>

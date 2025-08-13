@@ -327,11 +327,11 @@ By utilizing a unique, but intuitive naming convention, this repository won't co
       [x] Define initial components  
       [x] Write README scaffold  
       [x] Polish demo.html Style Sheets
-      [-] Remove demo.html Unused Classes
+      [?] Remove demo.html Unused Classes
       [x] Scaffolding For banner.html
       [-] Polish Style Sheets For banner.html
          [-] Phone Slide Animation
-         [-] Smooth Open/Close Animation
+         [x] Smooth Open/Close Animation
          [-] Action Buttons
       [x] Template banner.html Raw Code Into demo.html
       [x] Add Collapse Button To banner.html 
@@ -339,7 +339,7 @@ By utilizing a unique, but intuitive naming convention, this repository won't co
       [-] Polish For footer.html
       [x] Scaffolding For float.html
       [-] Polish For float.html
-         [?] Additional Pop-up Bubbles/Messages?
+         [x] Additional Pop-up Bubbles/Messages?
          [-] Finish Decision Tree Options & Resources
          [-] Toggle All Widgets Button
          [-] Click To Hide Bubble
