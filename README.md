@@ -109,15 +109,15 @@ To better meet the needs of host sites, our widget is modular, allowing one to i
 
 ## Installation
 <br>
+
 - **HTML component files**: Separate files for each widget part (e.g., lifeline-banner.html, lifeline-float.html, etc)  
 - **JavaScript**: A single `shareable-lifeline-widget-bundle.js` file that fetches and injects the HTML components into your page while also allowing them to display dynamic, user driven content.  
 - **CSS**: A single `shareable-lifeline-widget-bundle.css` file with all default styles for the widgets.  
 <br>
 
 1. **Add CSS and JavaScript to your webpage**
-<br>
 Place the `<link>` tag within the `<head>` of your HTML file:
-
+<br>
 ```html
 <!DOCTYPE html>
 <html lang="en">
@@ -194,26 +194,6 @@ To make adoption and accessibility as easy as possible without being too bare bo
 
 This widget is designed to avoid global CSS conflicts by scoping all styles to internal containers.
 
-<details><summary><strong>Default Style Attributes</strong></summary>
-
-- `assets/styles/`
-   - Styles for typography, layout, and accessibility
-
-- `assets/fonts/`
-
-- `assets/images/`
-   - Icons, illustrations, or visual support
-
-</details>
-
-<br>
-
-<details><summary><strong>Customize Style Sheets Manually</strong></summary>
-
-In addition to the default neutral stylization, we made this widget as intuative as possible to adapt to your brand's existing look and feel.
-
-</details>
-
 <br>
 
 [*Return to Top*](#shareable-lifeline-widget)
@@ -242,13 +222,17 @@ By utilizing a unique, but intuitive naming convention, this repository won't co
    |
    ├── 📂 demo/
    |   ├──── 📂 demo-assets/ 
+   |   |     ├──── 📂 demo-css/ 
+   |   |     ├──── 📂 demo-images/ 
+   |   |     └──── 📂 demo-js/ 
+   |   |
    |   ├──── 📂 demo-vender/
-   |   |     └──── 📂 demo-vender/ 
-   |   |           ├──── 📂 bootstrap/
-   |   |           |      ├──── 📂 css/
-   |   |           |      └──── 📂 js/
-   |   |           ├──── 📂 introjs/
-   |   |           └──── 📂 jquery/
+   |   |        ├──── 📂 bootstrap/
+   |   |        |      ├──── 📂 css/
+   |   |        |      └──── 📂 js/
+   |   |        |
+   |   |        ├──── 📂 introjs/
+   |   |        └──── 📂 jquery/
    |   └──── 📄 demo-page.html
    |
    ├── 📄 README.md

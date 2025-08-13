@@ -30,26 +30,23 @@ Reusable Scoped Variables
   --lifeline-float-pulse-interval: 15s;
   --lifeline-float-button-text: var(--lifeline-global-accent);
   --lifeline-float-bubble-bg: var(--lifeline-global-accent);
-  --lifeline-float-bubble-radius: 8px;
   --lifeline-float-bubble-border: var(--lifeline-global-border-medium) groove var(--lifeline-global-primary);
   --lifeline-float-panel-width: 260px;
   --lifeline-float-panel-bg:rgba(175, 176, 177, 0.8);
-  --lifeline-float-panel-color: var(--lifeline-global-secondary);
+  --lifeline-float-panel-text: var(--lifeline-global-secondary);
   --lifeline-float-panel-margin: 100px;
   --lifeline-float-transition: .6s ease-in-out;
-  --lifeline-float-size: 80px;
-  --lifeline-float-radius: 60%;
-  --lifeline-float-bottom: 95px;
-  --lifeline-float-right: 10px;
+  --lifeline-float-icon-size: 80px;
+  --lifeline-float-bottom-margin: 95px;
+  --lifeline-float-right-margin: 10px;
 
 /*Banner Widget Variables*/
+  --lifeline-banner-width: 85%;
   --lifeline-banner-bg: linear-gradient(#273533f2, #47607cdc); 
   --lifeline-banner-text: var(--lifeline-global-accent);  
   --lifeline-banner-border: var(--lifeline-global-border-medium) groove var(--lifeline-global-secondary);
-  --lifeline-banner-radius: 0.5rem;  
   --lifeline-banner-bottom: 0;    
   --lifeline-banner-button-bg: var(--lifeline-global-secondary);
-  --lifeline-banner-button-spacing: 0.5rem;
   --lifeline-banner-image-phonePop-Y: 25px;
   --lifeline-banner-image-phonePop-repeat: 2;
   --lifeline-banner-image-phonePop-idle-delay: 60s;
@@ -79,7 +76,7 @@ Lifeline Banner
     border-top-right-radius: 10px;
     border: var(--lifeline-banner-border);
     border-left: none;
-    width: 85%;
+    width: var(--lifeline-banner-width);
     bottom: var(--lifeline-banner-bottom);
     margin-left: -100px;
     overflow: visible;
@@ -139,11 +136,11 @@ Lifeline Banner
   transform: scale(1.5) translateY(30px);
 }
 
-.lifeline-banner-main.minimized .lifeline-banner-hero-image{
+.lifeline-banner-main.minimized .lifeline-banner-hero-image {
   animation: lifeline-banner-phonePop 1.25s ease 8s var(--lifeline-banner-image-phonePop-repeat);
 }
 
- .lifeline-banner-main.closed .lifeline-banner-hero-image{
+ .lifeline-banner-main.closed .lifeline-banner-hero-image {
   animation: lifeline-banner-phonePop 1.25s ease var(--lifeline-banner-image-phonePop-idle-delay) var(--lifeline-banner-image-phonePop-repeat), 
               lifeline-banner-phonePop 1.25s ease calc(var(--lifeline-banner-image-phonePop-idle-delay) * 2) var(--lifeline-banner-image-phonePop-repeat), 
               lifeline-banner-phonePop 1.25s ease calc(var(--lifeline-banner-image-phonePop-idle-delay) * 3) var(--lifeline-banner-image-phonePop-repeat);
@@ -182,7 +179,7 @@ Lifeline Banner
     text-shadow: .0625rem .125rem .125rem #111;
 }
 
-.lifeline-banner-main .lifeline-banner__alt-lang{
+.lifeline-banner-main .lifeline-banner__alt-lang {
     text-align: right;
     margin-right: 5%;
     font-size: 1rem;
@@ -192,9 +189,9 @@ Lifeline Banner
 .lifeline-banner-main .lifeline-banner__actions {
     display: flex;
     flex-direction: row;
-    gap: var(--lifeline-banner-button-spacing);
-    margin-top: var(--lifeline-banner-button-spacing);
-    margin-bottom: var(--lifeline-banner-button-spacing);
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+    margin-bottom: 0.5rem;
     width: 60%;
     align-items: end;
 }
@@ -243,8 +240,8 @@ Lifeline Float
 
 .lifeline-float-main {
   position: fixed;
-  bottom: var(--lifeline-float-bottom);
-  right: var(--lifeline-float-right);
+  bottom: var(--lifeline-float-bottom-margin);
+  right: var(--lifeline-float-right-margin);
   z-index: 9999;
   display: flex;
   flex-direction: column;
@@ -254,10 +251,9 @@ Lifeline Float
 
 /* Floating Icon */
 .lifeline-float-main .lifeline-float-btn {
-  width: var(--lifeline-float-size);
-  height: var(--lifeline-float-size);
+  width: var(--lifeline-float-icon-size);
   border: 8px groove rgba(0, 0, 0, 0);
-  border-radius: var(--lifeline-float-radius);
+  border-radius: 60%;
   background: transparent;
   font-size: 2rem;
   cursor: pointer;
@@ -292,7 +288,7 @@ Lifeline Float
 /* Float Bubble */
 .lifeline-float-main .lifeline-float-bubble {
   background: var(--lifeline-float-bubble-bg);
-  border-radius: var(--lifeline-float-bubble-radius);
+  border-radius: 8px;
   box-shadow: var(--lifeline-float-shadow);
   font-size: 1rem;
   opacity: 0;
@@ -300,8 +296,8 @@ Lifeline Float
   transition: opacity var(--lifeline-float-transition), transform var(--lifeline-float-transition);
   pointer-events: none;
   position: fixed;
-  bottom: var(--lifeline-float-bottom);
-  right: var(--lifeline-float-right);
+  bottom: var(--lifeline-float-bottom-margin);
+  right: var(--lifeline-float-right-margin);
   font-weight: bold;
   text-align: center;
   border: var(--lifeline-float-bubble-border);
@@ -342,24 +338,9 @@ Lifeline Float
   animation: lifeline-float-bubble-popup ease-in-out 1s 1 reverse;
 }
 
-.lifeline-float-main #lifeline-float-bubble-message {
-  white-space: nowrap;
-}
-
-.lifeline-float-main #lifeline-float-bubble-message::after{
-  content: "|";
-  margin-left: 2px;
-  opacity: 0.8;
-  animation: lifeline-float-bubble-caret-blink 1s steps(1) infinite;
-}
-
 @keyframes lifeline-float-bubble-popup {
   0% { width: 0rem; opacity: 0; }
   100% {width: 16rem; opacity: .85; }
-}
-
-@keyframes lifeline-float-bubble-caret-blink {
-  50% { opacity: 0}
 }
 
 /* Float Panel */
@@ -367,9 +348,9 @@ Lifeline Float
   width: var(--lifeline-float-panel-width);
   background: var(--lifeline-float-panel-bg);
   backdrop-filter: blur(4px);
-  color: var(--lifeline-float-panel-color);
+  color: var(--lifeline-float-panel-text);
   border: var(--lifeline-float-bubble-border);
-  border-radius: var(--lifeline-float-bubble-radius);
+  border-radius: 8px;
   box-shadow: var(--lifeline-float-shadow);
   padding: 25px;
   opacity: 0;
@@ -406,23 +387,6 @@ Lifeline Float
 }
 
 /* Float Panel Content */
-.lifeline-float-main .lifeline-float-panel h3 {
-  margin-bottom: 10%;
-}
-
-.lifeline-float-main .lifeline-float-panel a {
-  color: var(--lifeline-float-button-text);
-  text-decoration: none;
-}
-
-.lifeline-float-main .lifeline-float-panel a:hover {
-  text-decoration: underline;
-}
-
-.lifeline-float-main .lifeline-float-panel-content {
-  color: #222;
-}
-
 .lifeline-float-main .lifeline-float-step {
   display: none;
 }
@@ -437,15 +401,29 @@ Lifeline Float
   to { opacity: 1; transform: translateY(0); }
 }
 
+.lifeline-float-main #lifeline-float-bubble-message {
+  white-space: nowrap;
+}
+
+.lifeline-float-main #lifeline-float-bubble-message::after{
+  content: "|";
+  margin-left: 2px;
+  opacity: 0.8;
+  animation: lifeline-float-bubble-caret-blink 1s steps(1) infinite;
+}
+
+@keyframes lifeline-float-bubble-caret-blink {
+  50% { opacity: 0}
+}
+
 .lifeline-float-main .lifeline-float-message {
   margin-bottom: 10px;
   font-size: 1rem;
   font-weight: bold;
 }
 
-.lifeline-float-main .lifeline-float-options button,
 .lifeline-float-main .lifeline-float-link,
-.lifeline-float-main .lifeline-float-back {
+.lifeline-float-main .lifeline-float-back:hover {
   display: block;
   width: 100%;
   margin: 6px 0;
@@ -453,19 +431,25 @@ Lifeline Float
   background: var(--lifeline-float-button-bg);
   color: var(--lifeline-float-button-text);
   border: var(--lifeline-float-button-border);
-  border-radius: var( --lifeline-float-bubble-radius);
+  border-radius: 8px;
   text-align: center;
   font-size: 1rem;
   cursor: pointer;
   text-decoration: none;
 }
 
-.lifeline-float-main .lifeline-float-options button:hover,
 .lifeline-float-main .lifeline-float-link:hover,
-.lifeline-float-main .lifeline-float-back:hover {
-  background: var(--lifeline-float-button-bg);
-}
-
 .lifeline-float-main .lifeline-float-back {
-  background: #555;
+  background: var(--lifeline-global-secondary);
+  display: block;
+  width: 100%;
+  margin: 6px 0;
+  padding: 10px;
+  color: var(--lifeline-float-button-text);
+  border: var(--lifeline-float-button-border);
+  border-radius: 8px;
+  text-align: center;
+  font-size: 1rem;
+  cursor: pointer;
+  text-decoration: none;
 }
