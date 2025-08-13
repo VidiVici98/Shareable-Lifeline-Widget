@@ -118,6 +118,7 @@ To better meet the needs of host sites, our widget is modular, allowing one to i
 1. **Add CSS and JavaScript to your webpage**
 Place the `<link>` tag within the `<head>` of your HTML file:
 <br>
+
 ```html
 <!DOCTYPE html>
 <html lang="en">
@@ -127,6 +128,7 @@ Place the `<link>` tag within the `<head>` of your HTML file:
 
   </head>
 ```
+
 <br>
 
 2. **Then place the `<script>` tag just before the `</body>` of your HTML file:**
@@ -135,6 +137,7 @@ Place the `<link>` tag within the `<head>` of your HTML file:
   <body>
 
 <script src="path/to/shareable-lifeline-widget-bundle.js"></script>
+
    </body>
 </html>
 ```
@@ -194,6 +197,64 @@ To make adoption and accessibility as easy as possible without being too bare bo
 
 This widget is designed to avoid global CSS conflicts by scoping all styles to internal containers.
 
+<br><br>
+
+### Manual Style Customization
+
+For quick customization, you can simply adjust the global widget variables to make macro changes across all the widget components. These primarily affect the color palette, borders, but can be expanded to influence other factors as well.
+
+<br>
+
+```
+/*Global Widget Settings*/
+  --lifeline-global-primary: rgb(0, 123, 255);
+  --lifeline-global-secondary: rgb(51, 51, 51);
+  --lifeline-global-accent: rgb(206, 206, 206);
+  --lifeline-global-border-base: 1px;
+  --lifeline-global-border-medium: calc(var(--lifeline-global-border-base) * 2);
+  --lifeline-global-border-large: calc(var(--lifeline-global-border-base) * 3);
+```
+
+<br>
+
+If you require more fine tuned changes, additional variables control the style of individual widgets. Many of these are children of the global widget settings, which mean they are influenced by the parent variables by default, but can be adjusted independently if desired.
+
+<br>
+
+```
+/*Float Widget Variables*/
+  --lifeline-float-button-bg: var(--lifeline-global-primary);
+  --lifeline-float-button-border: var(--lifeline-global-border-large) groove var(--lifeline-global-secondary);
+  --lifeline-float-shadow: 2px 4px 4px rgba(0,0,0,0.4);
+  --lifeline-float-pulse-interval: 15s;
+  --lifeline-float-button-text: var(--lifeline-global-accent);
+  --lifeline-float-bubble-bg: var(--lifeline-global-accent);
+  --lifeline-float-bubble-border: var(--lifeline-global-border-medium) groove var(--lifeline-global-primary);
+  --lifeline-float-panel-width: 260px;
+  --lifeline-float-panel-bg:rgba(175, 176, 177, 0.8);
+  --lifeline-float-panel-text: var(--lifeline-global-secondary);
+  --lifeline-float-panel-margin: 100px;
+  --lifeline-float-transition: .6s ease-in-out;
+  --lifeline-float-icon-size: 80px;
+  --lifeline-float-bottom-margin: 95px;
+  --lifeline-float-right-margin: 10px;
+
+/*Banner Widget Variables*/
+  --lifeline-banner-width: 85%;
+  --lifeline-banner-bg: linear-gradient(#273533f2, #47607cdc); 
+  --lifeline-banner-text: var(--lifeline-global-accent);  
+  --lifeline-banner-border: var(--lifeline-global-border-medium) groove var(--lifeline-global-secondary);
+  --lifeline-banner-bottom: 0;    
+  --lifeline-banner-button-bg: var(--lifeline-global-secondary);
+  --lifeline-banner-image-phonePop-Y: 25px;
+  --lifeline-banner-image-phonePop-repeat: 2;
+  --lifeline-banner-image-phonePop-idle-delay: 60s;
+  ```
+
+<br>
+
+Of course, if you really want to make the widget yours, you are free to dive into the CSS on a more granular level. To make this as easy as possible, we've kept the rule sets well organized, labeled, and logically named.
+
 <br>
 
 [*Return to Top*](#shareable-lifeline-widget)
@@ -204,7 +265,7 @@ This widget is designed to avoid global CSS conflicts by scoping all styles to i
 
 By utilizing a unique, but intuitive naming convention, this repository won't conflict with existing HTML or CSS.
 
-<pre><strong>Important:</strong> If you change the name or locations of files within the repository, the widget may not function properly unless you update the paths defined within the widget files themselves accordingly!</pre>
+<strong>Important:</strong> If you change the name or locations of files within the repository, the widget may not function properly unless you update the paths defined within the widget files themselves accordingly!
 
 <details><summary>Click to Show Folder Organization</summary>
 
@@ -260,13 +321,6 @@ By utilizing a unique, but intuitive naming convention, this repository won't co
       [-] Configure introJs for guided walk-through of demo-page.html
       [-] Compatability testing  
       [-] Update README  
-
-<br><br>
-
-## Contributing & Feedback
-This project is not actively maintained nor accepting outside contributions, though you are free to adapt the work as you see fit. For feedback, questions or concerns, you're welcome to [contact the original developer.](mailto:instructorhickman@modernwarriorschool.com)
-
-[*Return to Top*](#shareable-lifeline-widget)
 
 <br><br>
 

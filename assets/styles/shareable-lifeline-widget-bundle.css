@@ -106,7 +106,6 @@ Lifeline Banner
   top: 5px;
   position: absolute;
   height: 30px;
-  width: 30px;
   color: rgba(15, 15, 15, 0.85);
 }
 
@@ -301,8 +300,8 @@ Lifeline Float
   font-weight: bold;
   text-align: center;
   border: var(--lifeline-float-bubble-border);
-  height: 3rem;
-  width: 16rem;
+  height: 3.5rem;
+  width: 16.75rem;
   align-content: center;
 }
 
@@ -317,6 +316,14 @@ Lifeline Float
   box-shadow: var(--lifeline-float-shadow);
   opacity: 1;
   pointer-events: none;
+}
+
+.lifeline-float-main .lifeline-float-bubble-dismiss-btn {
+  height: 20px;
+  color: rgba(15, 15, 15, 0.85);
+  position: absolute;
+  top: 2px;
+  right: 2px;
 }
 
 .lifeline-float-main .lifeline-float-bubble.show-intro {
@@ -384,6 +391,13 @@ Lifeline Float
   right: var(--lifeline-float-panel-margin);
   position: fixed;
   text-align: center;
+}
+.lifeline-float-main .lifeline-float-panel-dismiss-btn {
+  height: 25px;
+  color: rgba(15, 15, 15, 0.85);
+  position: absolute;
+  top: 3px;
+  right: 3px;
 }
 
 /* Float Panel Content */
