@@ -3,8 +3,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   
   // List of widgets to embed: container ID and path to widget HTML file
   const widgets = [
-    { containerId: 'lifeline-float-container', widgetHTMLUrl: '/widget/lifeline-float.html' },
-    { containerId: 'lifeline-banner-container', widgetHTMLUrl: '/widget/lifeline-banner.html' },
+    { containerId: 'lifeline-float-widget-container', widgetHTMLUrl: '/widget/shareable-lifeline-float-widget.html' },
+    { containerId: 'lifeline-banner-widget-container', widgetHTMLUrl: '/widget/shareable-lifeline-banner-widget.html' },
    // Add more widgets here as needed
   ];
 
@@ -27,9 +27,9 @@ document.addEventListener('DOMContentLoaded', async () => {
     await fetchAndInjectWidget(widget.containerId, widget.widgetHTMLUrl);
 
     // Call your widget-specific init functions here:
-    if (widget.containerId === 'lifeline-float-container') {
+    if (widget.containerId === 'lifeline-float-widget-container') {
       initFloatWidget();
-    } else if (widget.containerId === 'lifeline-banner-container') {
+    } else if (widget.containerId === 'lifeline-banner-widget-container') {
       initBannerWidget();
     }
     // Add more 'else if' cases for other widgets as needed
@@ -157,7 +157,7 @@ function initBannerWidget() {
   const toggleBtn = document.getElementById("lifeline-banner-hero-image");
   const expandBtn = document.getElementById("lifeline-banner-close-btn");
   const collapseBtn = document.getElementById("lifeline-banner-collapse-btn");
-  const idleTimeout = 3000; // 8 seconds before auto-close
+  const idleTimeout = 3000; // 3 seconds before auto-close
   let idleTimer;
 
   // Set banner state helpers
@@ -245,7 +245,7 @@ function initBannerWidget() {
   let scrollTimeout;
   window.addEventListener('scroll', () => {
     if (scrollTimeout) clearTimeout(scrollTimeout);
-    scrollTimeout = setTimeout(onScroll, 8000);
+    scrollTimeout = setTimeout(onScroll, 500);
   });
 
   // Initialize: start minimized and start timer

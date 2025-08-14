@@ -1,18 +1,16 @@
-<br><br><br>
-# Shareable Lifeline Widget
+<img src="demo/demo-assets/demo-images/banner-widget-preview.png" alt="Screenshot of Banner Widget"><br>
+# Shareable Lifeline Widget Collection
 ![CC0](https://img.shields.io/badge/license-CC0-lightgrey) 
 
 <br>
 
 ## Mission & Intent
 
-We built the **Shareable Lifeline Widget** because asking for help is hard-and getting it shouldn't be. This toolkit makes it effortless for firearm retailers, instructors, veterans' groups, and gun community websites to offer suicide prevention resources in a way that's unobtrusive, respectful and instantly accessible-with **Zero Judgment**, **Zero Tracking**, and **Zero Maintenance**.
+We built the **Shareable Lifeline Widgets** because asking for help is hard-and getting it shouldn't be. This toolkit makes it effortless for any website to offer suicide prevention resources in a way that's unobtrusive, respectful and instantly accessible-with **Zero Judgment**, **Zero Tracking**, and **Zero Maintenance**.
 
 It lives in the background of your site, never stealing attention, but only a click away when it matters most.
 
-The **Shareable Lifeline Widget** is a modular web toolkit designed to seamlessly embed suicide prevention and mental health resources into existing websites without the need for a total overhaul. We did the heavy lifting, so all you have to do is copy over the code.
-
-The Second Amendment community has always taken pride in protecting those in need and serving our communities; this is just another way we continue to honor that commitment.
+The **Shareable Lifeline Widget Collection** is a modular web toolkit designed to seamlessly embed suicide prevention and mental health resources into existing websites without the need for a total overhaul. We did the heavy lifting, so all you have to do is copy over the code.
 
    - **Drop-In Implementation** ── 
 
@@ -24,45 +22,53 @@ The Second Amendment community has always taken pride in protecting those in nee
 
    - **Privacy-Oriented** ── No trackers, referrals, or monitoring ─ shared-device-safe
 
-[*Return to Top*](#shareable-lifeline-widget)
+[*Return to Top*](#shareable-lifeline-widget-collection)
 
 <br><br>
 
 ## Modular Components
 
-To better meet the needs of host sites, our widget is modular, allowing one to include only the components that best fit thier needs without unessecarry clutter. For more information and screenshots for each component, click on the dropdowns below:
+To better meet the needs of host sites, our widget is modular, allowing one to include only the components that best fit thier needs without unessecarry clutter. 
+
+<b><i>For more information and screenshots for each component, click on the dropdowns below:</i></b>
 
 <br>
 
-<details><summary><strong><code>lifeline-banner.html</code></strong> ──── <em>Full-width top or bottom banner with lifeline messaging</em></summary>
+<details><summary><strong><code>shareable-lifeline-banner-widget.html</code></strong> ──── <em>Top or bottom banner with lifeline messaging and action buttons.</em></summary>
 <table>
 <tr>
-<td style="width: 40%; vertical-align: top;">
-<img src="assets/images/previews/coming-soon.jpeg" alt="Alt Text" width="75%">
+<td style="width: 40%; vertical-align: middle;">
+<img src="demo/demo-assets/demo-images/banner-widget-preview.png" alt="Screenshot of Banner Widget">
 </td>
-<td style="width: 60%; vertical-align: middle;">
+<td style="width: 60%; vertical-align: top;">
+<br><br>
 <strong>Primary Use Case</strong><br>
-<ul><li>Ideal for high-visibilityplacement on pages aiming to make a strong, proactive statement about mental health support without disrupting the browsing flow</li></ul>
+<ul><li>Ideal for high-visibility placement on pages aiming to make a strong, proactive statement about mental health support without disrupting the browsing flow</li></ul>
 <br>
 <strong>Implementation</strong>
-<ul><li>Insert at the top or bottom of the <code>&lt;body&gt;</code> tag (can be fixed position or sticky)</li></ul>
+<ul><li>Insert near the bottom of the <code>&lt;body&gt;</code> tag (fixed position by default)</li></ul>
 <br>
 <strong>Notes</strong>
-<ul><li>Avoid stacking with other banners for a clean presentation</li></ul>
+<ul><li>Automatically collapses after 3 seconds idle, or scrolling the page with smooth animation</li>
+<li>Loads to a minimized state by default to prevent disrupting use of the page</li>
+<li>Subtle phone bounce animation brings attention to the banner in a non-jarring way</li>
+<li>Avoid stacking with other banners for a clean presentation</li></ul>
 </td>
 </tr>
 </table>
 </details> 
 
-<br>
+<br><br>
 
-<details><summary><strong><code>lifeline-float.html</code></strong> ────── <em>Floating action button anchored to page corner (expandable)</em></summary>
+<details><summary><strong><code>shareable-lifeline-float-widget.html</code></strong> ────── <em>Floating action button anchored to page corner (expandable)</em></summary>
 <table>
 <tr>
-<td style="width: 40%; vertical-align: top;">
-<img src="" alt="Alt Text" width="75%">
+<td style="width: 30%; vertical-align: middle;">
+<br>
+<img src="demo/demo-assets/demo-images/float-widget-preview.png" alt="Screenshot of the floating widget">
 </td>
-<td style="width: 60%; vertical-align: middle;">
+<td style="width: 70%; vertical-align: top;">
+<br><br>
 <strong>Primary Use Case</strong><br>
 <ul><li>Floating utility bubble for quick, intuative access on mobile-oriented layouts</li></ul>
 <br>
@@ -77,23 +83,25 @@ To better meet the needs of host sites, our widget is modular, allowing one to i
 </table>
 </details>
 
-<br>
+<br><br>
 
-<details><summary><strong><code>demo-page.html</code></strong> ────────────── <em>Preview page showcasing all available components in context</em></summary>
+<details><summary><strong><code>demo-page.html</code></strong> ───────────────────────── <em>Preview page showcasing all available components in context</em></summary>
 <table>
 <tr>
-<td style="width: 40%; vertical-align: top;">
-<img src="" alt="Alt Text" width="75%">
-</td>
 <td style="width: 60%; vertical-align: middle;">
+<br>
+<img src="demo/demo-assets/demo-images/demo-page-preview.png" alt="Screenshot of demo-page.html">
+</td>
+<td style="width: 40%; vertical-align: top;">
+<br><br>
 <strong>Primary Use Case</strong><br>
 <ul><li>Preview the appearance and functionality of each widget component in a controlled, neutral environment.</li></ul>
 <br>
 <strong>Implementation</strong><br>
-<ul><li>load file directly in browser or HTML previewer. Not for production use.</li></ul>
+<ul><li>Load file directly in browser or HTML previewer. <b>Not for production use.</b></li></ul>
 <br>
 <strong>Notes</strong><br>
-<ul><li>Screenshots can also be found in the <code>&lt;demo/demo-assets/&gt;<code> folder</li></ul>
+<ul><li>Screenshots can also be found in the <code>&lt;demo/demo-assets/&gt;</code> folder</li></ul>
 </td>
 </tr>
 </table>
@@ -103,7 +111,7 @@ To better meet the needs of host sites, our widget is modular, allowing one to i
 
 **Note:** Components may reference shared fonts, styles, or icon assets located in the <code>assets/</code> folder
 
-[*Return to Top*](#shareable-lifeline-widget)
+[*Return to Top*](#shareable-lifeline-widget-collection)
 
 <br><br>
 
@@ -152,10 +160,10 @@ In the places where you want the widgets to appear, add empty container elements
 
 ```html
 <!-- Banner widget -->
-<div id="lifeline-banner-container"></div>
+<div id="lifeline-banner-widget-container"></div>
 
 <!-- Floating widget -->
-<div id="lifeline-float-container"></div>
+<div id="lifeline-float-widget-container"></div>
 ```
 
 <br>
@@ -171,7 +179,7 @@ The JavaScript and CSS files must be accessible from the page where you include 
 
 - **Inspecting The Demo**
 
-To give a better idea of how the **Shareable Lifeline Widget** looks and behaves than screenshots alone, <code>demo-page.html</code> is an offline / local mock webpage featuring the various widget components. To view it, simply download the repository and open <code>demo/demo-page.html</code> in any browser or HTML viewer. This page is **NOT** intended to be used on your live site, but solely exists to preview the tools in context.
+To give a better idea of how the **Shareable Lifeline Widget** looks and behaves than screenshots alone, <code>demo-page.html</code> is an offline / local mock-webpage featuring the various widget components. To view it, simply download the repository and open <code>demo/demo-page.html</code> in any browser or HTML viewer. This page is **NOT** intended to be used on your live site, but solely exists to preview the tools in context.
 
 <br>
 
@@ -189,7 +197,7 @@ To make adoption and accessibility as easy as possible without being too bare bo
 
 <em>Unless otherwise noted, both desktop and mobile platforms were evaluated.</em>
 
-[*Return to Top*](#shareable-lifeline-widget)
+[*Return to Top*](#shareable-lifeline-widget-collection)
 
 <br><br>
 
@@ -205,7 +213,7 @@ For quick customization, you can simply adjust the global widget variables to ma
 
 <br>
 
-```
+```css
 /*Global Widget Settings*/
   --lifeline-global-primary: rgb(0, 123, 255);
   --lifeline-global-secondary: rgb(51, 51, 51);
@@ -221,7 +229,7 @@ If you require more fine tuned changes, additional variables control the style o
 
 <br>
 
-```
+```css
 /*Float Widget Variables*/
   --lifeline-float-button-bg: var(--lifeline-global-primary);
   --lifeline-float-button-border: var(--lifeline-global-border-large) groove var(--lifeline-global-secondary);
@@ -257,7 +265,7 @@ Of course, if you really want to make the widget yours, you are free to dive int
 
 <br>
 
-[*Return to Top*](#shareable-lifeline-widget)
+[*Return to Top*](#shareable-lifeline-widget-collection)
 
 <br><br>
 
@@ -266,8 +274,6 @@ Of course, if you really want to make the widget yours, you are free to dive int
 By utilizing a unique, but intuitive naming convention, this repository won't conflict with existing HTML or CSS.
 
 <strong>Important:</strong> If you change the name or locations of files within the repository, the widget may not function properly unless you update the paths defined within the widget files themselves accordingly!
-
-<details><summary>Click to Show Folder Organization</summary>
 
 ```
 📂 shareable-lifeline-widget/ 
@@ -278,8 +284,8 @@ By utilizing a unique, but intuitive naming convention, this repository won't co
    |   └──── 📂 js/
    |
    ├── 📂 widget/
-   |   ├──── 📄 lifeline-banner.html 
-   |   └──── 📄 lifeline-float.html 
+   |   ├──── 📄 shareable-lifeline-banner-widget.html 
+   |   └──── 📄 shareable-lifeline-float-widget.html 
    |
    ├── 📂 demo/
    |   ├──── 📂 demo-assets/ 
@@ -299,27 +305,28 @@ By utilizing a unique, but intuitive naming convention, this repository won't co
    ├── 📄 README.md
    └── 📄 LICENSE.txt
 ```
-</details>
 
 <br>
 
-[*Return to Top*](#shareable-lifeline-widget)
+[*Return to Top*](#shareable-lifeline-widget-collection)
 
 <br><br>
 
 ## Roadmap
 
-      [?] Remove demo-page.html Unused Classes
-      [-] Polish Style Sheets For banner.html
+      [-] Polish Banner Widget
          [-] Phone Slide Animation
          [-] Action Buttons
-      [-] Polish For float.html
-         [-] Finish Decision Tree Options & Resources
          [-] Toggle All Widgets Button
-         [-] Click To Hide Bubble
-      [-] Finish customization and installation instructions
+      [-] Polish Float Widget
+         [-] Finish Decision Tree Options & National Resources
+         [?] Local Resource Finder?
+         [-] Dismiss Pop-Up Bubble Button
+         [-] Toggle All Widgets Button
       [-] Configure introJs for guided walk-through of demo-page.html
-      [-] Compatability testing  
+      [-] Widget Accessibility Testing
+      [-] Browser Compatability testing
+      [-] Dynamically Detect & Adopt Host Site Styles 
       [-] Update README  
 
 <br><br>
@@ -331,4 +338,4 @@ By utilizing a unique, but intuitive naming convention, this repository won't co
 
 To the extent possible under law, the creator of this work has waived all copyright and related or neighboring rights to this work. You can copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission.
 
-[*Return to Top*](#shareable-lifeline-widget)
+[*Return to Top*](#shareable-lifeline-widget-collection)

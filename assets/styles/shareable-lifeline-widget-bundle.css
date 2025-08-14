@@ -1,19 +1,15 @@
-/* Global Scope Reset For Widget Only */
+/*====================================================
+
+Scoped Reset For Lifeline Widget
+
+====================================================*/
+
 [class^="lifeline-"], [class*="lifeline-"] {
     box-sizing: border-box;
     font-family: 'Playfair Display', sans-serif;
     font-size: 16px;
     margin: 0;
     padding: 0;
-}
-
-/*====================================================
-
-Reusable Scoped Variables
-
-====================================================*/
-
-:root {
 
 /*Global Widget Settings*/
   --lifeline-global-primary: rgb(0, 123, 255);
@@ -67,7 +63,7 @@ Reusable Scoped Variables
 
 /*====================================================
 
-Lifeline Banner
+Lifeline Banner Configuration
 
 ====================================================*/
 
@@ -103,6 +99,14 @@ Lifeline Banner
 /* Banner Expand & Collapse Buttons */
 .lifeline-banner-main .lifeline-banner-toggle-btn {
   right: 15px;
+  top: 5px;
+  position: absolute;
+  height: 30px;
+  color: rgba(15, 15, 15, 0.85);
+}
+
+.lifeline-banner-close-all-btn {
+  right: 50px;
   top: 5px;
   position: absolute;
   height: 30px;
@@ -213,27 +217,9 @@ Lifeline Banner
     background-color: var(--lifeline-banner-text);
 }
 
-/* Responsive: Mobile First */
-/*
-@media (min-width: 600px) {
-    .lifeline-banner {
-        flex-wrap: nowrap;
-    }
-
-    .lifeline-banner-cta {
-        flex-direction: row;
-        justify-content: flex-start;
-    }
-
-    .lifeline-banner-cta a {
-        flex: 1;
-    }
-}
-*/
-
 /*====================================================
 
-Lifeline Float
+Lifeline Float Configuration
 
 ====================================================*/
 
@@ -305,15 +291,16 @@ Lifeline Float
   align-content: center;
 }
 
-.lifeline-float-main .lifeline-float-bubble-tail {
-  position: fixed;
+.lifeline-float-main .lifeline-float-bubble::after {
+  content: "";
+  position: absolute;
   width: 1.5625rem;
   height: 1.25rem;
-  background: var(--lifeline-float-bubble-bg);
+  background: inherit;
   bottom: 5px;
-  right: -15px;
+  right: -25px;
   clip-path: polygon(0 0, 100% 50%, 0 100%);
-  box-shadow: var(--lifeline-float-shadow);
+  box-shadow: inherit;
   opacity: 1;
   pointer-events: none;
 }
@@ -370,16 +357,16 @@ Lifeline Float
   text-align: center;
 }
 
-.lifeline-float-main .lifeline-float-panel-tail {
-  position: fixed;
+.lifeline-float-main .lifeline-float-panel::after {
+  content: "";
+  position: absolute;
   width: 2.35rem;
   height: 1.875rem;
-  background: var(--lifeline-float-panel-bg);
-  backdrop-filter: blur(4px);
+  background: inherit;
   bottom: 5px;
-  right: -25px;
+  right: -37px;
   clip-path: polygon(0 0, 100% 50%, 0 100%);
-  box-shadow: var(--lifeline-float-shadow);
+  box-shadow: inherit;
   opacity: 1;
   pointer-events: none;
 }
@@ -392,12 +379,21 @@ Lifeline Float
   position: fixed;
   text-align: center;
 }
+
 .lifeline-float-main .lifeline-float-panel-dismiss-btn {
   height: 25px;
   color: rgba(15, 15, 15, 0.85);
   position: absolute;
   top: 3px;
   right: 3px;
+}
+
+.lifeline-float-panel-close-all-btn {
+  height: 25px;
+  color: rgba(15, 15, 15, 0.85);
+  position: absolute;
+  top: 3px;
+  right: 30px;
 }
 
 /* Float Panel Content */
