@@ -85,7 +85,7 @@ To better meet the needs of host sites, our widget is modular, allowing one to i
 
 <br><br>
 
-<details><summary><strong><code>demo-page.html</code></strong> ───────────────────────── <em>Preview page showcasing all available components in context</em></summary>
+<details><summary><strong><code>demo-page.html</code></strong> ──────────── <em>Preview page showcasing all available components in context</em></summary>
 <table>
 <tr>
 <td style="width: 60%; vertical-align: middle;">

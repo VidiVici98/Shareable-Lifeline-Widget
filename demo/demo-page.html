@@ -10,27 +10,16 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <title>Shareable Lifeline Widget Demo</title>
     <!-- CSS -->
-    <link href="demo-vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="demo-assets/demo-css/demo-page.css">
     <link rel="stylesheet" href="demo-vendor/introjs/node_modules/intro.js/introjs.css">
     <link rel="stylesheet" href="../assets/styles/shareable-lifeline-widget-bundle.css">
-  <!-- ***** Preloader ***** -->
-    <div id="js-preloader" class="js-preloader">
-      <div class="preloader-inner">
-        <span class="dot"></span>
-        <div class="dots">
-        </div>
-      </div>
-    </div>
   </head>
 <!--
 ------------------------
 Stickey Nav Header
 ------------------------
 -->
-  <header class="header-area header-sticky wow slideInDown" data-wow-duration="0.75s" data-wow-delay="0s">
-    <div class="container">
-      <div class="row">
+  <header class="header-area header-sticky">
         <nav class="main-nav">
           <!-- ***** Menu ***** -->
           <ul class="nav">
@@ -40,8 +29,6 @@ Stickey Nav Header
             <li><a>Contact</a></li>        
           </ul>
         </nav>
-      </div>
-    </div>
   </header>
 <!--
 ------------------------
@@ -49,16 +36,12 @@ Static Header Container
 ------------------------
 -->
   <div class="page-heading">
-    <div class="container">
-      <div class="row">
-        <div class="col-lg-8">
+        <div class="static-header-offset">
           <div class="top-text header-text">
             <h6>Shareable Lifeline Widget</h6>
             <h2>A Modular Web Toolkit Designed To Make Critical Resources More Accessible</h2>
           </div>
         </div>
-      </div>
-    </div>
   </div>
 <!--
 ------------------------
@@ -100,59 +83,6 @@ Text Section
 </div>
 <!--
 ------------------------
-Map & Form Area
-------------------------
--->
-<div class="contact-page">
-    <div class="container">
-      <div class="row">
-          <div class="inner-content">
-            <div class="row">
-              <div class="col-lg-6">
-                <div id="map">
-                  <iframe src="https://maps.google.com/maps?q=Av.+L%C3%BAcio+Costa,+Rio+de+Janeiro+-+RJ,+Brazil&t=&z=13&ie=UTF8&iwloc=&output=embed" width="100%" height="650px" frameborder="0" style="border:0" allowfullscreen></iframe>
-                </div>
-              </div>
-              <div class="col-lg-6">
-                <form id="contact" action="" method="get">
-                  <div class="row">
-                    <div class="col-lg-6">
-                      <fieldset>
-                        <input type="name" name="name" id="name" placeholder="First Name" autocomplete="on" required>
-                      </fieldset>
-                    </div>
-                    <div class="col-lg-6">
-                      <fieldset>
-                        <input type="surname" name="surname" id="surname" placeholder="Surname" autocomplete="on" required>
-                      </fieldset>
-                    </div>
-                      <fieldset>
-                        <input type="text" name="email" id="email" pattern="[^ @]*@[^ @]*" placeholder="Your Email" required="">
-                      </fieldset>
-                      <ul>
-                        <li><input type="checkbox" name="option1" value="cars"><span>Cars</span></li>
-                        <li><input type="checkbox" name="option2" value="aparmtents"><span>Apartments</span></li>
-                        <li><input type="checkbox" name="option3" value="shopping"><span>Shopping</span></li>
-                        <li><input type="checkbox" name="option4" value="food"><span>Food &amp; Life</span></li>
-                        <li><input type="checkbox" name="option5" value="traveling"><span>Traveling</span></li>
-                      </ul>
-                      <fieldset>
-                        <textarea name="message" type="text" class="form-control" id="message" placeholder="Message" required=""></textarea>  
-                      </fieldset>
-                      <fieldset>
-                        <button type="submit" id="form-submit" class="main-button"> Send Message</button>
-                      </fieldset>
-                    </div>
-                </form>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-<!--
-------------------------
 Text Section
 ------------------------
 -->
@@ -172,11 +102,10 @@ Footer
 ------------------------
 -->
   <footer>
-    <div class="container">
       <div class="row">
         <div class="col-lg-4">
           <h4>Get Involved; Save A Life</h4>
-          <div class="about">
+          <div>
             <p>Help Us Prevent Suicide By Using Our Free And Open Source Web Widget To Make Resources More Available For Those Who Need Them.</p>
           </div>
         </div>
@@ -197,7 +126,6 @@ Footer
           </div>
         </div>
       </div>
-    </div>
   </footer>
 <!--
 ------------------------
