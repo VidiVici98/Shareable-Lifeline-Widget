@@ -23,7 +23,7 @@ Scoped Reset For Lifeline Widget
   --lifeline-float-button-bg: var(--lifeline-global-primary);
   --lifeline-float-button-border: var(--lifeline-global-border-large) groove var(--lifeline-global-secondary);
   --lifeline-float-shadow: 2px 4px 4px rgba(0,0,0,0.4);
-  --lifeline-float-pulse-interval: 15s;
+  --lifeline-float-icon-pulse-interval: 15s;
   --lifeline-float-button-text: var(--lifeline-global-accent);
   --lifeline-float-bubble-bg: var(--lifeline-global-accent);
   --lifeline-float-bubble-border: var(--lifeline-global-border-medium) groove var(--lifeline-global-primary);
@@ -105,12 +105,27 @@ Lifeline Banner Configuration
   color: rgba(15, 15, 15, 0.85);
 }
 
+.lifeline-banner-main .lifeline-banner-toggle-btn:hover {
+  right: 16px;
+  top: 6px;
+  height: 28px;
+  filter: drop-shadow(1px 1px 2px rgba(1, 1, 1, 0.5));
+}
+
 .lifeline-banner-close-all-btn {
   right: 50px;
   top: 5px;
   position: absolute;
   height: 30px;
   color: rgba(15, 15, 15, 0.85);
+
+}
+
+.lifeline-banner-close-all-btn:hover {
+  right: 51px;
+  top: 6px;
+  height: 28px;
+  filter: drop-shadow(1px 1px 2px rgba(1, 1, 1, 0.5));
 }
 
 /* Banner Toggled States*/
@@ -235,7 +250,7 @@ Lifeline Float Configuration
 }
 
 /* Floating Icon */
-.lifeline-float-main .lifeline-float-btn {
+.lifeline-float-main .lifeline-float-icon {
   width: var(--lifeline-float-icon-size);
   border: 8px groove rgba(0, 0, 0, 0);
   border-radius: 60%;
@@ -245,10 +260,10 @@ Lifeline Float Configuration
   display: flex;
   align-items: center;
   justify-content: center;
-  animation: lifeline-float-btn-pulse var(--lifeline-float-pulse-interval) ease-in-out infinite;
+  animation: lifeline-float-icon-pulse var(--lifeline-float-icon-pulse-interval) ease-in-out infinite;
 }
 
-@keyframes lifeline-float-btn-pulse {
+@keyframes lifeline-float-icon-pulse {
     0%, 84%, 87%, 100% {
     background: transparent;
     border: 8px groove rgba(0, 0, 0, .0);
@@ -264,7 +279,7 @@ Lifeline Float Configuration
   }
 }
 
-.lifeline-float-main .lifeline-float-btn:hover {
+.lifeline-float-main .lifeline-float-icon:hover {
   background: radial-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.0)) !important;
   backdrop-filter: blur(4px) !important;
   border: 3px groove rgba(0, 0, 0, .1) !important;
@@ -388,12 +403,26 @@ Lifeline Float Configuration
   right: 3px;
 }
 
+.lifeline-float-main .lifeline-float-panel-dismiss-btn:hover {
+  height: 23px;
+  top: 4px;
+  right: 4px;
+  filter: drop-shadow(2px 2px 3px rgba(1, 1, 1, 0.5));
+}
+
 .lifeline-float-panel-close-all-btn {
   height: 25px;
   color: rgba(15, 15, 15, 0.85);
   position: absolute;
   top: 3px;
   right: 30px;
+}
+
+.lifeline-float-panel-close-all-btn:hover {
+  height: 23px;
+  top: 4px;
+  right: 31px;
+  filter: drop-shadow(2px 2px 3px rgba(1, 1, 1, 0.5));
 }
 
 /* Float Panel Content */

@@ -294,10 +294,6 @@ By utilizing a unique, but intuitive naming convention, this repository won't co
    |   |     └──── 📂 demo-js/ 
    |   |
    |   ├──── 📂 demo-vender/
-   |   |        ├──── 📂 bootstrap/
-   |   |        |      ├──── 📂 css/
-   |   |        |      └──── 📂 js/
-   |   |        |
    |   |        ├──── 📂 introjs/
    |   |        └──── 📂 jquery/
    |   └──── 📄 demo-page.html

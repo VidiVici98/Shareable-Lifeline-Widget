@@ -1,14 +1,13 @@
-// Wait until DOM is loaded before running anything
+// ===== Wait until DOM is loaded before running anything =====
 document.addEventListener('DOMContentLoaded', async () => {
   
-  // List of widgets to embed: container ID and path to widget HTML file
+  // ===== List of widgets to embed: container ID and path to widget HTML file =====
   const widgets = [
     { containerId: 'lifeline-float-widget-container', widgetHTMLUrl: '/widget/shareable-lifeline-float-widget.html' },
     { containerId: 'lifeline-banner-widget-container', widgetHTMLUrl: '/widget/shareable-lifeline-banner-widget.html' },
-   // Add more widgets here as needed
   ];
 
-  // Function to fetch widget HTML and inject into container div
+  // ===== Function to fetch widget HTML and inject into container div =====
   async function fetchAndInjectWidget(containerId, widgetHTMLUrl) {
     const container = document.getElementById(containerId);
     if (!container) return; // No container? Skip.
@@ -22,27 +21,24 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   }
 
-  // Loop over each widget: fetch & inject, then init the widget
+  // ===== Loop over each widget: fetch & inject, then init the widget =====
   for (const widget of widgets) {
     await fetchAndInjectWidget(widget.containerId, widget.widgetHTMLUrl);
 
-    // Call your widget-specific init functions here:
+    // Call widget-specific init functions here:
     if (widget.containerId === 'lifeline-float-widget-container') {
       initFloatWidget();
     } else if (widget.containerId === 'lifeline-banner-widget-container') {
       initBannerWidget();
     }
-    // Add more 'else if' cases for other widgets as needed
   }
 });
-// ===== Your widget initialization functions below =====
+// ===== Widget initialization functions below =====
 
-//
-//Float Widget Functions
-//
+// ===== Float Widget Functions =====
 
 function initFloatWidget() {
-  const btn = document.querySelector('.lifeline-float-btn');
+  const btn = document.querySelector('.lifeline-float-icon');
   const panel = document.querySelector('.lifeline-float-panel');
   btn.addEventListener('click', (e) => {
     e.stopPropagation(); // Prevent click from bubbling up
@@ -55,7 +51,7 @@ function initFloatWidget() {
       panel.setAttribute('aria-hidden', 'true');
     }
 });
-/*Float Content*/
+// ===== Float Content =====
   document.querySelectorAll('[data-next]').forEach(btn => {
   btn.addEventListener('click', () => {
     const nextStep = btn.getAttribute('data-next');
@@ -63,8 +59,8 @@ function initFloatWidget() {
     document.querySelector(`.lifeline-float-step[data-step="${nextStep}"]`).classList.add('active');
   });
 });
-/*Float Intro Bubble*/
-// ---------- Typewriter + Backspace cycling (replace the old cycle code) ----------
+// ===== Float Intro Bubble =====
+// Typewriter + Backspace cycling
 const float = document.getElementById("lifeline-float-bubble");
 const messageElem = document.getElementById("lifeline-float-bubble-message");
   
@@ -76,11 +72,11 @@ if (float && messageElem) {
 
   let msgIndex = 0;
   const delayBeforeStart = 10000;   // 10s before first show
-  const typeSpeed = 70;             // ms per char typing
-  const backspaceSpeed = 70;        // ms per char backspace
-  const pauseAfterType = 2000;      // pause after fully typed (ms)
-  const pauseBetweenMessages = 1200; // pause after backspace before next (ms)
-  const cyclesToRun = 1;            // how many full passes through messages (1 = do it once)
+  const typeSpeed = 70;             // 70 ms per char typing
+  const backspaceSpeed = 70;        // 70 ms per char backspace
+  const pauseAfterType = 2000;      // 2s pause after fully typed
+  const pauseBetweenMessages = 1200; // 1.2s pause after backspace before next
+  const cyclesToRun = 1;            // 1 full pass through messages
 
 function wait(ms) {
     return new Promise(resolve => 
@@ -130,7 +126,7 @@ function wait(ms) {
       }
       cycles++;
     }
-    // finished: hide bubble (optional)
+    // finished: hide bubble
     float.classList.remove("show-intro");
   }
 
@@ -144,23 +140,19 @@ function wait(ms) {
     runCycle();
   });
   }, delayBeforeStart);
-
 }
 }
 
-//
-// Banner Widget Functions
-//
+// ===== Banner Widget Functions =====
 
 function initBannerWidget() {
   const banner = document.querySelector('.lifeline-banner-main');
   const toggleBtn = document.getElementById("lifeline-banner-hero-image");
-  const expandBtn = document.getElementById("lifeline-banner-close-btn");
+  const expandBtn = document.getElementById("lifeline-banner-expand-btn");
   const collapseBtn = document.getElementById("lifeline-banner-collapse-btn");
   const idleTimeout = 3000; // 3 seconds before auto-close
   let idleTimer;
 
-  // Set banner state helpers
   function setExpanded() {
     banner.classList.add('expanded');
     banner.classList.remove('minimized', 'closed');
@@ -201,7 +193,7 @@ function initBannerWidget() {
     }
   }
 
-  // Toggle button cycles through states
+  // ===== Toggle button cycles through states =====
   toggleBtn.addEventListener('click', () => {
     if (banner.classList.contains('expanded')) {
       setClosed();
@@ -210,7 +202,6 @@ function initBannerWidget() {
     } else if (banner.classList.contains('closed')) {
       setExpanded();
     } else {
-      // Fallback to expanded if no state
       setMinimized();
     }
     resetIdleTimer();
@@ -220,7 +211,6 @@ function initBannerWidget() {
     if (banner.classList.contains('expanded')) {
       setClosed();
     } else {
-      // Fallback to expanded if no state
       setMinimized();
     }
     resetIdleTimer();
@@ -230,7 +220,6 @@ function initBannerWidget() {
     if (banner.classList.contains('minimized')) {
       setExpanded();
     } else {
-      // Fallback to expanded if no state
       setMinimized();
     }
     resetIdleTimer();
@@ -248,7 +237,7 @@ function initBannerWidget() {
     scrollTimeout = setTimeout(onScroll, 500);
   });
 
-  // Initialize: start minimized and start timer
+  // ===== Initialize: start minimized and start timer =====
   setMinimized();
   resetIdleTimer();
 };
