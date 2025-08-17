@@ -6,7 +6,6 @@ Scoped Reset For Lifeline Widget
 
 [class^="lifeline-"], [class*="lifeline-"] {
     box-sizing: border-box;
-    font-family: 'Playfair Display', sans-serif;
     font-size: 16px;
     margin: 0;
     padding: 0;
@@ -45,20 +44,19 @@ Scoped Reset For Lifeline Widget
   --lifeline-banner-button-bg: var(--lifeline-global-secondary);
   --lifeline-banner-image-phonePop-Y: 25px;
   --lifeline-banner-image-phonePop-repeat: 2;
-  --lifeline-banner-image-phonePop-idle-delay: 60s;
-}
-
-/* Playfair Display */
-@font-face {
-    font-family: 'Playfair Display';
-    src: url('assets/fonts/PlayfairDisplay-Regular.ttf') format('truetype');
-    font-style: normal;
+  --lifeline-banner-image-phonePop-idle-delay: 30s;
 }
 
 @font-face {
-    font-family: 'Playfair Display';
-    src: url('assets/fonts/PlayfairDisplay-Italic.ttf') format('truetype');
-    font-style: italic;
+  font-family: "Playfair Display";
+  src: url(assets/fonts/PlayfairDisplay-VariableFont_wght.ttf);
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Playfair Display Italic";
+  src: url(assets/fonts/PlayfairDisplay-Italic-VariableFont_wght.ttf);
+  font-style: italic;
 }
 
 /*====================================================
@@ -134,7 +132,7 @@ Lifeline Banner Configuration
   background: #333;
   color: #fff;
   text-align: center;
-  border-radius: 4px;
+  border-radius: 8px;
   position: absolute;
   transition: opacity 0.2s;
   white-space: nowrap;
@@ -142,6 +140,8 @@ Lifeline Banner Configuration
   top: 8px;
   right: 85px;
   z-index: 1000;
+  padding: 3px 10px;
+  font-size: .75rem;
 }
 
 .lifeline-banner-dismiss-all-btn:hover + .lifeline-banner-dismiss-all-btn-tooltip, 
@@ -175,10 +175,6 @@ Lifeline Banner Configuration
 /* Banner Hero Image */
 .lifeline-banner-main .lifeline-banner-hero-image {
   transform: scale(1.5) translateY(30px);
-}
-
-.lifeline-banner-main.minimized .lifeline-banner-hero-image {
-  animation: lifeline-banner-phonePop 1.25s ease 8s var(--lifeline-banner-image-phonePop-repeat);
 }
 
  .lifeline-banner-main.closed .lifeline-banner-hero-image {
@@ -343,7 +339,7 @@ Lifeline Float Configuration
   pointer-events: none;
 }
 
-.lifeline-float-main .lifeline-float-bubble-dismiss-btn {
+.lifeline-float-main .lifeline-float-bubble-dismiss-icon {
   height: 20px;
   color: rgba(15, 15, 15, 0.85);
   position: absolute;
@@ -395,20 +391,6 @@ Lifeline Float Configuration
   text-align: center;
 }
 
-.lifeline-float-main .lifeline-float-panel::after {
-  content: "";
-  position: absolute;
-  width: 2.35rem;
-  height: 1.875rem;
-  background: inherit;
-  bottom: 5px;
-  right: -37px;
-  clip-path: polygon(0 0, 100% 50%, 0 100%);
-  box-shadow: inherit;
-  opacity: 1;
-  pointer-events: none;
-}
-
 .lifeline-float-main .lifeline-float-panel.active {
   opacity: 1;
   pointer-events: auto;
@@ -418,7 +400,7 @@ Lifeline Float Configuration
   text-align: center;
 }
 
-.lifeline-float-main .lifeline-float-panel-close-btn {
+.lifeline-float-main .lifeline-float-panel-close-icon {
   height: 25px;
   color: rgba(15, 15, 15, 0.85);
   position: absolute;
@@ -426,14 +408,14 @@ Lifeline Float Configuration
   right: 3px;
 }
 
-.lifeline-float-main .lifeline-float-panel-close-btn:hover {
+.lifeline-float-main .lifeline-float-panel-close-icon:hover {
   height: 23px;
   top: 4px;
   right: 4px;
   filter: drop-shadow(2px 2px 3px rgba(1, 1, 1, 0.5));
 }
 
-.lifeline-float-panel-dismiss-all-btn {
+.lifeline-float-panel-dismiss-all-icon {
   height: 25px;
   color: rgba(15, 15, 15, 0.85);
   position: absolute;
@@ -441,7 +423,7 @@ Lifeline Float Configuration
   right: 30px;
 }
 
-.lifeline-float-panel-dismiss-all-btn:hover {
+.lifeline-float-panel-dismiss-all-icon:hover {
   height: 23px;
   top: 4px;
   right: 31px;
@@ -454,20 +436,29 @@ Lifeline Float Configuration
   background: #333;
   color: #fff;
   text-align: center;
-  border-radius: 4px;
+  border-radius: 8px;
   position: absolute;
-  transform: translateX(-50%);
+  transform: translateX(-55%);
   transition: opacity 0.2s;
   white-space: nowrap;
   pointer-events: none;
   top: 5px;
   z-index: 1000;
+  padding: 3px 10px;
+  font-size: .75rem;
 }
 
-.lifeline-float-panel-dismiss-all-btn:hover + .lifeline-float-panel-dismiss-all-btn-tooltip, 
-.lifeline-float-panel-dismiss-all-btn:focus-within + .lifeline-float-panel-dismiss-all-btn-tooltip {
+.lifeline-float-panel-dismiss-all-icon:hover + .lifeline-float-panel-dismiss-all-btn-tooltip, 
+.lifeline-float-panel-dismiss-all-icon:focus-within + .lifeline-float-panel-dismiss-all-btn-tooltip {
   opacity: 1;
   visibility: visible;
+}
+
+button.lifeline-float-bubble-dismiss-btn,
+button.lifeline-float-panel-close-btn,
+button.lifeline-float-panel-dismiss-all-btn {
+  background: none;
+  border: none;
 }
 
 /* Float Panel Content */

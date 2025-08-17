@@ -12,11 +12,11 @@ It lives in the background of your site, never stealing attention, but only a cl
 
 The **Shareable Lifeline Widget Collection** is a modular web toolkit designed to seamlessly embed suicide prevention and mental health resources into existing websites without the need for a total overhaul. We did the heavy lifting, so all you have to do is copy over the code.
 
-   - **Drop-In Implementation** ── 
+   - **Drop-In Implementation** ── Simply add the container `<div>` and link the corresponding CSS and JS files to your HTML and our JavaScript will automatically fetch and embed the rest without hijacking style or branding
 
-   - **Seamless Integration** ── Integrates with existing sites without hijacking style or branding
+   - **No Dependencies** ── Everything needed to use the widget is contained within this repository. While the demo page utilizes a single library `introJS` to provide an interactive walkthrough of the widget's features, but the entire demo folder is unnecessary for the widget's function and should **not** be used on the host site
 
-   - **Accessible, Always** ── Screen-reader friendly, keyboard-navigable, and mobile responsive
+   - **Accessible, But Not Obtrusive** ── Screen-reader friendly, keyboard-navigable, and mobile responsive
 
    - **Lightweight & Modular** ── Use one component or the full set — it all plays nicely
 
@@ -179,25 +179,7 @@ The JavaScript and CSS files must be accessible from the page where you include 
 
 - **Inspecting The Demo**
 
-To give a better idea of how the **Shareable Lifeline Widget** looks and behaves than screenshots alone, <code>demo-page.html</code> is an offline / local mock-webpage featuring the various widget components. To view it, simply download the repository and open <code>demo/demo-page.html</code> in any browser or HTML viewer. This page is **NOT** intended to be used on your live site, but solely exists to preview the tools in context.
-
-<br>
-
-- **Compatibility & Dependencies**
-
-To make adoption and accessibility as easy as possible without being too bare bones, we are using the HTML5 architecture and refraining from using elements that conflict with popular modern browsers. While it wouldn't be feasible to test every browser for compatibility, we did ensure that the widget was operational on the following without major formatting or interactivity issues:
-
-|     Browser               |    Version       |   Conflicts / Notes |  
-|---------------------------|------------------|---------------------|  
-| FireFox                   |                  |                     |
-| Google Chrome             |                  |                     |
-| Safari                    |                  |                     |
-| Opera                     |                  |                     |
-| Internet Explorer         |                  |                     |
-
-<em>Unless otherwise noted, both desktop and mobile platforms were evaluated.</em>
-
-[*Return to Top*](#shareable-lifeline-widget-collection)
+To give a better idea of how the **Shareable Lifeline Widget** looks and behaves than screenshots alone, `demo-page.html` is an offline / local mock-webpage featuring the various widget components. To view it, simply download the repository and open `demo/demo-page.html` in any browser or HTML viewer. This page is **NOT** intended to be used on your live site, but solely exists to preview the tools in context.
 
 <br><br>
 
@@ -205,7 +187,7 @@ To make adoption and accessibility as easy as possible without being too bare bo
 
 This widget is designed to avoid global CSS conflicts by scoping all styles to internal containers.
 
-<br><br>
+<br>
 
 ### Manual Style Customization
 
@@ -278,9 +260,8 @@ By utilizing a unique, but intuitive naming convention, this repository won't co
 ```
 📂 shareable-lifeline-widget/ 
    ├── 📂 assets/ 
-   │   ├──── 📂 fonts/
    |   ├──── 📂 images/
-   |   ├──── 📂 styles/
+   |   ├──── 📂 css/
    |   └──── 📂 js/
    |
    ├── 📂 widget/
@@ -313,16 +294,15 @@ By utilizing a unique, but intuitive naming convention, this repository won't co
       [-] Polish Banner Widget
          [-] Phone Slide Animation
          [-] Action Buttons
-         [-] Toggle All Widgets Button
+         [-] Dismiss All Widgets Button
       [-] Polish Float Widget
          [-] Finish Decision Tree Options & National Resources
          [?] Local Resource Finder?
          [-] Dismiss Pop-Up Bubble Button
-         [-] Toggle All Widgets Button
+         [-] Dismiss All Widgets Button
       [-] Configure introJs for guided walk-through of demo-page.html
       [-] Widget Accessibility Testing
       [-] Browser Compatability testing
-      [-] Dynamically Detect & Adopt Host Site Styles 
       [-] Update README  
 
 <br><br>
