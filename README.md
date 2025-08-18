@@ -16,7 +16,7 @@ The **Shareable Lifeline Widget Collection** is a modular web toolkit designed t
 
    - **No Dependencies** ── Everything needed to use the widget is contained within this repository. While the demo page utilizes a single library `introJS` to provide an interactive walkthrough of the widget's features, but the entire demo folder is unnecessary for the widget's function and should **not** be used on the host site
 
-   - **Accessible, But Not Obtrusive** ── Screen-reader friendly, keyboard-navigable, and mobile responsive
+   - **Accessible, But Not Obtrusive** ── Screen-reader friendly, keyboard-navigable, and mobile responsive. 
 
    - **Lightweight & Modular** ── Use one component or the full set — it all plays nicely
 
@@ -292,7 +292,6 @@ By utilizing a unique, but intuitive naming convention, this repository won't co
 ## Roadmap
 
       [-] Polish Banner Widget
-         [-] Phone Slide Animation
          [-] Action Buttons
          [-] Dismiss All Widgets Button
       [-] Polish Float Widget
@@ -301,8 +300,11 @@ By utilizing a unique, but intuitive naming convention, this repository won't co
          [-] Dismiss Pop-Up Bubble Button
          [-] Dismiss All Widgets Button
       [-] Configure introJs for guided walk-through of demo-page.html
-      [-] Widget Accessibility Testing
+      [-] Widget Accessibility
+         [-] Banner Widget Aria Labels
+         [?] Keyboard Navigation <!--Float Widget Appears To Already Be Accessible Via Tab and Enter Keys-->
       [-] Browser Compatability testing
+      [-] Responsive Layout
       [-] Update README  
 
 <br><br>

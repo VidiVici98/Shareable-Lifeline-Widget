@@ -26,14 +26,14 @@ Scoped Reset For Lifeline Widget
   --lifeline-float-button-text: var(--lifeline-global-accent);
   --lifeline-float-bubble-bg: var(--lifeline-global-accent);
   --lifeline-float-bubble-border: var(--lifeline-global-border-medium) groove var(--lifeline-global-primary);
-  --lifeline-float-panel-width: 260px;
+  --lifeline-float-panel-width: 16.25rem;
   --lifeline-float-panel-bg:rgba(175, 176, 177, 0.8);
   --lifeline-float-panel-text: var(--lifeline-global-secondary);
-  --lifeline-float-panel-margin: 100px;
+  --lifeline-float-panel-margin: 6.5rem;
   --lifeline-float-transition: .6s ease-in-out;
-  --lifeline-float-icon-size: 80px;
-  --lifeline-float-bottom-margin: 95px;
-  --lifeline-float-right-margin: 10px;
+  --lifeline-float-icon-size: 5rem;
+  --lifeline-float-bottom-margin: 6rem;
+  --lifeline-float-right-margin: 1rem;
 
 /*Banner Widget Variables*/
   --lifeline-banner-width: 85%;
@@ -95,7 +95,7 @@ Lifeline Banner Configuration
 }
 
 /* Banner Expand & Collapse Buttons */
-.lifeline-banner-main .lifeline-banner-toggle-btn {
+.lifeline-banner-main .lifeline-banner-toggle-icon {
   right: 15px;
   top: 5px;
   position: absolute;
@@ -103,14 +103,14 @@ Lifeline Banner Configuration
   color: rgba(15, 15, 15, 0.85);
 }
 
-.lifeline-banner-main .lifeline-banner-toggle-btn:hover {
+.lifeline-banner-main .lifeline-banner-toggle-icon:hover {
   right: 16px;
   top: 6px;
   height: 28px;
   filter: drop-shadow(1px 1px 2px rgba(1, 1, 1, 0.5));
 }
 
-.lifeline-banner-dismiss-all-btn {
+.lifeline-banner-dismiss-all-icon {
   right: 50px;
   top: 5px;
   position: absolute;
@@ -119,7 +119,7 @@ Lifeline Banner Configuration
 
 }
 
-.lifeline-banner-dismiss-all-btn:hover {
+.lifeline-banner-dismiss-all-icon:hover {
   right: 51px;
   top: 6px;
   height: 28px;
@@ -144,12 +144,17 @@ Lifeline Banner Configuration
   font-size: .75rem;
 }
 
-.lifeline-banner-dismiss-all-btn:hover + .lifeline-banner-dismiss-all-btn-tooltip, 
-.lifeline-banner-dismiss-all-btn:focus-within + .lifeline-banner-dismiss-all-btn-tooltip {
+.lifeline-banner-dismiss-all-icon:hover + .lifeline-banner-dismiss-all-btn-tooltip, 
+.lifeline-banner-dismiss-all-icon:focus-within + .lifeline-banner-dismiss-all-btn-tooltip {
   opacity: 1;
   visibility: visible;
 }
 
+button.lifeline-banner-toggle-btn,
+button.lifeline-banner-dismiss-all-btn {
+  background: none;
+  border: none;
+}
 
 /* Banner Toggled States*/
 .lifeline-banner-main.expanded {
@@ -249,6 +254,13 @@ Lifeline Banner Configuration
 
 .lifeline-banner-main .lifeline-banner__actions a:hover {
     background-color: var(--lifeline-banner-text);
+}
+
+/*Banner Hide On Mobile*/
+@media (max-width: 768px) {
+  .lifeline-banner-main {
+    display: none;
+  }
 }
 
 /*====================================================
@@ -527,4 +539,11 @@ button.lifeline-float-panel-dismiss-all-btn {
   font-size: 1rem;
   cursor: pointer;
   text-decoration: none;
+}
+
+/*Float Widget Resize On Mobile*/
+@media (max-width: 768px) {
+  .lifeline-float-main {
+    bottom: 1.5rem;
+  }
 }

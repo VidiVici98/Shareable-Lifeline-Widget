@@ -1,3 +1,9 @@
+/*====================================================
+
+JS Fetch And Embed For Lifeline Widget
+
+====================================================*/
+
 // ===== Wait until DOM is loaded before running anything =====
 document.addEventListener('DOMContentLoaded', async () => {
   
@@ -33,7 +39,12 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   }
 });
-// ===== Widget initialization functions below =====
+
+/*====================================================
+
+Widget initialization functions below
+
+====================================================*/
 
 // ===== Float Widget Functions =====
 
