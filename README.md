@@ -274,9 +274,6 @@ By utilizing a unique, but intuitive naming convention, this repository won't co
    |   |     ├──── 📂 demo-images/ 
    |   |     └──── 📂 demo-js/ 
    |   |
-   |   ├──── 📂 demo-vender/
-   |   |        ├──── 📂 introjs/
-   |   |        └──── 📂 jquery/
    |   └──── 📄 demo-page.html
    |
    ├── 📄 README.md
@@ -293,16 +290,22 @@ By utilizing a unique, but intuitive naming convention, this repository won't co
 
       [-] Polish Banner Widget
          [-] Action Buttons
-         [-] Dismiss All Widgets Button
+         [-] Dismiss All Widgets Button JS
+         [-] Responsive Text Positioning
+
       [-] Polish Float Widget
          [-] Finish Decision Tree Options & National Resources
          [?] Local Resource Finder?
-         [-] Dismiss Pop-Up Bubble Button
-         [-] Dismiss All Widgets Button
-      [-] Configure introJs for guided walk-through of demo-page.html
+         [-] Dismiss Pop-Up Bubble Button JS
+         [-] Dismiss All Widgets Button JS
+
+      [-] Polish Demo Page
+         [?] Configure JS guided walk-through of demo-page.html?
+
       [-] Widget Accessibility
          [-] Banner Widget Aria Labels
          [?] Keyboard Navigation <!--Float Widget Appears To Already Be Accessible Via Tab and Enter Keys-->
+         
       [-] Browser Compatability testing
       [-] Responsive Layout
       [-] Update README  
