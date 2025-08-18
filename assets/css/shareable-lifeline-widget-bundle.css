@@ -32,7 +32,7 @@ Scoped Reset For Lifeline Widget
   --lifeline-float-panel-margin: 6.5rem;
   --lifeline-float-transition: .6s ease-in-out;
   --lifeline-float-icon-size: 5rem;
-  --lifeline-float-bottom-margin: 6rem;
+  --lifeline-float-bottom-margin: 3rem;
   --lifeline-float-right-margin: 1rem;
 
 /*Banner Widget Variables*/
@@ -150,8 +150,9 @@ Lifeline Banner Configuration
   visibility: visible;
 }
 
-button.lifeline-banner-toggle-btn,
-button.lifeline-banner-dismiss-all-btn {
+
+.lifeline-banner-toggle-btn,
+.lifeline-banner-dismiss-all-btn {
   background: none;
   border: none;
 }
@@ -179,7 +180,7 @@ button.lifeline-banner-dismiss-all-btn {
 
 /* Banner Hero Image */
 .lifeline-banner-main .lifeline-banner-hero-image {
-  transform: scale(1.5) translateY(30px);
+  transform: scale(1.5) translateY(15px);
 }
 
  .lifeline-banner-main.closed .lifeline-banner-hero-image {
@@ -326,13 +327,13 @@ Lifeline Float Configuration
   transform: translateX(50px);
   transition: opacity var(--lifeline-float-transition), transform var(--lifeline-float-transition);
   pointer-events: none;
-  position: fixed;
+  position: absolute;
   bottom: var(--lifeline-float-bottom-margin);
   right: var(--lifeline-float-right-margin);
   font-weight: bold;
   text-align: center;
   border: var(--lifeline-float-bubble-border);
-  height: 3.5rem;
+  height: auto;
   width: 16.75rem;
   align-content: center;
 }
@@ -362,8 +363,8 @@ Lifeline Float Configuration
 .lifeline-float-main .lifeline-float-bubble.show-intro {
   opacity: .85;
   position: fixed;
-  bottom: 120px;
-  right: 95px;
+  bottom: calc(var(--lifeline-float-bottom-margin) * 1.25);
+  right: calc(var(--lifeline-float-right-margin) * 6);
   transform: translateX(0);
   animation: lifeline-bubble-popup ease-in-out 1s 1, 
             lifeline-bubble-popup ease-in-out 1s 1 reverse 15s;
@@ -466,9 +467,9 @@ Lifeline Float Configuration
   visibility: visible;
 }
 
-button.lifeline-float-bubble-dismiss-btn,
-button.lifeline-float-panel-close-btn,
-button.lifeline-float-panel-dismiss-all-btn {
+.lifeline-float-bubble-dismiss-btn,
+.lifeline-float-panel-close-btn,
+.lifeline-float-panel-dismiss-all-btn {
   background: none;
   border: none;
 }
@@ -544,6 +545,16 @@ button.lifeline-float-panel-dismiss-all-btn {
 /*Float Widget Resize On Mobile*/
 @media (max-width: 768px) {
   .lifeline-float-main {
-    bottom: 1.5rem;
+    bottom: calc(var(--lifeline-float-bottom-margin) / 4);
+    right: calc(var(--lifeline-float-right-margin) / 4);
+  }
+  .lifeline-float-main .lifeline-float-bubble.show-intro {
+    bottom: calc(var(--lifeline-float-bottom-margin) / 2);
+    right: calc(var(--lifeline-float-right-margin) * 5);
+  }
+  .lifeline-float-main .lifeline-float-panel,
+  .lifeline-float-main .lifeline-float-panel.active {
+    bottom: calc(var(--lifeline-float-panel-margin) / 2);
+    right: calc(var(--lifeline-float-panel-margin) / 2);
   }
 }
