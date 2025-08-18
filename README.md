@@ -290,24 +290,21 @@ By utilizing a unique, but intuitive naming convention, this repository won't co
 
       [-] Polish Banner Widget
          [-] Action Buttons
-         [-] Dismiss All Widgets Button JS
          [-] Responsive Text Positioning
 
       [-] Polish Float Widget
          [-] Finish Decision Tree Options & National Resources
          [?] Local Resource Finder?
          [-] Dismiss Pop-Up Bubble Button JS
-         [-] Dismiss All Widgets Button JS
+         [-] Prevent Pop-Up Bubble and Float Panel Conflictions
 
       [-] Polish Demo Page
          [?] Configure JS guided walk-through of demo-page.html?
 
       [-] Widget Accessibility
          [-] Banner Widget Aria Labels
-         [?] Keyboard Navigation <!--Float Widget Appears To Already Be Accessible Via Tab and Enter Keys-->
-         
+
       [-] Browser Compatability testing
-      [-] Responsive Layout
       [-] Update README  
 
 <br><br>
