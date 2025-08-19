@@ -287,7 +287,6 @@ By utilizing a unique, but intuitive naming convention, this repository won't co
 <br><br>
 
 ## Roadmap
-
       [-] Polish Banner Widget
          [-] Action Buttons
          [-] Responsive Text Positioning
@@ -300,11 +299,13 @@ By utilizing a unique, but intuitive naming convention, this repository won't co
 
       [-] Polish Demo Page
          [?] Configure JS guided walk-through of demo-page.html?
+         [?] Remove Demo JS If Unused
 
       [-] Widget Accessibility
          [-] Banner Widget Aria Labels
 
       [-] Browser Compatability testing
+      [-] Clean-Up JS
       [-] Update README  
 
 <br><br>

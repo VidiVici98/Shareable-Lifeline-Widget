@@ -51,18 +51,7 @@ Widget initialization functions below
 function initFloatWidget() {
   const btn = document.querySelector('.lifeline-float-icon');
   const panel = document.querySelector('.lifeline-float-panel');
-  const floatMain = document.querySelector('.lifeline-float-main');
-  const banner = document.querySelector('.lifeline-banner-main');
-  const floatdismissallBtn = document.getElementById("lifeline-float-panel-dismiss-all-btn");
-  function setRemoved() {
-    banner.style.display = 'none'
-    floatMain.style.display = 'none'
-  }
-  floatdismissallBtn.addEventListener('click', () => {
-  {
-      setRemoved();
-    } 
-  });
+
   btn.addEventListener('click', (e) => {
     e.stopPropagation(); // Prevent click from bubbling up
     panel.classList.toggle('active');
@@ -84,10 +73,10 @@ function initFloatWidget() {
 });
 // ===== Float Intro Bubble =====
 // Typewriter + Backspace cycling
-const floatBubble = document.getElementById("lifeline-float-bubble");
+const float = document.getElementById("lifeline-float-bubble");
 const messageElem = document.getElementById("lifeline-float-bubble-message");
-  
-if (floatBubble && messageElem) {
+
+if (float && messageElem) {
   const messages = [
     "You don’t have to struggle alone.",
     "Help is available 24/7.",
@@ -150,12 +139,12 @@ function wait(ms) {
       cycles++;
     }
     // finished: hide bubble
-    floatBubble.classList.remove("show-intro");
+    float.classList.remove("show-intro");
   }
 
   // Start after delay: show bubble, then run type/backspace cycle
   setTimeout(() => {
-    floatBubble.classList.add("show-intro");
+    float.classList.add("show-intro");
     // ensure message starts empty and visible
     messageElem.textContent = "";
     wait(pauseBetweenMessages).then(() => 
@@ -174,8 +163,8 @@ function initBannerWidget() {
   const toggleBtn = document.getElementById("lifeline-banner-hero-image");
   const expandBtn = document.getElementById("lifeline-banner-expand-btn");
   const collapseBtn = document.getElementById("lifeline-banner-collapse-btn");
-  const bannerdismissallBtn = document.getElementById("lifeline-float-panel-dismiss-all-btn");
-
+  const bannerdismissallBtn = document.getElementById("lifeline-banner-dismiss-all-btn");
+  const floatdismissallBtn = document.getElementById("lifeline-float-panel-dismiss-all-btn");
   const idleTimeout = 3000; // 3 seconds before auto-close
   let idleTimer;
 
@@ -201,6 +190,7 @@ function initBannerWidget() {
     toggleBtn.style.display = 'block';
   }
 
+  // Remove Both Widgets Helper Function
   function setRemoved() {
     banner.style.display = 'none'
     float.style.display = 'none'
@@ -238,7 +228,14 @@ function initBannerWidget() {
     resetIdleTimer();
   });
 
+//Banner And Float Dismiss-All Buttons
   bannerdismissallBtn.addEventListener('click', () => {
+  {
+      setRemoved();
+    } 
+  });
+
+ floatdismissallBtn.addEventListener('click', () => {
   {
       setRemoved();
     } 
