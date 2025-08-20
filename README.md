@@ -1,4 +1,4 @@
-<img src="demo/demo-assets/demo-images/banner-widget-preview.png" alt="Screenshot of Banner Widget"><br>
+<img src="demo/demo-assets/demo-images/demo-widget-screenshot.png" alt="Screenshot of Banner Widget"><br>
 # Shareable Lifeline Widget Collection
 ![CC0](https://img.shields.io/badge/license-CC0-lightgrey) 
 
@@ -271,8 +271,7 @@ By utilizing a unique, but intuitive naming convention, this repository won't co
    ├── 📂 demo/
    |   ├──── 📂 demo-assets/ 
    |   |     ├──── 📂 demo-css/ 
-   |   |     ├──── 📂 demo-images/ 
-   |   |     └──── 📂 demo-js/ 
+   |   |     └──── 📂 demo-images/ <!-- Used Both In This README and demo-page.html -->
    |   |
    |   └──── 📄 demo-page.html
    |
@@ -287,26 +286,36 @@ By utilizing a unique, but intuitive naming convention, this repository won't co
 <br><br>
 
 ## Roadmap
-      [-] Polish Banner Widget
-         [-] Action Buttons
+      [-] Banner Widget
+         [-] Action Buttons Placement
          [-] Responsive Text Positioning
+         [?] Alternate Banner Messages?
 
-      [-] Polish Float Widget
+      [-] Float Widget
          [-] Finish Decision Tree Options & National Resources
          [?] Local Resource Finder?
-         [-] Dismiss Pop-Up Bubble Button JS
-         [-] Prevent Pop-Up Bubble and Float Panel Conflictions
 
-      [-] Polish Demo Page
-         [?] Configure JS guided walk-through of demo-page.html?
-         [?] Remove Demo JS If Unused
+      [-] Assets
+         [-] Remake Navigation Button SVGs
+         [-] Add Icons To Float Back Buttons
+         [-] Add Icons To Banner Action Buttons
+         [-] Remake And Optimize Float Icon
+         [-] Transition To Web-Based Fonts
+         [?] Blender Phone 988 Dial Sequence?
 
-      [-] Widget Accessibility
+      [-] Accessibility
          [-] Banner Widget Aria Labels
+         [?] Translatable Text?
 
-      [-] Browser Compatability testing
-      [-] Clean-Up JS
-      [-] Update README  
+      [-] Back-End Code Polish
+         [-] Clean-Up JS
+         [-] Clean-Up CSS And Ensure Proper Scoping
+
+      [?] Polish Demo Page
+         [?] 
+
+      [-] Update README
+         [-] Screenshots / GIF
 
 <br><br>
 

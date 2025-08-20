@@ -51,9 +51,12 @@ Widget initialization functions below
 function initFloatWidget() {
   const btn = document.querySelector('.lifeline-float-icon');
   const panel = document.querySelector('.lifeline-float-panel');
+  const floatBubble = document.getElementById("lifeline-float-bubble");
+
 
   btn.addEventListener('click', (e) => {
     e.stopPropagation(); // Prevent click from bubbling up
+    floatBubble.style.display = "none";
     panel.classList.toggle('active');
     panel.setAttribute('aria-hidden', !panel.classList.contains('active'));
   });
@@ -75,6 +78,11 @@ function initFloatWidget() {
 // Typewriter + Backspace cycling
 const float = document.getElementById("lifeline-float-bubble");
 const messageElem = document.getElementById("lifeline-float-bubble-message");
+const closeBubbleBtn = document.getElementById('lifeline-float-bubble-dismiss-btn');
+
+  closeBubbleBtn.addEventListener('click', () =>
+  {float.style.display = "none";
+  });
 
 if (float && messageElem) {
   const messages = [
