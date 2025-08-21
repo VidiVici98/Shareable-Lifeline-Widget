@@ -52,8 +52,11 @@ function initFloatWidget() {
   const btn = document.querySelector('.lifeline-float-icon');
   const panel = document.querySelector('.lifeline-float-panel');
   const floatBubble = document.getElementById("lifeline-float-bubble");
+  const closePanelBtn = document.getElementById('lifeline-float-panel-close-btn')
 
-
+  closePanelBtn.addEventListener('click', () => {
+    panel.classList.remove('active');
+  })
   btn.addEventListener('click', (e) => {
     e.stopPropagation(); // Prevent click from bubbling up
     floatBubble.style.display = "none";

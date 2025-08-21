@@ -287,35 +287,114 @@ By utilizing a unique, but intuitive naming convention, this repository won't co
 
 ## Roadmap
       [-] Banner Widget
-         [-] Action Buttons Placement
-         [-] Responsive Text Positioning
          [?] Alternate Banner Messages?
 
       [-] Float Widget
          [-] Finish Decision Tree Options & National Resources
          [?] Local Resource Finder?
 
-      [-] Assets
-         [-] Remake Navigation Button SVGs
-         [-] Add Icons To Float Back Buttons
-         [-] Add Icons To Banner Action Buttons
-         [-] Remake And Optimize Float Icon
-         [-] Transition To Web-Based Fonts
-         [?] Blender Phone 988 Dial Sequence?
 
-      [-] Accessibility
-         [-] Banner Widget Aria Labels
-         [?] Translatable Text?
+<br>
+<br>
 
-      [-] Back-End Code Polish
-         [-] Clean-Up JS
-         [-] Clean-Up CSS And Ensure Proper Scoping
 
-      [?] Polish Demo Page
+## Detailed Checklist Before Public Release
+
+<!--[!]--> <h3>Smooth Animations</h3>
+
+         [-] Banner
+            [-] Expand, Minimize, Collapse 
+            [-] Hero Image Pop/Bounce
+            [-] Hover For Banner
+            [-] Hover For Text
+            [-] Hover For Action Buttons
+            [-] Click On Action
+            [?] Blender Phone 988 Dial Sequence?
+            [-] Dismiss Banner Button Hover
+            [-] Dismiss Banner Button Clicked
+            [-] Dismiss All Widgets Button Clicked
+            [-] Dismiss All Widgets Button Hover
+               [-] Tooltip
+            
+         [-] Float
+            [-] Message Bubble In-Out
+            [-] Float Panel In-Out
+            [-] Icon Pulse
+            [-] Panel Buttons Hover
+            [-] Panel Buttons Clicked
+            [-] Dismiss Panel Hover
+            [-] Dismiss Panel Clicked
+            [-] Dismiss All Widgets Button Clicked
+            [-] Dismiss All Widgets Button Hover
+               [-] Tooltip
+            
+<!--[!]--> <h3>CSS Clean-Up & Scoping</h3>
+
+         [-] Banner
+            [-]
+
+
+         [-] Float
+            [-]
+
+<!--[!]--> <h3>Clean-Up JS & Const</h3>
+
+      [?] 
+         [?]
+
+      [?] 
+         [?]
+
+
+<!--[!]--> <h3>Responsive By Design</h3>
+
+         [-] Banner
+            [-] Responsive Text Positioning
+            [-] Action Buttons Placement
+
+         [-] Float
+            [-] Responsive Text Positioning
+
+<!--[!]--> <h3>Accessibility</h3>
+
+         [-] Banner
+            [?] Translatable Text?
+            [-] Aria Labels
+
+
+         [-] Float
+            [?] Translatable Text?
+            [-] Aria Labels
+
+<!--[!]--> <h3>Polish Demo Page</h3>
+
+      [-] 
+         [-] Screenshots / GIF
+
+      [?] 
          [?] 
 
-      [-] Update README
-         [-] Screenshots / GIF
+      [?] 
+         [?] 
+
+
+<!--[!]--> <h3>Update README</h3>
+
+      [?] 
+         [?]
+
+      [?] 
+         [?] 
+
+<!--[!]--> <h3>Assets</h3>
+
+      [-] Remake Navigation Button SVGs
+      [-] Add Icons To Float Back Buttons
+      [-] Add Icons To Banner Action Buttons
+      [-] Remake And Optimize Float Icon
+      [-] Transition To Web-Based Fonts
+      [?] Blender Phone 988 Dial Sequence? 
+
 
 <br><br>
 

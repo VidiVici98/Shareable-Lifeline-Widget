@@ -133,7 +133,6 @@ Lifeline Banner Configuration
   text-align: center;
   border-radius: 8px;
   position: absolute;
-  transition: opacity 0.2s;
   white-space: nowrap;
   pointer-events: none;
   top: 8px;
@@ -141,6 +140,7 @@ Lifeline Banner Configuration
   z-index: 1000;
   padding: 3px 10px;
   font-size: .75rem;
+  transition: opacity ease-in-out .6s;
 }
 
 .lifeline-banner-dismiss-all-icon:hover + .lifeline-banner-dismiss-all-btn-tooltip, 
@@ -448,7 +448,7 @@ Lifeline Float Configuration
   border-radius: 8px;
   position: absolute;
   transform: translateX(-55%);
-  transition: opacity 0.2s;
+  transition: opacity ease-in-out .6s;
   white-space: nowrap;
   pointer-events: none;
   top: 5px;
