@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lifeline Widget - Theme & Features Test</title>
+    <link rel="stylesheet" href="../assets/css/shareable-lifeline-widget-bundle.css">
+    <style>
+        :root {
+            --test-brand-primary: #7ba7bc;
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            margin: 0;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        h1 {
+            color: white;
+            text-align: center;
+            margin-bottom: 30px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        .test-section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.06);
+        }
+        .test-section h2 {
+            margin-top: 0;
+            color: #333;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 10px;
+        }
+        .button-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 15px 0;
+        }
+        button {
+            padding: 12px 24px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        button:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        button:active {
+            transform: translateY(0);
+        }
+        button.secondary {
+            background: #6c757d;
+        }
+        button.secondary:hover {
+            background: #5a6268;
+        }
+        .status-display {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 6px;
+            margin: 15px 0;
+            border-left: 4px solid #667eea;
+        }
+        .status-display strong {
+            color: #667eea;
+        }
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #0066cc;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        .warning-box {
+            background: #fff3cd;
+            border-left: 4px solid #ffc107;
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+        }
+        code {
+            background: #f4f4f4;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            font-size: 13px;
+        }
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            .test-section {
+                padding: 15px;
+            }
+        }
+    </style>
+    
+    <!-- Widget Configuration -->
+    <script>
+    window.LifelineWidgetConfig = {
+        theme: 'default',
+        // autoDetectTheme: true,
+        // autoDetectBrandColor: true,
+    };
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1>🎨 Lifeline Widget - Feature Testing</h1>
+        
+        <div class="test-section">
+            <h2>1. Theme Switcher</h2>
+            <p>Test the different theme presets by clicking the buttons below:</p>
+            <div class="button-group">
+                <button onclick="setAndUpdate('default')">Default</button>
+                <button onclick="setAndUpdate('calm')">Calm</button>
+                <button onclick="setAndUpdate('contrast')">Contrast</button>
+                <button onclick="setAndUpdate('neutral')">Neutral</button>
+                <button onclick="setAndUpdate('dark')">Dark</button>
+            </div>
+            <div class="status-display">
+                <strong>Current Theme:</strong> <span id="current-theme">Loading...</span>
+            </div>
+            <div class="info-box">
+                <strong>ℹ️ Note:</strong> Open the floating widget to see the theme in action. Each theme has different colors, shadows, and visual treatments.
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>2. Custom Variable Override</h2>
+            <p>Test custom color overrides:</p>
+            <div class="button-group">
+                <button onclick="setCustomPrimary('#47607c')">Blue-Gray</button>
+                <button onclick="setCustomPrimary('#e74c3c')">Red</button>
+                <button onclick="setCustomPrimary('#27ae60')">Green</button>
+                <button onclick="setCustomPrimary('#f39c12')">Orange</button>
+                <button onclick="resetToThemeDefaults()">Reset to Theme Default</button>
+            </div>
+            <div class="info-box">
+                <strong>ℹ️ Test:</strong> These buttons override <code>--lifeline-global-primary</code> which affects button backgrounds, borders, and accents.
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>3. Animation Mode</h2>
+            <p>Toggle between typewriter effect and instant text display:</p>
+            <div class="button-group">
+                <button onclick="toggleAnimation()">Toggle Animation Mode</button>
+                <button onclick="checkAnimationMode()">Check Current Mode</button>
+            </div>
+            <div class="info-box">
+                <strong>ℹ️ How to test:</strong> 
+                <ol style="margin: 10px 0;">
+                    <li>Open the floating widget</li>
+                    <li>Navigate through the conversation</li>
+                    <li>Toggle this setting and navigate again to see the difference</li>
+                    <li>Typewriter mode shows text character-by-character; instant mode shows it immediately</li>
+                </ol>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>4. localStorage Persistence Tests</h2>
+            <p>Test browser storage features:</p>
+            <div class="button-group">
+                <button onclick="resetBubble()" class="secondary">Reset Intro Bubble</button>
+                <button onclick="checkBubbleStatus()" class="secondary">Check Bubble Status</button>
+                <button onclick="clearAllStorage()" class="secondary">Clear All Widget Data</button>
+            </div>
+            <div class="warning-box">
+                <strong>⚠️ About the Intro Bubble:</strong> The floating bubble appears ~10 seconds after page load. Once dismissed, it won't reappear unless you click "Reset Intro Bubble" or clear localStorage.
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>5. Accessibility Tests</h2>
+            <div class="info-box">
+                <strong>🎯 Manual Tests to Perform:</strong>
+                <ul style="margin: 10px 0;">
+                    <li><strong>ESC Key:</strong> Open the widget panel and press ESC - it should close</li>
+                    <li><strong>Outside Click:</strong> Click anywhere outside the open panel - it should close</li>
+                    <li><strong>Focus Return:</strong> When panel closes, focus should return to the launcher button</li>
+                    <li><strong>Tab Navigation:</strong> Use Tab key to navigate through choices in the panel</li>
+                    <li><strong>Mobile Scroll Lock:</strong> On mobile (or resize browser to <768px), open panel - background should not scroll</li>
+                    <li><strong>Scroll Shadow:</strong> If panel content overflows, a shadow appears at the bottom</li>
+                    <li><strong>Hover Effects:</strong> Buttons should lift slightly on hover</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>6. JSON Dialog System Test</h2>
+            <div class="info-box">
+                <strong>🗨️ Test the Dynamic Conversation:</strong>
+                <ol style="margin: 10px 0;">
+                    <li>Open the floating widget (bottom-right corner)</li>
+                    <li>You should see the JSON-driven dialog instead of static content</li>
+                    <li>Navigate through different paths (suicide prevention, safety, mental health, etc.)</li>
+                    <li>Check that "Back" buttons work and maintain history</li>
+                    <li>Verify external links open correctly (988, NAMI, etc.)</li>
+                    <li>Check browser console - if JSON loaded successfully, you'll see: "[Lifeline] Dynamic script loaded successfully"</li>
+                </ol>
+            </div>
+            <div class="button-group">
+                <button onclick="checkConsoleMessages()">Check Console for Load Status</button>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>7. Auto-Detection Features</h2>
+            <p>To test auto-detection, modify the config in the HTML source:</p>
+            <div class="info-box">
+                <strong>🔍 To enable auto-detection:</strong>
+                <ol style="margin: 10px 0;">
+                    <li>View page source (Ctrl+U or Cmd+U)</li>
+                    <li>Find the <code>window.LifelineWidgetConfig</code> section</li>
+                    <li>Uncomment <code>autoDetectTheme: true</code> to use OS dark mode preference</li>
+                    <li>Uncomment <code>autoDetectBrandColor: true</code> to extract site brand color</li>
+                    <li>Reload the page</li>
+                </ol>
+                <p style="margin-top: 10px;"><strong>Note:</strong> This page has <code>--test-brand-primary: #7ba7bc</code> set which will be detected if auto-detection is enabled.</p>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>📋 Expected Behavior Summary</h2>
+            <ul style="line-height: 1.8;">
+                <li>✅ Themes change widget colors and visual style</li>
+                <li>✅ Custom variables override theme defaults</li>
+                <li>✅ ESC and outside-click close the panel</li>
+                <li>✅ Focus returns to launcher on close</li>
+                <li>✅ Mobile scroll-lock works on small screens</li>
+                <li>✅ Bubble dismissal persists across page loads</li>
+                <li>✅ Animation mode preference is saved</li>
+                <li>✅ JSON dialog loads and renders dynamically</li>
+                <li>✅ All resource links use proper protocols (tel:, sms:, https:)</li>
+                <li>✅ Buttons have hover lift and focus outlines</li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- Widget Container -->
+    <div id="lifeline-float-widget-container"></div>
+    
+    <!-- Load widget scripts -->
+    <script src="../assets/js/shareable-lifeline-widget-bundle.js"></script>
+    <script src="../assets/js/dynamic-widget-loader.js"></script>
+    
+    <!-- Test Page Scripts -->
+    <script>
+        function setAndUpdate(theme) {
+            if (window.LifelineWidget) {
+                window.LifelineWidget.setTheme(theme);
+                updateDisplay();
+            }
+        }
+        
+        function setCustomPrimary(color) {
+            if (window.LifelineWidget) {
+                window.LifelineWidget.setVariables({
+                    '--lifeline-global-primary': color
+                });
+                alert('Primary color set to: ' + color);
+            }
+        }
+        
+        function resetToThemeDefaults() {
+            if (window.LifelineWidget) {
+                const currentTheme = window.LifelineWidget.getCurrentTheme();
+                window.LifelineWidget.setTheme(currentTheme);
+                alert('Reset to ' + currentTheme + ' theme defaults');
+            }
+        }
+        
+        function toggleAnimation() {
+            if (window.LifelineWidget && window.LifelineWidget.toggleAnimationMode) {
+                window.LifelineWidget.toggleAnimationMode();
+                alert('Animation mode toggled! Open widget and navigate to see the change.');
+            }
+        }
+        
+        function checkAnimationMode() {
+            const mode = localStorage.getItem('lifelineAnimationMode') || 'typewriter';
+            alert('Current animation mode: ' + mode);
+        }
+        
+        function resetBubble() {
+            localStorage.removeItem('lifelineBubbleDismissed');
+            alert('Bubble reset! Reload the page to see it again.');
+        }
+        
+        function checkBubbleStatus() {
+            const status = localStorage.getItem('lifelineBubbleDismissed');
+            alert('Bubble dismissed: ' + (status === 'true' ? 'Yes' : 'No'));
+        }
+        
+        function clearAllStorage() {
+            localStorage.removeItem('lifelineBubbleDismissed');
+            localStorage.removeItem('lifelineAnimationMode');
+            alert('All widget localStorage data cleared! Reload to see default behavior.');
+        }
+        
+        function checkConsoleMessages() {
+            alert('Open browser DevTools (F12) and check the Console tab for messages starting with [Lifeline]');
+        }
+        
+        function updateDisplay() {
+            const themeSpan = document.getElementById('current-theme');
+            if (themeSpan && window.LifelineWidget) {
+                themeSpan.textContent = window.LifelineWidget.getCurrentTheme();
+            }
+        }
+        
+        // Update display every 500ms
+        setInterval(updateDisplay, 500);
+        
+        // Initial update
+        setTimeout(updateDisplay, 1000);
+    </script>
+</body>
+</html>
