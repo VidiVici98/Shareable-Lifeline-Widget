@@ -7,8 +7,67 @@ JS Fetch And Embed For Lifeline Widget
 // ===== Global namespace for Lifeline Widget API =====
 window.LifelineWidget = window.LifelineWidget || {
   currentTheme: 'default',
-  config: {}
+  config: {},
+  i18n: {},
+  currentLang: 'en-US'
 };
+
+// ===== Internationalization (i18n) Support =====
+async function loadLanguage(lang) {
+  try {
+    const response = await fetch(`/assets/data/i18n/${lang}.json`);
+    if (!response.ok) {
+      console.warn(`[Lifeline] Language file ${lang}.json not found, falling back to en-US`);
+      if (lang !== 'en-US') {
+        return loadLanguage('en-US');
+      }
+      return null;
+    }
+    const translations = await response.json();
+    window.LifelineWidget.i18n = translations;
+    window.LifelineWidget.currentLang = lang;
+    return translations;
+  } catch (error) {
+    console.error('[Lifeline] Error loading language file:', error);
+    return null;
+  }
+}
+
+function t(path) {
+  // Simple translation function: t('widget.launcher_aria_label')
+  const keys = path.split('.');
+  let value = window.LifelineWidget.i18n;
+  for (const key of keys) {
+    if (value && typeof value === 'object') {
+      value = value[key];
+    } else {
+      return path; // Return key if translation not found
+    }
+  }
+  return value || path;
+}
+
+// Auto-detect language
+function detectLanguage() {
+  const config = window.LifelineWidgetConfig || {};
+  if (config.language) {
+    return config.language;
+  }
+  
+  // Check browser language
+  const browserLang = navigator.language || navigator.userLanguage;
+  if (browserLang.startsWith('es')) {
+    return 'es-US';
+  }
+  
+  return 'en-US';
+}
+
+// Expose i18n API
+window.LifelineWidget.setLanguage = async function(lang) {
+  await loadLanguage(lang);
+};
+window.LifelineWidget.t = t;
 
 // ===== Theming Helper Functions =====
 function applyThemeToWidget(widgetElement, themeName) {
@@ -225,6 +284,10 @@ window.LifelineWidget.getCurrentTheme = getCurrentTheme;
 
 // ===== Wait until DOM is loaded before running anything =====
 document.addEventListener('DOMContentLoaded', async () => {
+  
+  // Load language translations
+  const detectedLang = detectLanguage();
+  await loadLanguage(detectedLang);
   
   // ===== List of widgets to embed: container ID and path to widget HTML file =====
   const widgets = [

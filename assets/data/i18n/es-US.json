@@ -1,0 +1,51 @@
+{
+  "lang": "es-US",
+  "widget": {
+    "launcher_aria_label": "Abrir recursos de apoyo en crisis",
+    "panel_close_aria_label": "Cerrar panel",
+    "quick_escape_aria_label": "Salida rápida a un sitio seguro",
+    "quick_escape_title": "Salida Rápida (Presione ESC dos veces)",
+    "intro_bubble_dismiss": "Descartar mensaje"
+  },
+  "messages": {
+    "intro_1": "No tienes que luchar solo.",
+    "intro_2": "Hay ayuda disponible 24/7.",
+    "main_prompt": "¿Qué Está Pasando? Estoy Aquí Para Encontrar Ayuda Para Lo Que Sea Que Estés Pasando.",
+    "loading": "Cargando recursos...",
+    "error_loading": "No se pudieron cargar los recursos. Por favor, intente actualizar la página."
+  },
+  "choices": {
+    "feeling_suicidal": "Me siento suicida",
+    "unsafe_living": "Situación de vida insegura",
+    "worried_about_someone": "Preocupado por alguien",
+    "mental_health": "Apoyo de salud mental",
+    "substance_use": "Apoyo para uso de sustancias",
+    "lgbtq_support": "Apoyo LGBTQ+",
+    "veterans": "Apoyo para veteranos",
+    "back": "Atrás",
+    "call_988": "Llamar al 988",
+    "text_988": "Enviar mensaje al 988",
+    "chat_988": "Chat en línea",
+    "call_911": "Llamar al 911"
+  },
+  "resources": {
+    "988_description": "988 Línea de Prevención del Suicidio y Crisis - Disponible 24/7",
+    "988_call": "Llamar: 988 (Oprima 2 para español)",
+    "988_text": "Texto: 988",
+    "988_chat": "Chat: 988lifeline.org/chat (español disponible)",
+    "veterans_line": "Línea de Crisis para Veteranos: Presione 1 después de llamar al 988",
+    "trevor_project": "Trevor Project: 1-866-488-7386",
+    "trans_lifeline": "Trans Lifeline: 877-565-8860 (español disponible)",
+    "domestic_violence": "Línea Nacional de Violencia Doméstica: 1-800-799-7233",
+    "rainn": "Línea de Ayuda de RAINN: 800-656-HOPE (4673)",
+    "samhsa": "Línea de Ayuda de SAMHSA: 1-800-662-4357",
+    "crisis_text_line": "Línea de Texto en Crisis: Envíe HOME al 741741",
+    "nami": "NAMI Apoyo de Salud Mental",
+    "211": "Marque 211 para recursos locales"
+  },
+  "safety": {
+    "quick_escape_warning": "La Salida Rápida lo redirigirá a un sitio web seguro y borrará su historial de navegación.",
+    "private_browsing_tip": "Para máxima seguridad, considere usar el modo privado/incógnito.",
+    "clear_history_tip": "Recuerde borrar su historial del navegador después de visitar este sitio si le preocupa la privacidad."
+  }
+}

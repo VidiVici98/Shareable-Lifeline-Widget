@@ -333,6 +333,54 @@ window.LifelineWidget.quickExit();
 
 <br>
 
+### Multi-Language Support
+
+**NEW: Internationalization (i18n)** - The widget now supports multiple languages with automatic detection.
+
+**Supported Languages:**
+- English (en-US) - Default
+- Spanish (es-US) - Full translation
+
+**Auto-detection:**
+The widget automatically detects the user's browser language. If the browser is set to Spanish, the widget will load Spanish translations automatically.
+
+**Manual language selection:**
+
+```html
+<script>
+window.LifelineWidgetConfig = {
+  language: 'es-US'  // Force Spanish
+};
+</script>
+```
+
+**Runtime language switching:**
+
+```javascript
+// Change language after widget loads
+await window.LifelineWidget.setLanguage('es-US');
+
+// Get translation
+const helpText = window.LifelineWidget.t('messages.intro_1');
+```
+
+**Adding new languages:**
+Create a new JSON file in `/assets/data/i18n/` following the structure of `en-US.json`. The widget will automatically load it when the corresponding language is requested.
+
+<br>
+
+### Configuration Examples
+
+For ready-to-use configurations for common scenarios (healthcare providers, public libraries, crisis centers, etc.), see [docs/CONFIGURATION_EXAMPLES.md](docs/CONFIGURATION_EXAMPLES.md).
+
+**Quick links:**
+- [Healthcare Provider Setup](docs/CONFIGURATION_EXAMPLES.md#healthcare-provider)
+- [Public Library Setup](docs/CONFIGURATION_EXAMPLES.md#public-library)
+- [Maximum Safety Configuration](docs/CONFIGURATION_EXAMPLES.md#maximum-safety-setup)
+- [All Theme Examples](docs/CONFIGURATION_EXAMPLES.md#theme-configurations)
+
+<br>
+
 **Example Configuration:**
 
 ```html

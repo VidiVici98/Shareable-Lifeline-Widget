@@ -1,0 +1,51 @@
+{
+  "lang": "en-US",
+  "widget": {
+    "launcher_aria_label": "Open crisis support resources",
+    "panel_close_aria_label": "Close panel",
+    "quick_escape_aria_label": "Quick exit to safe site",
+    "quick_escape_title": "Quick Exit (Press ESC twice)",
+    "intro_bubble_dismiss": "Dismiss message"
+  },
+  "messages": {
+    "intro_1": "You don't have to struggle alone.",
+    "intro_2": "Help is available 24/7.",
+    "main_prompt": "What's Going On? I'm Here To Find Help For Whatever You May Be Going Through.",
+    "loading": "Loading resources...",
+    "error_loading": "Unable to load resources. Please try refreshing the page."
+  },
+  "choices": {
+    "feeling_suicidal": "I'm feeling suicidal",
+    "unsafe_living": "Unsafe living situation",
+    "worried_about_someone": "Worried about someone",
+    "mental_health": "Mental health support",
+    "substance_use": "Substance use support",
+    "lgbtq_support": "LGBTQ+ support",
+    "veterans": "Veterans support",
+    "back": "Back",
+    "call_988": "Call 988",
+    "text_988": "Text 988",
+    "chat_988": "Chat online",
+    "call_911": "Call 911"
+  },
+  "resources": {
+    "988_description": "988 Suicide & Crisis Lifeline - Available 24/7",
+    "988_call": "Call: 988",
+    "988_text": "Text: 988",
+    "988_chat": "Chat: 988lifeline.org/chat",
+    "veterans_line": "Veterans Crisis Line: Press 1 after calling 988",
+    "trevor_project": "Trevor Project: 1-866-488-7386",
+    "trans_lifeline": "Trans Lifeline: 877-565-8860",
+    "domestic_violence": "National Domestic Violence Hotline: 1-800-799-7233",
+    "rainn": "RAINN Sexual Assault Hotline: 800-656-HOPE (4673)",
+    "samhsa": "SAMHSA Substance Use Helpline: 1-800-662-4357",
+    "crisis_text_line": "Crisis Text Line: Text HOME to 741741",
+    "nami": "NAMI Mental Health Support",
+    "211": "Dial 211 for local resources"
+  },
+  "safety": {
+    "quick_escape_warning": "Quick Escape will redirect you to a safe website and clear your browsing history.",
+    "private_browsing_tip": "For maximum safety, consider using private/incognito mode.",
+    "clear_history_tip": "Remember to clear your browser history after visiting this site if you're concerned about privacy."
+  }
+}
