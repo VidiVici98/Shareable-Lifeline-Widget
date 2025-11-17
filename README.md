@@ -713,6 +713,33 @@ The widget includes several built-in accessibility and user experience enhanceme
 - If users clear browser data, preferences (bubble dismissal, animation mode) will reset
 - This is expected behavior and doesn't break functionality
 
+### Positioning not working
+- Ensure `position` property is set in `window.LifelineWidgetConfig` before widget loads
+- Use `window.LifelineWidget.setPosition()` to change position after load
+- Check for CSS conflicts from host site that might override positioning
+
+### Accessibility issues
+- Run automated tests with axe DevTools or Lighthouse
+- Test with actual screen readers (NVDA, JAWS, VoiceOver, TalkBack)
+- Verify keyboard navigation works (Tab, Enter, ESC)
+- Check color contrast meets WCAG AA standards (use contrast theme if needed)
+
+### Print output not formatted correctly
+- Use Print Preview to test before printing
+- Ensure browser print styles aren't overridden by host site CSS
+- Panel content should automatically display when printing
+
+<br>
+
+## Additional Documentation
+
+For comprehensive guides on advanced features, accessibility, and customization:
+
+- **[Accessibility Guide](docs/ACCESSIBILITY.md)** - WCAG compliance, screen reader support, keyboard navigation, testing procedures
+- **[Advanced Features](docs/ADVANCED_FEATURES.md)** - Positioning options, animation control, print support, runtime API, event hooks
+- **[CSS Variables Reference](docs/CSS_VARIABLES.md)** - Complete list of 100+ customizable CSS variables
+- **[Configuration Examples](docs/CONFIGURATION_EXAMPLES.md)** - Ready-to-use setups for various use cases
+
 <br>
 
 [*Return to Top*](#shareable-lifeline-widget-collection)

@@ -626,3 +626,147 @@ function initBannerWidget() {
   setMinimized();
   resetIdleTimer();
 }
+
+// ===== Advanced Positioning for Float Widget =====
+function applyPositioning() {
+  const config = window.LifelineWidgetConfig || {};
+  const position = config.position || 'bottom-right'; // default
+  
+  const floatWidget = document.querySelector('.lifeline-float-main');
+  if (floatWidget) {
+    floatWidget.setAttribute('data-position', position);
+  }
+}
+
+// ===== Enhanced Accessibility Features =====
+function enhanceAccessibility() {
+  // Add ARIA labels if not already present
+  const floatButton = document.querySelector('.lifeline-float-button');
+  if (floatButton && !floatButton.getAttribute('aria-label')) {
+    floatButton.setAttribute('aria-label', t('widget.launcher_aria_label') || 'Open mental health support resources');
+    floatButton.setAttribute('aria-haspopup', 'dialog');
+    floatButton.setAttribute('aria-expanded', 'false');
+  }
+  
+  const floatPanel = document.querySelector('.lifeline-float-panel');
+  if (floatPanel) {
+    if (!floatPanel.getAttribute('role')) {
+      floatPanel.setAttribute('role', 'dialog');
+      floatPanel.setAttribute('aria-modal', 'true');
+    }
+    
+    // Add aria-label to panel
+    if (!floatPanel.getAttribute('aria-label')) {
+      floatPanel.setAttribute('aria-label', 'Mental health support dialog');
+    }
+  }
+  
+  const closeButton = document.querySelector('.lifeline-close-button');
+  if (closeButton && !closeButton.getAttribute('aria-label')) {
+    closeButton.setAttribute('aria-label', 'Close support panel');
+  }
+  
+  const escapeButton = document.querySelector('.lifeline-escape-button');
+  if (escapeButton && !escapeButton.getAttribute('aria-label')) {
+    escapeButton.setAttribute('aria-label', 'Quick escape - Double press ESC or click to leave immediately');
+  }
+  
+  // Add live region for dynamic content
+  const contentArea = document.querySelector('.lifeline-float-panel-inner');
+  if (contentArea && !contentArea.getAttribute('aria-live')) {
+    contentArea.setAttribute('aria-live', 'polite');
+    contentArea.setAttribute('aria-atomic', 'false');
+  }
+  
+  // Ensure all choice buttons have proper ARIA
+  const choiceButtons = document.querySelectorAll('.lifeline-choice-button');
+  choiceButtons.forEach(btn => {
+    if (!btn.getAttribute('role')) {
+      btn.setAttribute('role', 'button');
+    }
+  });
+}
+
+// ===== Reduced Motion Detection =====
+function handleReducedMotion() {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const userPref = localStorage.getItem('lifelineSkipAnimations') === 'true';
+  const config = window.LifelineWidgetConfig || {};
+  
+  if (prefersReducedMotion || userPref || config.disableAnimations) {
+    document.documentElement.classList.add('lifeline-no-animations');
+    
+    // Store in global for dynamic loader
+    window.LifelineWidget.skipAnimations = true;
+  } else {
+    window.LifelineWidget.skipAnimations = false;
+  }
+}
+
+// ===== Print Support =====
+function setupPrintSupport() {
+  // Before print: expand panel if it exists
+  window.addEventListener('beforeprint', () => {
+    const panel = document.querySelector('.lifeline-float-panel');
+    if (panel) {
+      panel.classList.add('lifeline-printing');
+      panel.style.display = 'block';
+    }
+  });
+  
+  // After print: restore state
+  window.addEventListener('afterprint', () => {
+    const panel = document.querySelector('.lifeline-float-panel');
+    if (panel) {
+      panel.classList.remove('lifeline-printing');
+    }
+  });
+}
+
+// Export API methods
+window.LifelineWidget.setTheme = setTheme;
+window.LifelineWidget.setVariables = setVariables;
+window.LifelineWidget.getCurrentTheme = getCurrentTheme;
+window.LifelineWidget.setLanguage = setLanguage;
+window.LifelineWidget.t = t;
+window.LifelineWidget.quickExit = quickExit;
+window.LifelineWidget.setPosition = function(position) {
+  window.LifelineWidgetConfig = window.LifelineWidgetConfig || {};
+  window.LifelineWidgetConfig.position = position;
+  applyPositioning();
+};
+
+// Enhanced initialization
+document.addEventListener('DOMContentLoaded', async () => {
+  // Load language first
+  await initLanguage();
+  
+  // Apply configuration
+  applyConfiguration();
+  
+  // Apply positioning
+  applyPositioning();
+  
+  // Enhance accessibility
+  enhanceAccessibility();
+  
+  // Handle reduced motion
+  handleReducedMotion();
+  
+  // Setup print support
+  setupPrintSupport();
+  
+  // Initialize Quick Escape
+  initQuickEscape();
+  
+  // Initialize widgets
+  initFloatWidget();
+  initBannerWidget();
+  
+  // Initialize dynamic widget script if available
+  if (typeof initDynamicWidgetScript === 'function') {
+    setTimeout(() => {
+      initDynamicWidgetScript();
+    }, 100);
+  }
+});

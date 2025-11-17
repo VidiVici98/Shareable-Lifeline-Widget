@@ -1100,3 +1100,184 @@ Lifeline Float Configuration
     right: calc(var(--lifeline-float-panel-margin) / 2);
   }
 }
+
+/* ===== Advanced Positioning Options ===== */
+
+/* Position variations for float widget */
+.lifeline-float-main[data-position="bottom-left"] .lifeline-float-button,
+.lifeline-float-main[data-position="bottom-left"] .lifeline-escape-button {
+  right: auto;
+  left: var(--lifeline-float-right-margin);
+}
+
+.lifeline-float-main[data-position="bottom-left"] .lifeline-float-panel {
+  right: auto;
+  left: var(--lifeline-float-panel-margin);
+}
+
+.lifeline-float-main[data-position="top-right"] .lifeline-float-button,
+.lifeline-float-main[data-position="top-right"] .lifeline-escape-button {
+  bottom: auto;
+  top: var(--lifeline-float-bottom-margin);
+}
+
+.lifeline-float-main[data-position="top-right"] .lifeline-float-panel {
+  bottom: auto;
+  top: var(--lifeline-float-panel-margin);
+}
+
+.lifeline-float-main[data-position="top-left"] .lifeline-float-button,
+.lifeline-float-main[data-position="top-left"] .lifeline-escape-button {
+  bottom: auto;
+  top: var(--lifeline-float-bottom-margin);
+  right: auto;
+  left: var(--lifeline-float-right-margin);
+}
+
+.lifeline-float-main[data-position="top-left"] .lifeline-float-panel {
+  bottom: auto;
+  top: var(--lifeline-float-panel-margin);
+  right: auto;
+  left: var(--lifeline-float-panel-margin);
+}
+
+/* Center bottom positioning */
+.lifeline-float-main[data-position="bottom-center"] .lifeline-float-button,
+.lifeline-float-main[data-position="bottom-center"] .lifeline-escape-button {
+  right: auto;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.lifeline-float-main[data-position="bottom-center"] .lifeline-float-panel {
+  right: auto;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 400px;
+  width: calc(100% - 2rem);
+}
+
+/* ===== Print Styles ===== */
+@media print {
+  /* Hide interactive UI elements */
+  .lifeline-float-button,
+  .lifeline-escape-button,
+  .lifeline-banner-toggle,
+  .lifeline-float-bubble,
+  .lifeline-banner-close {
+    display: none !important;
+  }
+  
+  /* Show panel content for printing */
+  .lifeline-float-main .lifeline-float-panel {
+    position: static !important;
+    display: block !important;
+    opacity: 1 !important;
+    box-shadow: none !important;
+    border: 2px solid #000 !important;
+    page-break-inside: avoid;
+  }
+  
+  /* Format resource links for print */
+  .lifeline-float-panel a[href^="tel:"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.875em;
+    color: #000;
+  }
+  
+  .lifeline-float-panel a[href^="https://"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.875em;
+    color: #000;
+    word-wrap: break-word;
+  }
+  
+  /* Show important messages */
+  .lifeline-float-panel .lifeline-choice-container {
+    display: block !important;
+  }
+  
+  /* Simplify colors for printing */
+  .lifeline-float-main,
+  .lifeline-banner-main {
+    background: white !important;
+    color: black !important;
+  }
+  
+  /* Banner widget print styles */
+  .lifeline-banner-main {
+    position: static !important;
+    page-break-inside: avoid;
+  }
+  
+  .lifeline-banner-content {
+    display: block !important;
+  }
+  
+  /* Print resource information clearly */
+  .lifeline-float-panel h2,
+  .lifeline-float-panel h3 {
+    page-break-after: avoid;
+    font-weight: bold !important;
+    margin-top: 1em;
+  }
+  
+  /* Ensure buttons show as text links in print */
+  .lifeline-choice-button::before {
+    content: "▸ ";
+  }
+}
+
+/* ===== Reduced Motion Support ===== */
+@media (prefers-reduced-motion: reduce) {
+  .lifeline-float-main *,
+  .lifeline-float-main *::before,
+  .lifeline-float-main *::after,
+  .lifeline-banner-main *,
+  .lifeline-banner-main *::before,
+  .lifeline-banner-main *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  
+  /* Disable typewriter effect */
+  .typewriter-text {
+    animation: none !important;
+  }
+  
+  /* Disable hover lift */
+  .lifeline-choice-button:hover {
+    transform: none !important;
+  }
+  
+  /* Disable thinking dots animation */
+  .thinking-dots span {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}
+
+/* ===== High Contrast Mode Support ===== */
+@media (prefers-contrast: high) {
+  .lifeline-float-main,
+  .lifeline-banner-main {
+    --lifeline-global-primary: #000000;
+    --lifeline-text-primary: #000000;
+    --lifeline-bg-primary: #FFFFFF;
+    border: 2px solid currentColor !important;
+  }
+  
+  .lifeline-choice-button {
+    border: 2px solid currentColor !important;
+  }
+  
+  .lifeline-float-button:focus,
+  .lifeline-choice-button:focus,
+  .lifeline-close-button:focus,
+  .lifeline-escape-button:focus {
+    outline: 3px solid currentColor !important;
+    outline-offset: 2px !important;
+  }
+}
+}

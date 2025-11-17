@@ -232,7 +232,42 @@
         </div>
         
         <div class="test-section">
-            <h2>7. Auto-Detection Features</h2>
+            <h2>7. Widget Positioning Test</h2>
+            <p>Change the floating widget position in real-time:</p>
+            <div class="button-group">
+                <button onclick="changePosition('bottom-right')">Bottom Right (Default)</button>
+                <button onclick="changePosition('bottom-left')">Bottom Left</button>
+                <button onclick="changePosition('top-right')">Top Right</button>
+                <button onclick="changePosition('top-left')">Top Left</button>
+                <button onclick="changePosition('bottom-center')">Bottom Center</button>
+            </div>
+            <div class="info-box">
+                <strong>ℹ️ Test:</strong> Click these buttons to reposition the floating widget. The widget will smoothly transition to the new position.
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>8. Reduced Motion & Accessibility</h2>
+            <p>Test accessibility features:</p>
+            <div class="button-group">
+                <button onclick="toggleReducedMotion()">Toggle Reduced Motion</button>
+                <button onclick="checkReducedMotionStatus()">Check Motion Status</button>
+                <button onclick="testPrint()">Test Print Preview</button>
+            </div>
+            <div class="info-box">
+                <strong>♿ Accessibility Features:</strong>
+                <ul style="margin: 10px 0;">
+                    <li><strong>Reduced Motion:</strong> Disables all animations - respects system preference</li>
+                    <li><strong>High Contrast:</strong> Try 'contrast' theme for WCAG AAA compliance (7:1 ratio)</li>
+                    <li><strong>Screen Readers:</strong> All elements have proper ARIA labels</li>
+                    <li><strong>Keyboard Only:</strong> Everything is accessible via Tab, Enter, ESC</li>
+                    <li><strong>Print Support:</strong> Resource information formats correctly for printing</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>9. Auto-Detection Features</h2>
             <p>To test auto-detection, modify the config in the HTML source:</p>
             <div class="info-box">
                 <strong>🔍 To enable auto-detection:</strong>
@@ -248,10 +283,30 @@
         </div>
         
         <div class="test-section">
+            <h2>10. JSON Dialog System Test</h2>
+            <div class="info-box">
+                <strong>🗨️ Test the Dynamic Conversation:</strong>
+                <ol style="margin: 10px 0;">
+                    <li>Open the floating widget (bottom-right corner)</li>
+                    <li>You should see the JSON-driven dialog instead of static content</li>
+                    <li>Navigate through different paths (suicide prevention, safety, mental health, etc.)</li>
+                    <li>Check that "Back" buttons work and maintain history</li>
+                    <li>Verify external links open correctly (988, NAMI, etc.)</li>
+                    <li>Check browser console - if JSON loaded successfully, you'll see: "[Lifeline] Dynamic script loaded successfully"</li>
+                </ol>
+            </div>
+            <div class="button-group">
+                <button onclick="checkConsoleMessages()">Check Console for Load Status</button>
+            </div>
+        </div>
+        
+        <div class="test-section">
             <h2>📋 Expected Behavior Summary</h2>
             <ul style="line-height: 1.8;">
                 <li>✅ Themes change widget colors and visual style</li>
                 <li>✅ Custom variables override theme defaults</li>
+                <li>✅ Widget position changes smoothly</li>
+                <li>✅ Reduced motion disables all animations</li>
                 <li>✅ ESC and outside-click close the panel</li>
                 <li>✅ Focus returns to launcher on close</li>
                 <li>✅ Mobile scroll-lock works on small screens</li>
@@ -334,6 +389,45 @@
             if (themeSpan && window.LifelineWidget) {
                 themeSpan.textContent = window.LifelineWidget.getCurrentTheme();
             }
+        }
+        
+        // New positioning function
+        function changePosition(position) {
+            if (window.LifelineWidget && window.LifelineWidget.setPosition) {
+                window.LifelineWidget.setPosition(position);
+                alert('Widget position changed to: ' + position);
+            }
+        }
+        
+        // Reduced motion functions
+        function toggleReducedMotion() {
+            const current = localStorage.getItem('lifelineSkipAnimations') === 'true';
+            if (current) {
+                localStorage.removeItem('lifelineSkipAnimations');
+                document.documentElement.classList.remove('lifeline-no-animations');
+                alert('Animations ENABLED. Reload page for full effect.');
+            } else {
+                localStorage.setItem('lifelineSkipAnimations', 'true');
+                document.documentElement.classList.add('lifeline-no-animations');
+                alert('Animations DISABLED. Reload page for full effect.');
+            }
+        }
+        
+        function checkReducedMotionStatus() {
+            const userPref = localStorage.getItem('lifelineSkipAnimations') === 'true';
+            const systemPref = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let message = 'Animation Status:\n\n';
+            message += 'User Preference: ' + (userPref ? 'Disabled' : 'Enabled') + '\n';
+            message += 'System Preference: ' + (systemPref ? 'Reduced Motion' : 'Normal Motion') + '\n\n';
+            message += 'Animations are: ' + (userPref || systemPref ? 'DISABLED' : 'ENABLED');
+            alert(message);
+        }
+        
+        function testPrint() {
+            alert('Opening print preview. Notice how the widget panel expands and buttons are hidden for printing resource information.');
+            setTimeout(() => {
+                window.print();
+            }, 500);
         }
         
         // Update display every 500ms
