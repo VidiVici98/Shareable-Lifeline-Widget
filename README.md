@@ -189,6 +189,83 @@ This widget is designed to avoid global CSS conflicts by scoping all styles to i
 
 <br>
 
+### Theme Presets
+
+The widget now includes multiple built-in theme presets that can be applied to match your site's design or user preferences. Each theme is carefully designed with accessibility and visual polish in mind.
+
+**Available Themes:**
+- `default` - Original blue theme (back-compatible)
+- `calm` - Soft, friendly hues for a gentle feel
+- `contrast` - High-contrast AA/AAA compliant for maximum accessibility
+- `neutral` - Minimal gray palette for brandless integration
+- `dark` - Dark-mode friendly with layered shadows
+
+**Apply a theme using the data-theme attribute:**
+
+```html
+<!-- Float widget with calm theme -->
+<div id="lifeline-float-widget-container" data-theme="calm"></div>
+
+<!-- Banner widget with dark theme -->
+<div id="lifeline-banner-widget-container" data-theme="dark"></div>
+```
+
+**Or use the global configuration API (before loading the widget):**
+
+```html
+<script>
+window.LifelineWidgetConfig = {
+  theme: 'dark',  // Apply dark theme to all widgets
+  autoDetectTheme: true,  // Use prefers-color-scheme (dark/light)
+  autoDetectBrandColor: true  // Extract primary color from host site
+};
+</script>
+<script src="path/to/shareable-lifeline-widget-bundle.js"></script>
+```
+
+**Runtime theme changes (after widget loads):**
+
+```javascript
+// Change theme programmatically
+window.LifelineWidget.setTheme('contrast');
+
+// Get current theme
+const currentTheme = window.LifelineWidget.getCurrentTheme();
+
+// Apply custom CSS variables
+window.LifelineWidget.setVariables({
+  '--lifeline-global-primary': '#47607c',
+  '--lifeline-global-secondary': '#2a3439'
+});
+```
+
+<br>
+
+### Smart Adaptation Features
+
+**Auto-detect OS Dark Mode:**
+When `autoDetectTheme: true`, the widget automatically uses the dark theme when the user's operating system is in dark mode.
+
+**Auto-detect Brand Color:**
+When `autoDetectBrandColor: true`, the widget attempts to extract your site's primary brand color from common CSS variables (`--color-primary`, `--brand-primary`, etc.) or link colors, and applies it as `--lifeline-global-primary`.
+
+**Example Configuration:**
+
+```html
+<script>
+window.LifelineWidgetConfig = {
+  autoDetectTheme: true,  // Respect user's dark mode preference
+  autoDetectBrandColor: true,  // Match your site's brand color
+  variables: {
+    // Override specific variables if needed
+    '--lifeline-float-panel-bg': 'rgba(255, 255, 255, 0.95)'
+  }
+};
+</script>
+```
+
+<br>
+
 ### Manual Style Customization
 
 For quick customization, you can simply adjust the global widget variables to make macro changes across all the widget components. These primarily affect the color palette, borders, but can be expanded to influence other factors as well.
@@ -262,7 +339,12 @@ By utilizing a unique, but intuitive naming convention, this repository won't co
    ├── 📂 assets/ 
    |   ├──── 📂 images/
    |   ├──── 📂 css/
-   |   └──── 📂 js/
+   |   |     └──── 📄 shareable-lifeline-widget-bundle.css
+   |   ├──── 📂 js/
+   |   |     ├──── 📄 shareable-lifeline-widget-bundle.js
+   |   |     └──── 📄 dynamic-widget-loader.js
+   |   └──── 📂 data/
+   |         └──── 📄 lifeline-widget-script.json
    |
    ├── 📂 widget/
    |   ├──── 📄 shareable-lifeline-banner-widget.html 
@@ -278,6 +360,150 @@ By utilizing a unique, but intuitive naming convention, this repository won't co
    ├── 📄 README.md
    └── 📄 LICENSE.txt
 ```
+
+<br>
+
+## JSON-Driven Dialog System
+
+The floating widget now features an advanced, **JSON-driven conversation system** that provides comprehensive crisis support pathways. This system automatically loads and renders interactive dialog trees from `assets/data/lifeline-widget-script.json`.
+
+### Features
+
+- **Dynamic Content Loading**: Conversations are loaded from JSON, making them easy to update without modifying code
+- **Multiple Text Variants**: Each message has 5-7 variations to feel more natural and personalized
+- **Delivery Modes**: 
+  - **Typewriter effect**: Text appears character-by-character for a conversational feel
+  - **Instant mode**: Text appears immediately (user preference saved in localStorage)
+- **Smart Navigation**: Built-in history allows users to go back through their conversation
+- **Graceful Fallback**: If JSON fails to load, the widget falls back to static HTML content
+
+### Resource Coverage
+
+The dialog system covers comprehensive crisis support including:
+
+- **Suicide Prevention**: 988 Suicide & Crisis Lifeline (call, text, chat)
+- **Veterans Support**: Veterans Crisis Line (988 press 1, text 838255)
+- **Domestic Violence**: National Hotline (chat, call, text)
+- **Sexual Assault**: RAINN National Hotline
+- **Child & Elder Abuse**: Specialized helplines
+- **Homelessness**: 211 and HUD resources
+- **Mental Health**: NAMI, Crisis Text Line, therapy directories
+- **Substance Use**: SAMHSA National Helpline
+- **LGBTQ+ Support**: Trevor Project, Trans Lifeline
+- **Disaster Support**: Disaster Distress Helpline
+
+All resources include:
+- ✅ Verified official phone numbers and websites
+- ✅ Multiple contact methods (call, text, chat)
+- ✅ 24/7 availability information
+- ✅ Proper `tel:`, `sms:`, and `https:` link formats
+
+### Customizing Dialog Content
+
+To modify the conversation flow, edit `assets/data/lifeline-widget-script.json`. The JSON follows this structure:
+
+```json
+{
+  "nodes": [
+    {
+      "id": "unique-node-id",
+      "speaker": "assistant",
+      "text": ["Variant 1", "Variant 2", "Variant 3", "..."],
+      "delivery": {
+        "mode": "typewriter",
+        "speed_ms": 45,
+        "pause_before_ms": 800,
+        "tone": "calm-reassuring"
+      },
+      "choices": [
+        {
+          "label": "Button text",
+          "go_to": "next-node-id"
+        }
+      ]
+    }
+  ]
+}
+```
+
+**Important**: Ensure all `go_to` references point to valid node IDs, or use `"go_to": "external_link"` with a `url` field for external resources.
+
+### Toggle Animation Mode
+
+Users can toggle between typewriter and instant text modes:
+
+```javascript
+window.LifelineWidget.toggleAnimationMode();
+```
+
+The preference is automatically saved in localStorage.
+
+<br>
+
+[*Return to Top*](#shareable-lifeline-widget-collection)
+
+<br><br>
+
+## Accessibility & UX Features
+
+The widget includes several built-in accessibility and user experience enhancements:
+
+### Keyboard Accessibility
+- **ESC key**: Closes the float panel
+- **Tab navigation**: All buttons and links are keyboard-accessible
+- **Focus outlines**: Clear visual indicators for keyboard users
+- **Focus management**: Focus returns to launcher button when panel closes
+
+### Mobile Optimization
+- **Scroll lock**: When the float panel opens on mobile devices, body scroll is disabled to prevent background scrolling
+- **Responsive sizing**: Panel and buttons adapt to screen size
+- **Touch-friendly**: All interactive elements sized for touch targets
+
+### Visual Affordances
+- **Scroll shadow**: A subtle shadow appears at the bottom of the panel when content overflows, indicating more content below
+- **Hover effects**: Buttons lift slightly on hover with smooth transitions
+- **Loading indicators**: Thinking dots animation during typewriter pauses
+- **Smooth animations**: All state changes use CSS transitions for polish
+
+### User Preferences
+- **Bubble dismissal**: Once the intro bubble is dismissed, it won't reappear (saved in localStorage)
+- **Animation mode**: Typewriter vs instant text preference persists across sessions
+- **Theme persistence**: Applied themes remain across page loads when set via configuration
+
+<br>
+
+## Troubleshooting
+
+### Widget not appearing
+- Verify container div IDs match: `lifeline-float-widget-container` and/or `lifeline-banner-widget-container`
+- Check browser console for fetch errors - ensure paths to widget files are correct
+- Confirm CSS and JS files are loaded before the widget initializes
+
+### JSON dialog not loading
+- Check browser console for fetch errors
+- Ensure `/assets/data/lifeline-widget-script.json` is accessible from your server
+- If JSON fails, the widget falls back to static HTML content automatically
+- Verify JSON is valid (no syntax errors) using a JSON validator
+
+### Theme not applying
+- Ensure `data-theme` attribute is set on the widget root element (`.lifeline-float-main` or `.lifeline-banner-main`)
+- If using `window.LifelineWidgetConfig`, define it **before** loading the bundle.js script
+- Use browser DevTools to verify CSS variables are being applied
+
+### Auto-detection not working
+- **autoDetectTheme**: Check if browser supports `prefers-color-scheme` media query
+- **autoDetectBrandColor**: Ensure your site has CSS variables like `--color-primary` or visible link colors
+- Variables must be defined on `:root` or `html` element to be detected
+
+### Links not working
+- External links require proper protocols (`https://`, `tel:`, `sms:`)
+- Pop-up blockers may prevent new tabs - inform users to allow pop-ups
+- Phone/SMS links only work on devices with appropriate capabilities
+
+### localStorage issues
+- Some browsers may block localStorage in private/incognito mode
+- If users clear browser data, preferences (bubble dismissal, animation mode) will reset
+- This is expected behavior and doesn't break functionality
 
 <br>
 
