@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lifeline Widget - Theme Screenshots</title>
+    <link rel="stylesheet" href="../assets/css/shareable-lifeline-widget-bundle.css">
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            max-width: 700px;
+            background: white;
+            padding: 3rem;
+            border-radius: 16px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 { 
+            color: #333; 
+            margin-top: 0;
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        p { 
+            color: #666; 
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+        .theme-info {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-top: 1.5rem;
+            border-left: 4px solid #667eea;
+        }
+        .theme-name {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #667eea;
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📱 Lifeline Crisis Support Widget</h1>
+        <p>This widget provides instant access to crisis resources and mental health support. Click the floating button in the bottom-right corner to explore the features.</p>
+        <div class="theme-info">
+            <p class="theme-name" id="current-theme">Default Theme</p>
+        </div>
+    </div>
+
+    <!-- Include the widget container -->
+    <div id="lifeline-float-widget-container"></div>
+
+    <script src="../assets/js/shareable-lifeline-widget-bundle.js"></script>
+    <script src="../assets/js/dynamic-widget-loader.js"></script>
+    <script>
+        // This will be set by query parameter for screenshots
+        const urlParams = new URLSearchParams(window.location.search);
+        const themeParam = urlParams.get('theme') || 'default';
+        
+        window.LifelineWidgetConfig = {
+            theme: themeParam
+        };
+        
+        // Update theme display
+        setTimeout(() => {
+            const themes = {
+                'default': 'Default Theme - Professional Blue',
+                'calm': 'Calm Theme - Soft Teal',
+                'contrast': 'Contrast Theme - WCAG AAA Navy',
+                'neutral': 'Neutral Theme - Minimal Gray',
+                'dark': 'Dark Theme - Purple Dark Mode',
+                'warm': 'Warm Theme - Orange Earth Tones',
+                'ocean': 'Ocean Theme - Cool Blues',
+                'forest': 'Forest Theme - Natural Green',
+                'purple': 'Purple Theme - Calming Lavender',
+                'auto': 'Auto Theme - Site-Adaptive'
+            };
+            document.getElementById('current-theme').textContent = themes[themeParam] || themes['default'];
+        }, 500);
+    </script>
+</body>
+</html>
