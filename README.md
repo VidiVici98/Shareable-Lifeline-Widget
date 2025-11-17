@@ -199,6 +199,22 @@ The widget now includes multiple built-in theme presets that can be applied to m
 - `contrast` - High-contrast AA/AAA compliant for maximum accessibility
 - `neutral` - Minimal gray palette for brandless integration
 - `dark` - Dark-mode friendly with layered shadows
+- `warm` - Warm, welcoming earth tones (orange/amber)
+- `ocean` - Cool, serene blue-green tones
+- `forest` - Natural green tones for a calming effect
+- `purple` - Calming purple/lavender palette
+- `auto` - Automatically inherits colors from your site's CSS variables
+
+**Theme Showcase:**
+
+![Default Theme](https://github.com/user-attachments/assets/4ef19e18-5cc7-482a-9cc9-30ff66f6b1c5)
+*Default theme with blue accents*
+
+![Calm Theme](https://github.com/user-attachments/assets/af6b21de-93d6-44e2-a7a8-877bff1dd7f6)
+*Calm theme with soft, friendly colors*
+
+![Dark Theme](https://github.com/user-attachments/assets/4d4b68d2-0253-4ac2-884a-d1a8f35ba107)
+*Dark theme optimized for low-light environments*
 
 **Apply a theme using the data-theme attribute:**
 
@@ -248,6 +264,74 @@ When `autoDetectTheme: true`, the widget automatically uses the dark theme when 
 
 **Auto-detect Brand Color:**
 When `autoDetectBrandColor: true`, the widget attempts to extract your site's primary brand color from common CSS variables (`--color-primary`, `--brand-primary`, etc.) or link colors, and applies it as `--lifeline-global-primary`.
+
+**Example Configuration:**
+
+```html
+<script>
+window.LifelineWidgetConfig = {
+  autoDetectTheme: true,  // Respect user's dark mode preference
+  autoDetectBrandColor: true,  // Match your site's brand color
+  variables: {
+    // Override specific variables if needed
+    '--lifeline-float-panel-bg': 'rgba(255, 255, 255, 0.95)'
+  }
+};
+</script>
+```
+
+<br>
+
+### Quick Escape Button (Safety Feature)
+
+**Critical for users in dangerous situations** - The widget includes a Quick Escape feature designed to protect users who may be in unsafe environments (domestic violence, abuse, shared devices).
+
+**Features:**
+- **Discreet red × button** in top-right corner
+- **Double-ESC keyboard shortcut** (press ESC twice within 500ms)
+- **Instant redirect** to a safe website (Google weather by default)
+- **Clears browser history** to hide the visit
+
+**Configuration:**
+
+```html
+<script>
+window.LifelineWidgetConfig = {
+  // Quick Escape is enabled by default
+  showQuickEscapeButton: true,  // Show the × button
+  enableQuickEscapeKey: true,   // Enable ESC ESC shortcut
+  escapeURL: 'https://www.google.com/search?q=weather',  // Where to redirect
+  doubleEscapePress: true,      // Require double-press (prevents accidents)
+  escapeKey: 'Escape'           // Key to use (default: Escape)
+};
+</script>
+```
+
+**To disable Quick Escape entirely:**
+
+```javascript
+window.LifelineWidgetConfig = {
+  showQuickEscapeButton: false,
+  enableQuickEscapeKey: false
+};
+```
+
+**Programmatic trigger:**
+
+```javascript
+// Trigger quick exit from your own code
+window.LifelineWidget.quickExit();
+```
+
+**How it works:**
+1. User clicks the red × button OR presses ESC twice quickly
+2. Widget immediately redirects to the escape URL
+3. Browser history is replaced (not just added to) to hide the visit
+4. This helps protect users on shared devices from abusers checking browsing history
+
+⚠️ **Important:** While this feature helps protect users, remind them that truly determined attackers may use other methods to monitor device usage. For maximum safety, users should clear all browser data and use incognito/private browsing mode.
+
+<br>
 
 **Example Configuration:**
 

@@ -122,6 +122,102 @@ function applyConfiguration() {
   }
 }
 
+// ===== Quick Escape Feature for Safety =====
+function initQuickEscape() {
+  const config = window.LifelineWidgetConfig || {};
+  
+  // Allow customization of escape URL and keyboard shortcut
+  const escapeURL = config.escapeURL || 'https://www.google.com/search?q=weather';
+  const escapeKey = config.escapeKey || 'Escape'; // Can be customized to any key
+  const doublePress = config.doubleEscapePress !== false; // Default true
+  
+  let lastEscapePress = 0;
+  const doublePressWindow = 500; // 500ms window for double press
+  
+  // Create discreet escape button
+  if (config.showQuickEscapeButton !== false) {
+    const escapeBtn = document.createElement('button');
+    escapeBtn.id = 'lifeline-quick-escape';
+    escapeBtn.className = 'lifeline-quick-escape-btn';
+    escapeBtn.setAttribute('aria-label', 'Quick Exit');
+    escapeBtn.setAttribute('title', 'Quick Exit (Press ESC twice)');
+    escapeBtn.innerHTML = '×';
+    escapeBtn.style.cssText = `
+      position: fixed;
+      top: 10px;
+      right: 10px;
+      z-index: 99999;
+      width: 32px;
+      height: 32px;
+      background: #dc3545;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      font-size: 24px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+      opacity: 0.7;
+      transition: opacity 0.2s, transform 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      padding: 0;
+    `;
+    
+    escapeBtn.addEventListener('mouseover', () => {
+      escapeBtn.style.opacity = '1';
+      escapeBtn.style.transform = 'scale(1.1)';
+    });
+    
+    escapeBtn.addEventListener('mouseout', () => {
+      escapeBtn.style.opacity = '0.7';
+      escapeBtn.style.transform = 'scale(1)';
+    });
+    
+    escapeBtn.addEventListener('click', () => {
+      quickExit(escapeURL);
+    });
+    
+    document.body.appendChild(escapeBtn);
+  }
+  
+  // Keyboard shortcut handler
+  if (config.enableQuickEscapeKey !== false) {
+    document.addEventListener('keydown', (e) => {
+      if (e.key === escapeKey) {
+        const now = Date.now();
+        
+        if (doublePress) {
+          // Double press required
+          if (now - lastEscapePress < doublePressWindow) {
+            quickExit(escapeURL);
+          }
+          lastEscapePress = now;
+        } else {
+          // Single press (but check if any modal/panel is open first)
+          const panelOpen = document.querySelector('.lifeline-float-panel.active');
+          if (!panelOpen) {
+            quickExit(escapeURL);
+          }
+        }
+      }
+    });
+  }
+  
+  // Expose API
+  window.LifelineWidget.quickExit = () => quickExit(escapeURL);
+}
+
+function quickExit(url) {
+  // Clear history and redirect
+  if (window.history && window.history.replaceState) {
+    window.history.replaceState(null, '', url);
+  }
+  window.location.replace(url);
+}
+
 // Expose API
 window.LifelineWidget.setTheme = setTheme;
 window.LifelineWidget.setVariables = setVariables;
@@ -163,6 +259,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   
   // Apply configuration after widgets are loaded
   applyConfiguration();
+  
+  // Initialize Quick Escape feature
+  initQuickEscape();
   
   // Initialize dynamic widget script if available
   if (typeof window.initDynamicWidgetScript === 'function') {

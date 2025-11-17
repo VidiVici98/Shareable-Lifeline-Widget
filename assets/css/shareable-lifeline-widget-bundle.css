@@ -112,6 +112,67 @@ Theme Presets (Scoped to widget roots only)
   --lifeline-banner-button-bg: #2d333b;
 }
 
+/* Warm Theme - Warm, welcoming earth tones */
+.lifeline-float-main[data-theme="warm"],
+.lifeline-banner-main[data-theme="warm"] {
+  --lifeline-global-primary: #d97706;
+  --lifeline-global-secondary: #78350f;
+  --lifeline-global-accent: #fef3c7;
+  --lifeline-float-button-bg: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+  --lifeline-float-panel-bg: rgba(254, 243, 199, 0.95);
+  --lifeline-float-panel-text: #78350f;
+  --lifeline-float-shadow: 2px 4px 8px rgba(217, 119, 6, 0.3), 4px 8px 16px rgba(120, 53, 15, 0.15);
+  --lifeline-banner-bg: linear-gradient(135deg, #78350f 0%, #d97706 100%);
+}
+
+/* Ocean Theme - Cool, serene blue-green tones */
+.lifeline-float-main[data-theme="ocean"],
+.lifeline-banner-main[data-theme="ocean"] {
+  --lifeline-global-primary: #0891b2;
+  --lifeline-global-secondary: #164e63;
+  --lifeline-global-accent: #e0f2fe;
+  --lifeline-float-button-bg: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
+  --lifeline-float-panel-bg: rgba(224, 242, 254, 0.93);
+  --lifeline-float-panel-text: #164e63;
+  --lifeline-float-shadow: 2px 4px 8px rgba(8, 145, 178, 0.3), 4px 8px 16px rgba(22, 78, 99, 0.15);
+  --lifeline-banner-bg: linear-gradient(135deg, #164e63 0%, #0891b2 100%);
+}
+
+/* Forest Theme - Natural green tones */
+.lifeline-float-main[data-theme="forest"],
+.lifeline-banner-main[data-theme="forest"] {
+  --lifeline-global-primary: #059669;
+  --lifeline-global-secondary: #064e3b;
+  --lifeline-global-accent: #d1fae5;
+  --lifeline-float-button-bg: linear-gradient(135deg, #059669 0%, #10b981 100%);
+  --lifeline-float-panel-bg: rgba(209, 250, 229, 0.93);
+  --lifeline-float-panel-text: #064e3b;
+  --lifeline-float-shadow: 2px 4px 8px rgba(5, 150, 105, 0.3), 4px 8px 16px rgba(6, 78, 59, 0.15);
+  --lifeline-banner-bg: linear-gradient(135deg, #064e3b 0%, #059669 100%);
+}
+
+/* Purple Theme - Calming purple/lavender */
+.lifeline-float-main[data-theme="purple"],
+.lifeline-banner-main[data-theme="purple"] {
+  --lifeline-global-primary: #7c3aed;
+  --lifeline-global-secondary: #5b21b6;
+  --lifeline-global-accent: #ede9fe;
+  --lifeline-float-button-bg: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 100%);
+  --lifeline-float-panel-bg: rgba(237, 233, 254, 0.93);
+  --lifeline-float-panel-text: #5b21b6;
+  --lifeline-float-shadow: 2px 4px 8px rgba(124, 58, 237, 0.3), 4px 8px 16px rgba(91, 33, 182, 0.15);
+  --lifeline-banner-bg: linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%);
+}
+
+/* Auto Theme - Inherits from host site where possible */
+.lifeline-float-main[data-theme="auto"],
+.lifeline-banner-main[data-theme="auto"] {
+  /* Auto theme uses JavaScript detection - these are fallback values */
+  --lifeline-global-primary: var(--color-primary, var(--brand-primary, rgb(0, 123, 255)));
+  --lifeline-global-secondary: var(--color-secondary, var(--brand-secondary, rgb(51, 51, 51)));
+  --lifeline-global-accent: var(--color-accent, var(--brand-accent, rgb(206, 206, 206)));
+}
+
 /*====================================================
 
 Thinking Dots Animation (for dynamic loader)
