@@ -207,14 +207,24 @@ The widget now includes multiple built-in theme presets that can be applied to m
 
 **Theme Showcase:**
 
-![Default Theme](https://github.com/user-attachments/assets/4ef19e18-5cc7-482a-9cc9-30ff66f6b1c5)
-*Default theme with blue accents*
+See [THEME_SHOWCASE.md](docs/THEME_SHOWCASE.md) for complete visual examples of all 10 themes.
 
-![Calm Theme](https://github.com/user-attachments/assets/af6b21de-93d6-44e2-a7a8-877bff1dd7f6)
-*Calm theme with soft, friendly colors*
-
-![Dark Theme](https://github.com/user-attachments/assets/4d4b68d2-0253-4ac2-884a-d1a8f35ba107)
-*Dark theme optimized for low-light environments*
+<table>
+<tr>
+<td><img src="docs/screenshots/theme-default.png" alt="Default Theme" width="100%"/><br/><b>Default</b> - Blue accents, professional</td>
+<td><img src="docs/screenshots/theme-calm.png" alt="Calm Theme" width="100%"/><br/><b>Calm</b> - Soft, friendly teal</td>
+<td><img src="docs/screenshots/theme-contrast.png" alt="Contrast Theme" width="100%"/><br/><b>Contrast</b> - WCAG AAA compliant</td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/theme-dark.png" alt="Dark Theme" width="100%"/><br/><b>Dark</b> - Low-light optimized</td>
+<td><img src="docs/screenshots/theme-warm.png" alt="Warm Theme" width="100%"/><br/><b>Warm</b> - Earth tones, welcoming</td>
+<td><img src="docs/screenshots/theme-ocean.png" alt="Ocean Theme" width="100%"/><br/><b>Ocean</b> - Cool, serene blues</td>
+</tr>
+<tr>
+<td><img src="docs/screenshots/theme-purple.png" alt="Purple Theme" width="100%"/><br/><b>Purple</b> - Calming lavender</td>
+<td colspan="2"><i>Additional themes: Forest (green), Neutral (gray), Auto (site-adaptive)</i></td>
+</tr>
+</table>
 
 **Apply a theme using the data-theme attribute:**
 
