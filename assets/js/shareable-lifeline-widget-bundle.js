@@ -4,6 +4,129 @@ JS Fetch And Embed For Lifeline Widget
 
 ====================================================*/
 
+// ===== Global namespace for Lifeline Widget API =====
+window.LifelineWidget = window.LifelineWidget || {
+  currentTheme: 'default',
+  config: {}
+};
+
+// ===== Theming Helper Functions =====
+function applyThemeToWidget(widgetElement, themeName) {
+  if (!widgetElement) return;
+  widgetElement.setAttribute('data-theme', themeName);
+}
+
+function applyVariablesToWidget(widgetElement, variables) {
+  if (!widgetElement || !variables) return;
+  Object.keys(variables).forEach(key => {
+    widgetElement.style.setProperty(key, variables[key]);
+  });
+}
+
+function setTheme(themeName) {
+  window.LifelineWidget.currentTheme = themeName;
+  const floatWidget = document.querySelector('.lifeline-float-main');
+  const bannerWidget = document.querySelector('.lifeline-banner-main');
+  
+  if (floatWidget) applyThemeToWidget(floatWidget, themeName);
+  if (bannerWidget) applyThemeToWidget(bannerWidget, themeName);
+}
+
+function setVariables(variables) {
+  const floatWidget = document.querySelector('.lifeline-float-main');
+  const bannerWidget = document.querySelector('.lifeline-banner-main');
+  
+  if (floatWidget) applyVariablesToWidget(floatWidget, variables);
+  if (bannerWidget) applyVariablesToWidget(bannerWidget, variables);
+}
+
+function getCurrentTheme() {
+  return window.LifelineWidget.currentTheme;
+}
+
+// Auto-detect theme based on prefers-color-scheme
+function autoDetectTheme() {
+  if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+    return 'dark';
+  }
+  return 'default';
+}
+
+// Auto-detect brand color from host site
+function autoDetectBrandColor() {
+  const root = document.documentElement;
+  const computedStyle = getComputedStyle(root);
+  
+  // Try common brand color variable names
+  const brandVars = [
+    '--color-primary',
+    '--brand-primary',
+    '--primary-color',
+    '--theme-primary'
+  ];
+  
+  for (const varName of brandVars) {
+    const value = computedStyle.getPropertyValue(varName).trim();
+    if (value && isValidColor(value)) {
+      return value;
+    }
+  }
+  
+  // Fallback: try to get color from first link
+  const firstLink = document.querySelector('a');
+  if (firstLink) {
+    const linkColor = getComputedStyle(firstLink).color;
+    if (linkColor && isValidColor(linkColor)) {
+      return linkColor;
+    }
+  }
+  
+  return null;
+}
+
+// Simple color validation
+function isValidColor(color) {
+  if (!color) return false;
+  const s = new Option().style;
+  s.color = color;
+  return s.color !== '';
+}
+
+// Apply configuration
+function applyConfiguration() {
+  const config = window.LifelineWidgetConfig || {};
+  window.LifelineWidget.config = config;
+  
+  let themeToApply = config.theme || 'default';
+  
+  // Auto-detect theme if enabled
+  if (config.autoDetectTheme && !config.theme) {
+    themeToApply = autoDetectTheme();
+  }
+  
+  // Apply theme
+  setTheme(themeToApply);
+  
+  // Auto-detect brand color if enabled
+  if (config.autoDetectBrandColor) {
+    const brandColor = autoDetectBrandColor();
+    if (brandColor) {
+      const vars = { '--lifeline-global-primary': brandColor };
+      setVariables(vars);
+    }
+  }
+  
+  // Apply custom variables
+  if (config.variables) {
+    setVariables(config.variables);
+  }
+}
+
+// Expose API
+window.LifelineWidget.setTheme = setTheme;
+window.LifelineWidget.setVariables = setVariables;
+window.LifelineWidget.getCurrentTheme = getCurrentTheme;
+
 // ===== Wait until DOM is loaded before running anything =====
 document.addEventListener('DOMContentLoaded', async () => {
   
@@ -16,7 +139,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   // ===== Function to fetch widget HTML and inject into container div =====
   async function fetchAndInjectWidget(containerId, widgetHTMLUrl) {
     const container = document.getElementById(containerId);
-    if (!container) return; // No container? Skip.
+    if (!container) return;
     try {
       const response = await fetch(widgetHTMLUrl);
       if (!response.ok) throw new Error(`Failed to load widget from ${widgetHTMLUrl}`);
@@ -31,12 +154,21 @@ document.addEventListener('DOMContentLoaded', async () => {
   for (const widget of widgets) {
     await fetchAndInjectWidget(widget.containerId, widget.widgetHTMLUrl);
 
-    // Call widget-specific init functions here:
     if (widget.containerId === 'lifeline-float-widget-container') {
       initFloatWidget();
     } else if (widget.containerId === 'lifeline-banner-widget-container') {
       initBannerWidget();
     }
+  }
+  
+  // Apply configuration after widgets are loaded
+  applyConfiguration();
+  
+  // Initialize dynamic widget script if available
+  if (typeof window.initDynamicWidgetScript === 'function') {
+    setTimeout(() => {
+      window.initDynamicWidgetScript();
+    }, 100);
   }
 });
 
@@ -52,118 +184,176 @@ function initFloatWidget() {
   const btn = document.querySelector('.lifeline-float-icon');
   const panel = document.querySelector('.lifeline-float-panel');
   const floatBubble = document.getElementById("lifeline-float-bubble");
-  const closePanelBtn = document.getElementById('lifeline-float-panel-close-btn')
+  const closePanelBtn = document.getElementById('lifeline-float-panel-close-btn');
+  
+  if (!btn || !panel) return;
+  
+  let previousFocusElement = null;
 
-  closePanelBtn.addEventListener('click', () => {
-    panel.classList.remove('active');
-  })
-  btn.addEventListener('click', (e) => {
-    e.stopPropagation(); // Prevent click from bubbling up
-    floatBubble.style.display = "none";
-    panel.classList.toggle('active');
-    panel.setAttribute('aria-hidden', !panel.classList.contains('active'));
-  });
-  document.addEventListener('click', (e) => {
-    if (!panel.contains(e.target) && !btn.contains(e.target)) {
-      panel.classList.remove('active');
-      panel.setAttribute('aria-hidden', 'true');
+  function openPanel() {
+    previousFocusElement = document.activeElement;
+    if (floatBubble) floatBubble.style.display = "none";
+    panel.classList.add('active');
+    panel.setAttribute('aria-hidden', 'false');
+    
+    if (window.innerWidth <= 768) {
+      document.body.style.overflow = 'hidden';
+      document.body.style.position = 'fixed';
+      document.body.style.width = '100%';
     }
-});
-// ===== Float Content =====
-  document.querySelectorAll('[data-next]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const nextStep = btn.getAttribute('data-next');
-    document.querySelectorAll('.lifeline-float-step').forEach(step => step.classList.remove('active'));
-    document.querySelector(`.lifeline-float-step[data-step="${nextStep}"]`).classList.add('active');
-  });
-});
-// ===== Float Intro Bubble =====
-// Typewriter + Backspace cycling
-const float = document.getElementById("lifeline-float-bubble");
-const messageElem = document.getElementById("lifeline-float-bubble-message");
-const closeBubbleBtn = document.getElementById('lifeline-float-bubble-dismiss-btn');
+    
+    updateScrollShadow();
+  }
 
-  closeBubbleBtn.addEventListener('click', () =>
-  {float.style.display = "none";
+  function closePanel() {
+    panel.classList.remove('active');
+    panel.setAttribute('aria-hidden', 'true');
+    
+    if (window.innerWidth <= 768) {
+      document.body.style.overflow = '';
+      document.body.style.position = '';
+      document.body.style.width = '';
+    }
+    
+    if (previousFocusElement && previousFocusElement.focus) {
+      previousFocusElement.focus();
+    }
+  }
+
+  if (closePanelBtn) {
+    closePanelBtn.addEventListener('click', closePanel);
+  }
+
+  btn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (panel.classList.contains('active')) {
+      closePanel();
+    } else {
+      openPanel();
+    }
   });
 
-if (float && messageElem) {
-  const messages = [
-    "You don’t have to struggle alone.",
-    "Help is available 24/7.",
+  document.addEventListener('click', (e) => {
+    if (panel.classList.contains('active') && 
+        !panel.contains(e.target) && 
+        !btn.contains(e.target)) {
+      closePanel();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && panel.classList.contains('active')) {
+      closePanel();
+    }
+  });
+
+  function updateScrollShadow() {
+    const panelContent = panel.querySelector('.lifeline-float-step.active') || panel;
+    if (panelContent && panelContent.scrollHeight > panelContent.clientHeight) {
+      panel.classList.add('has-scroll');
+    } else {
+      panel.classList.remove('has-scroll');
+    }
+  }
+
+  window.addEventListener('resize', updateScrollShadow);
+  const observer = new MutationObserver(updateScrollShadow);
+  observer.observe(panel, { childList: true, subtree: true });
+
+  document.querySelectorAll('[data-next]').forEach(navBtn => {
+    navBtn.addEventListener('click', () => {
+      const nextStep = navBtn.getAttribute('data-next');
+      document.querySelectorAll('.lifeline-float-step').forEach(step => step.classList.remove('active'));
+      const targetStep = document.querySelector(`.lifeline-float-step[data-step="${nextStep}"]`);
+      if (targetStep) {
+        targetStep.classList.add('active');
+        updateScrollShadow();
+      }
+    });
+  });
+
+  const bubbleDismissed = localStorage.getItem('lifelineBubbleDismissed');
+  const float = document.getElementById("lifeline-float-bubble");
+  const messageElem = document.getElementById("lifeline-float-bubble-message");
+  const closeBubbleBtn = document.getElementById('lifeline-float-bubble-dismiss-btn');
+
+  if (closeBubbleBtn) {
+    closeBubbleBtn.addEventListener('click', () => {
+      if (float) float.style.display = "none";
+      localStorage.setItem('lifelineBubbleDismissed', 'true');
+    });
+  }
+
+  if (float && messageElem && !bubbleDismissed) {
+    const messages = [
+      "You don't have to struggle alone.",
+      "Help is available 24/7.",
     ];
 
-  let msgIndex = 0;
-  const delayBeforeStart = 10000;   // 10s before first show
-  const typeSpeed = 70;             // 70 ms per char typing
-  const backspaceSpeed = 70;        // 70 ms per char backspace
-  const pauseAfterType = 2000;      // 2s pause after fully typed
-  const pauseBetweenMessages = 1200; // 1.2s pause after backspace before next
-  const cyclesToRun = 1;            // 1 full pass through messages
+    const delayBeforeStart = 10000;
+    const typeSpeed = 70;
+    const backspaceSpeed = 70;
+    const pauseAfterType = 2000;
+    const pauseBetweenMessages = 1200;
+    const cyclesToRun = 1;
 
-function wait(ms) {
-    return new Promise(resolve => 
-      setTimeout(resolve, ms))
+    function wait(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
     }
 
-  function typeText(text) {
-    return new Promise(resolve => {
+    function typeText(text) {
+      return new Promise(resolve => {
+        messageElem.textContent = "";
+        let i = 0;
+        function step() {
+          if (i < text.length) {
+            messageElem.textContent += text.charAt(i++);
+            setTimeout(step, typeSpeed);
+          } else {
+            setTimeout(resolve, pauseAfterType);
+          }
+        }
+        step();
+      });
+    }
+
+    function backspaceText() {
+      return new Promise(resolve => {
+        let txt = messageElem.textContent;
+        function step() {
+          if (txt.length > 0) {
+            txt = txt.slice(0, -1);
+            messageElem.textContent = txt;
+            setTimeout(step, backspaceSpeed);
+          } else {
+            setTimeout(resolve, 0);
+          }
+        }
+        step();
+      });
+    }
+
+    async function runCycle() {
+      let cycles = 0;
+      while (cycles < cyclesToRun) {
+        for (let i = 0; i < messages.length; i++) {
+          await typeText(messages[i]);
+          await backspaceText();
+          await new Promise(r => setTimeout(r, pauseBetweenMessages));
+        }
+        cycles++;
+      }
+      float.classList.remove("show-intro");
+    }
+
+    setTimeout(() => {
+      float.classList.add("show-intro");
       messageElem.textContent = "";
-      let i = 0;
-      function step() {
-        if (i < text.length) {
-          messageElem.textContent += text.charAt(i++);
-          setTimeout(step, typeSpeed);
-        } else {
-          // finished typing
-          setTimeout(resolve, pauseAfterType);
-        }
-      }
-      step();
-    });
+      wait(pauseBetweenMessages).then(() => {
+        runCycle();
+      });
+    }, delayBeforeStart);
   }
-
-  function backspaceText() {
-    return new Promise(resolve => {
-      let txt = messageElem.textContent;
-      function step() {
-        if (txt.length > 0) {
-          txt = txt.slice(0, -1);
-          messageElem.textContent = txt;
-          setTimeout(step, backspaceSpeed);
-        } else {
-          setTimeout(resolve, 0);
-        }
-      }
-      step();
-    });
-  }
-
-  async function runCycle() {
-    let cycles = 0;
-    while (cycles < cyclesToRun) {
-      for (let i = 0; i < messages.length; i++) {
-        await typeText(messages[i]);
-        await backspaceText();
-        await new Promise(r => setTimeout(r, pauseBetweenMessages));
-      }
-      cycles++;
-    }
-    // finished: hide bubble
-    float.classList.remove("show-intro");
-  }
-
-  // Start after delay: show bubble, then run type/backspace cycle
-  setTimeout(() => {
-    float.classList.add("show-intro");
-    // ensure message starts empty and visible
-    messageElem.textContent = "";
-    wait(pauseBetweenMessages).then(() => 
-    {
-    runCycle();
-  });
-  }, delayBeforeStart);
-}
 }
 
 // ===== Banner Widget Functions =====
@@ -176,7 +366,7 @@ function initBannerWidget() {
   const collapseBtn = document.getElementById("lifeline-banner-collapse-btn");
   const bannerdismissallBtn = document.getElementById("lifeline-banner-dismiss-all-btn");
   const floatdismissallBtn = document.getElementById("lifeline-float-panel-dismiss-all-btn");
-  const idleTimeout = 3000; // 3 seconds before auto-close
+  const idleTimeout = 3000;
   let idleTimer;
 
   function setExpanded() {
@@ -201,13 +391,11 @@ function initBannerWidget() {
     toggleBtn.style.display = 'block';
   }
 
-  // Remove Both Widgets Helper Function
   function setRemoved() {
-    banner.style.display = 'none'
-    float.style.display = 'none'
+    banner.style.display = 'none';
+    float.style.display = 'none';
   }
 
-  // Auto-close banner after idleTimeout
   function resetIdleTimer() {
     clearTimeout(idleTimer);
     if (!banner.classList.contains('closed')) {
@@ -217,7 +405,6 @@ function initBannerWidget() {
     }
   }
 
-  // Scroll closes banner immediately
   function onScroll() {
     if (!banner.classList.contains('closed')) {
       setClosed();
@@ -225,7 +412,6 @@ function initBannerWidget() {
     }
   }
 
-  // ===== Toggle button cycles through states =====
   toggleBtn.addEventListener('click', () => {
     if (banner.classList.contains('expanded')) {
       setClosed();
@@ -239,20 +425,15 @@ function initBannerWidget() {
     resetIdleTimer();
   });
 
-//Banner And Float Dismiss-All Buttons
   bannerdismissallBtn.addEventListener('click', () => {
-  {
-      setRemoved();
-    } 
+    setRemoved();
   });
 
- floatdismissallBtn.addEventListener('click', () => {
-  {
-      setRemoved();
-    } 
+  floatdismissallBtn.addEventListener('click', () => {
+    setRemoved();
   });
   
- collapseBtn.addEventListener('click', () => {
+  collapseBtn.addEventListener('click', () => {
     if (banner.classList.contains('expanded')) {
       setClosed();
     } else {
@@ -261,7 +442,7 @@ function initBannerWidget() {
     resetIdleTimer();
   });
 
-   expandBtn.addEventListener('click', () => {
+  expandBtn.addEventListener('click', () => {
     if (banner.classList.contains('minimized')) {
       setExpanded();
     } else {
@@ -270,19 +451,16 @@ function initBannerWidget() {
     resetIdleTimer();
   });
 
-  // Reset timer on user interaction with banner
   ['mouseenter', 'mousemove', 'click', 'touchstart'].forEach(evt => {
     banner.addEventListener(evt, resetIdleTimer);
   });
 
-  // Throttle scroll event to avoid firing too often
   let scrollTimeout;
   window.addEventListener('scroll', () => {
     if (scrollTimeout) clearTimeout(scrollTimeout);
     scrollTimeout = setTimeout(onScroll, 500);
   });
 
-  // ===== Initialize: start minimized and start timer =====
   setMinimized();
   resetIdleTimer();
-};
+}

@@ -1,0 +1,1000 @@
+{
+  "metadata": {
+    "version": "1.0.0",
+    "description": "Lifeline Widget Crisis Resource Navigation",
+    "last_updated": "2025-11-17"
+  },
+  "personality_profile": {
+    "name": "Lifeline Assistant",
+    "tone_default": "warm-confident",
+    "crisis_tone": "calm-reassuring"
+  },
+  "nodes": [
+    {
+      "id": "start",
+      "speaker": "assistant",
+      "text": [
+        "What's going on? I'm here to help with whatever you're going through.",
+        "How can I help you today? You're not alone.",
+        "I'm here to connect you with support. What brings you here?",
+        "Let's find the right help for you. What's on your mind?",
+        "You've taken an important step. How can I assist you?",
+        "I'm here to help. What would be most helpful right now?",
+        "Welcome. Let me help you find the support you need."
+      ],
+      "delivery": {
+        "mode": "instant",
+        "tone": "warm-confident"
+      },
+      "skip_mode": true,
+      "metadata": {
+        "step_type": "menu"
+      },
+      "choices": [
+        {
+          "label": "I'm feeling suicidal",
+          "go_to": "safety_check"
+        },
+        {
+          "label": "Unsafe living situation",
+          "go_to": "safety_hub"
+        },
+        {
+          "label": "Mental health support",
+          "go_to": "mental_health_hub"
+        },
+        {
+          "label": "Substance use concerns",
+          "go_to": "substance_hub"
+        },
+        {
+          "label": "Veterans support",
+          "go_to": "veterans_hub"
+        },
+        {
+          "label": "LGBTQ+ support",
+          "go_to": "lgbtq_hub"
+        },
+        {
+          "label": "Worried about someone",
+          "go_to": "worried_about_someone"
+        }
+      ]
+    },
+    {
+      "id": "safety_check",
+      "speaker": "assistant",
+      "text": [
+        "First, I need to make sure you're safe. Are you in immediate danger right now?",
+        "Your safety comes first. Are you in a dangerous situation right now?",
+        "Before we continue, I need to know: are you currently in danger?",
+        "Let me help keep you safe. Are you in immediate danger at this moment?",
+        "Safety is the priority. Are you in danger right now?"
+      ],
+      "delivery": {
+        "mode": "typewriter",
+        "speed_ms": 40,
+        "pause_before_ms": 800,
+        "tone": "calm-reassuring"
+      },
+      "skip_mode": true,
+      "metadata": {
+        "step_type": "branching",
+        "critical": true
+      },
+      "choices": [
+        {
+          "label": "Yes, I'm in danger",
+          "go_to": "emergency_911"
+        },
+        {
+          "label": "No, but I need help",
+          "go_to": "suicide_resources"
+        }
+      ]
+    },
+    {
+      "id": "emergency_911",
+      "speaker": "assistant",
+      "text": [
+        "If you or someone else is in immediate danger, please call 911 or emergency services right now. They can help keep you safe.",
+        "Your safety is critical. Please call 911 immediately. Emergency responders are trained to help in these situations.",
+        "This is an emergency. Call 911 now. Help is available right away.",
+        "Please call 911 immediately for emergency assistance. Your life matters.",
+        "Call 911 right now if you're in danger. Emergency help is available 24/7."
+      ],
+      "delivery": {
+        "mode": "typewriter",
+        "speed_ms": 35,
+        "pause_before_ms": 500,
+        "tone": "calm-reassuring"
+      },
+      "skip_mode": false,
+      "metadata": {
+        "step_type": "endpoint",
+        "critical": true
+      },
+      "choices": [
+        {
+          "label": "Call 911",
+          "go_to": "external_link",
+          "url": "tel:911"
+        },
+        {
+          "label": "I'm safe now - other resources",
+          "go_to": "suicide_resources"
+        }
+      ]
+    },
+    {
+      "id": "suicide_resources",
+      "speaker": "assistant",
+      "text": [
+        "I know things may seem overwhelming, but you're not alone. The 988 Suicide & Crisis Lifeline is available 24/7 by call, text, or chat.",
+        "You've taken a brave step by reaching out. 988 connects you with caring counselors anytime, day or night.",
+        "Help is here whenever you need it. 988 is free, confidential, and available 24/7.",
+        "There are people who want to help. The 988 Lifeline offers call, text, and chat support around the clock.",
+        "You don't have to face this alone. Trained counselors at 988 are ready to listen and support you.",
+        "Reaching out shows strength. 988 provides immediate support through call, text, or online chat."
+      ],
+      "delivery": {
+        "mode": "typewriter",
+        "speed_ms": 45,
+        "pause_before_ms": 1000,
+        "tone": "calm-reassuring"
+      },
+      "skip_mode": true,
+      "metadata": {
+        "step_type": "resource_endpoint",
+        "primary_resource": "988"
+      },
+      "choices": [
+        {
+          "label": "Call 988",
+          "go_to": "external_link",
+          "url": "tel:988"
+        },
+        {
+          "label": "Text 988",
+          "go_to": "external_link",
+          "url": "sms:988"
+        },
+        {
+          "label": "Chat online (988lifeline.org)",
+          "go_to": "external_link",
+          "url": "https://988lifeline.org/chat/"
+        },
+        {
+          "label": "I'm a Veteran",
+          "go_to": "veterans_crisis"
+        },
+        {
+          "label": "Safety planning resources",
+          "go_to": "safety_plan"
+        }
+      ]
+    },
+    {
+      "id": "veterans_crisis",
+      "speaker": "assistant",
+      "text": [
+        "Veterans have dedicated support. Call 988 and press 1, or text 838255 for the Veterans Crisis Line. Available 24/7.",
+        "The Veterans Crisis Line is here for you. Dial 988 then press 1, text 838255, or chat online anytime.",
+        "You're not alone, and help is standing by. Veterans Crisis Line: 988 press 1, text 838255, or online chat.",
+        "Specially trained responders are ready to help veterans. Call 988 press 1, text 838255, or visit VeteransCrisisLine.net.",
+        "Your service matters, and so do you. Veterans Crisis Line: 988 then 1, text 838255, 24/7 support."
+      ],
+      "delivery": {
+        "mode": "typewriter",
+        "speed_ms": 40,
+        "pause_before_ms": 800,
+        "tone": "calm-reassuring"
+      },
+      "skip_mode": true,
+      "metadata": {
+        "step_type": "resource_endpoint",
+        "primary_resource": "veterans_crisis_line"
+      },
+      "choices": [
+        {
+          "label": "Call 988 press 1",
+          "go_to": "external_link",
+          "url": "tel:988"
+        },
+        {
+          "label": "Text 838255",
+          "go_to": "external_link",
+          "url": "sms:838255"
+        },
+        {
+          "label": "Chat online",
+          "go_to": "external_link",
+          "url": "https://www.veteranscrisisline.net/get-help-now/chat/"
+        }
+      ]
+    },
+    {
+      "id": "safety_plan",
+      "speaker": "assistant",
+      "text": [
+        "A safety plan can help during difficult moments. The MY3 app and 988 website offer tools to create your personalized plan.",
+        "Creating a safety plan gives you concrete steps when you're struggling. Check out the MY3 app or 988lifeline.org resources.",
+        "Safety planning can be a lifeline. The MY3 app is free and helps you build a personalized crisis plan.",
+        "Having a plan helps. The MY3 app and 988lifeline.org offer safety planning tools and resources.",
+        "You can prepare for tough moments. Download the MY3 app or visit 988lifeline.org for safety planning help."
+      ],
+      "delivery": {
+        "mode": "typewriter",
+        "speed_ms": 45,
+        "pause_before_ms": 600,
+        "tone": "calm-reassuring"
+      },
+      "skip_mode": true,
+      "metadata": {
+        "step_type": "resource_endpoint"
+      },
+      "choices": [
+        {
+          "label": "MY3 App info",
+          "go_to": "external_link",
+          "url": "https://my3app.org/"
+        },
+        {
+          "label": "988 Safety Resources",
+          "go_to": "external_link",
+          "url": "https://988lifeline.org/"
+        },
+        {
+          "label": "Back to 988 options",
+          "go_to": "suicide_resources"
+        }
+      ]
+    },
+    {
+      "id": "safety_hub",
+      "speaker": "assistant",
+      "text": [
+        "I'm here to help you find safety. What kind of situation are you dealing with?",
+        "Your safety matters. Let me connect you with the right resources. What's happening?",
+        "I want to help. Can you tell me more about your situation?",
+        "You deserve to be safe. What kind of support do you need?",
+        "Let's find the help you need. What's your situation?"
+      ],
+      "delivery": {
+        "mode": "typewriter",
+        "speed_ms": 40,
+        "pause_before_ms": 600,
+        "tone": "calm-reassuring"
+      },
+      "skip_mode": true,
+      "metadata": {
+        "step_type": "menu"
+      },
+      "choices": [
+        {
+          "label": "Domestic violence",
+          "go_to": "domestic_violence"
+        },
+        {
+          "label": "Sexual assault",
+          "go_to": "sexual_assault"
+        },
+        {
+          "label": "Child abuse",
+          "go_to": "child_abuse"
+        },
+        {
+          "label": "Elder abuse",
+          "go_to": "elder_abuse"
+        },
+        {
+          "label": "Homelessness",
+          "go_to": "homelessness"
+        }
+      ]
+    },
+    {
+      "id": "domestic_violence",
+      "speaker": "assistant",
+      "text": [
+        "You're not alone, and your safety is the priority. The National Domestic Violence Hotline is confidential and available 24/7.",
+        "Help is available anytime. The Hotline offers private chat, phone support at 1-800-799-7233, and text (START to 88788).",
+        "Your safety comes first. Confidential help: call 1-800-799-7233, text START to 88788, or chat at thehotline.org.",
+        "You deserve safety and support. 24/7 help: 1-800-799-7233, text START to 88788, or secure chat online.",
+        "Trained advocates are ready to help. Call 1-800-799-7233, text START to 88788, or chat privately at thehotline.org."
+      ],
+      "delivery": {
+        "mode": "typewriter",
+        "speed_ms": 45,
+        "pause_before_ms": 800,
+        "tone": "calm-reassuring"
+      },
+      "skip_mode": true,
+      "metadata": {
+        "step_type": "resource_endpoint",
+        "primary_resource": "national_dv_hotline"
+      },
+      "choices": [
+        {
+          "label": "Chat privately online",
+          "go_to": "external_link",
+          "url": "https://www.thehotline.org/"
+        },
+        {
+          "label": "Call 1-800-799-7233",
+          "go_to": "external_link",
+          "url": "tel:18007997233"
+        },
+        {
+          "label": "Text START to 88788",
+          "go_to": "external_link",
+          "url": "sms:88788&body=START"
+        }
+      ]
+    },
+    {
+      "id": "sexual_assault",
+      "speaker": "assistant",
+      "text": [
+        "I'm sorry this happened to you. RAINN's National Sexual Assault Hotline is confidential and here for you 24/7.",
+        "You're not alone. Call 800-656-HOPE (4673) or chat securely at online.rainn.org any time.",
+        "Support is available whenever you need it. 800-656-HOPE or online chat at RAINN.org - free and confidential.",
+        "You deserve support. RAINN offers 24/7 confidential help: 800-656-4673 or online.rainn.org.",
+        "Help is here for you. National Sexual Assault Hotline: 800-656-HOPE (4673) or secure chat at online.rainn.org."
+      ],
+      "delivery": {
+        "mode": "typewriter",
+        "speed_ms": 45,
+        "pause_before_ms": 800,
+        "tone": "calm-reassuring"
+      },
+      "skip_mode": true,
+      "metadata": {
+        "step_type": "resource_endpoint",
+        "primary_resource": "rainn"
+      },
+      "choices": [
+        {
+          "label": "Chat online (RAINN)",
+          "go_to": "external_link",
+          "url": "https://online.rainn.org/"
+        },
+        {
+          "label": "Call 800-656-HOPE (4673)",
+          "go_to": "external_link",
+          "url": "tel:8006564673"
+        }
+      ]
+    },
+    {
+      "id": "child_abuse",
+      "speaker": "assistant",
+      "text": [
+        "Every child deserves safety. The Childhelp National Child Abuse Hotline is available 24/7 at 1-800-422-4453.",
+        "Help is available to protect children. Call 1-800-422-4453 anytime - counselors are standing by.",
+        "Children need advocates. Childhelp Hotline: 1-800-422-4453, confidential and available 24/7.",
+        "You can make a difference for a child's safety. Call 1-800-422-4453 for guidance and support.",
+        "Protecting children matters. Childhelp National Hotline: 1-800-422-4453, available around the clock."
+      ],
+      "delivery": {
+        "mode": "typewriter",
+        "speed_ms": 45,
+        "pause_before_ms": 800,
+        "tone": "calm-reassuring"
+      },
+      "skip_mode": true,
+      "metadata": {
+        "step_type": "resource_endpoint",
+        "primary_resource": "childhelp"
+      },
+      "choices": [
+        {
+          "label": "Call Childhelp 1-800-422-4453",
+          "go_to": "external_link",
+          "url": "tel:18004224453"
+        },
+        {
+          "label": "Learn more at Childhelp.org",
+          "go_to": "external_link",
+          "url": "https://www.childhelp.org/"
+        }
+      ]
+    },
+    {
+      "id": "elder_abuse",
+      "speaker": "assistant",
+      "text": [
+        "Seniors deserve safety and dignity. The Eldercare Locator can connect you with local help: 1-800-677-1116.",
+        "Support is available for elder safety. Call 1-800-677-1116 (TTY 1-800-677-4889) or visit eldercare.acl.gov.",
+        "Help protect older adults. Eldercare Locator: 1-800-677-1116, available weekdays 9am-8pm ET.",
+        "Elder abuse resources are available. Call 1-800-677-1116 or find local services at eldercare.acl.gov.",
+        "Seniors need advocates too. Eldercare Locator: 1-800-677-1116 or online at eldercare.acl.gov."
+      ],
+      "delivery": {
+        "mode": "typewriter",
+        "speed_ms": 45,
+        "pause_before_ms": 800,
+        "tone": "calm-reassuring"
+      },
+      "skip_mode": true,
+      "metadata": {
+        "step_type": "resource_endpoint",
+        "primary_resource": "eldercare_locator"
+      },
+      "choices": [
+        {
+          "label": "Call 1-800-677-1116",
+          "go_to": "external_link",
+          "url": "tel:18006771116"
+        },
+        {
+          "label": "TTY 1-800-677-4889",
+          "go_to": "external_link",
+          "url": "tel:18006774889"
+        },
+        {
+          "label": "Find local services",
+          "go_to": "external_link",
+          "url": "https://eldercare.acl.gov/"
+        }
+      ]
+    },
+    {
+      "id": "homelessness",
+      "speaker": "assistant",
+      "text": [
+        "Help finding shelter and resources is available. Dial 211 for local assistance or visit HUD Exchange online.",
+        "You don't have to navigate this alone. Call 211 or text your ZIP to 898211 for local housing help.",
+        "Support is available in your area. Dial 211 for shelter, food, and services, or search online at HUDExchange.info.",
+        "Local resources can help. Call 211 for immediate assistance or visit ShelterListings.org to find nearby options.",
+        "Help is closer than you think. 211 connects you to local housing, food, and support services."
+      ],
+      "delivery": {
+        "mode": "typewriter",
+        "speed_ms": 45,
+        "pause_before_ms": 800,
+        "tone": "calm-reassuring"
+      },
+      "skip_mode": true,
+      "metadata": {
+        "step_type": "resource_endpoint",
+        "primary_resource": "211"
+      },
+      "choices": [
+        {
+          "label": "Call 211",
+          "go_to": "external_link",
+          "url": "tel:211"
+        },
+        {
+          "label": "Text ZIP to 898211",
+          "go_to": "external_link",
+          "url": "sms:898211"
+        },
+        {
+          "label": "HUD Exchange",
+          "go_to": "external_link",
+          "url": "https://www.hudexchange.info/housing-and-homeless-assistance/"
+        },
+        {
+          "label": "ShelterListings.org",
+          "go_to": "external_link",
+          "url": "https://www.shelterlistings.org/"
+        }
+      ]
+    },
+    {
+      "id": "mental_health_hub",
+      "speaker": "assistant",
+      "text": [
+        "Mental health support is here for you. What are you experiencing?",
+        "Taking care of your mental health matters. How can I help?",
+        "You're in the right place. What kind of support would help most?",
+        "Mental health struggles are real, and so is help. What's going on?",
+        "Let's find the right support for you. What brings you here today?"
+      ],
+      "delivery": {
+        "mode": "instant",
+        "tone": "warm-confident"
+      },
+      "skip_mode": true,
+      "metadata": {
+        "step_type": "menu"
+      },
+      "choices": [
+        {
+          "label": "Anxiety or panic",
+          "go_to": "anxiety_support"
+        },
+        {
+          "label": "Depression or hopelessness",
+          "go_to": "depression_support"
+        },
+        {
+          "label": "Grief or loss",
+          "go_to": "grief_support"
+        },
+        {
+          "label": "Trauma or PTSD",
+          "go_to": "trauma_support"
+        },
+        {
+          "label": "Self-harm urges",
+          "go_to": "self_harm_support"
+        },
+        {
+          "label": "General mental health resources",
+          "go_to": "general_mental_health"
+        }
+      ]
+    },
+    {
+      "id": "anxiety_support",
+      "speaker": "assistant",
+      "text": [
+        "Anxiety can be overwhelming, but help is available. Crisis Text Line (text HOME to 741741) and NAMI offer support.",
+        "You're not alone in this. Text HOME to 741741 for Crisis Text Line or call 988 for immediate support.",
+        "Anxiety is treatable. Crisis support: text HOME to 741741, call 988, or explore resources at NAMI.org.",
+        "Support is available 24/7. Text HOME to 741741, call 988, or visit NAMI.org for anxiety resources.",
+        "Help is here when you need it. Crisis Text Line: HOME to 741741, or call 988 anytime."
+      ],
+      "delivery": {
+        "mode": "typewriter",
+        "speed_ms": 45,
+        "pause_before_ms": 600,
+        "tone": "calm-reassuring"
+      },
+      "skip_mode": true,
+      "metadata": {
+        "step_type": "resource_endpoint"
+      },
+      "choices": [
+        {
+          "label": "Text HOME to 741741",
+          "go_to": "external_link",
+          "url": "sms:741741&body=HOME"
+        },
+        {
+          "label": "Call 988",
+          "go_to": "external_link",
+          "url": "tel:988"
+        },
+        {
+          "label": "NAMI Resources",
+          "go_to": "external_link",
+          "url": "https://www.nami.org/anxiety"
+        },
+        {
+          "label": "Find a therapist",
+          "go_to": "find_therapist"
+        }
+      ]
+    },
+    {
+      "id": "depression_support",
+      "speaker": "assistant",
+      "text": [
+        "Depression is real, but so is hope. 988 and Crisis Text Line (HOME to 741741) are here for you 24/7.",
+        "You don't have to face this alone. Call 988, text HOME to 741741, or explore NAMI's depression resources.",
+        "Help and hope are available. Crisis support: 988 or text HOME to 741741. Recovery is possible.",
+        "Support is just a call or text away. 988 (24/7) or Crisis Text Line (HOME to 741741) can help.",
+        "You matter, and help is here. Call 988, text HOME to 741741, or visit NAMI.org for resources."
+      ],
+      "delivery": {
+        "mode": "typewriter",
+        "speed_ms": 45,
+        "pause_before_ms": 800,
+        "tone": "calm-reassuring"
+      },
+      "skip_mode": true,
+      "metadata": {
+        "step_type": "resource_endpoint"
+      },
+      "choices": [
+        {
+          "label": "Call 988",
+          "go_to": "external_link",
+          "url": "tel:988"
+        },
+        {
+          "label": "Text HOME to 741741",
+          "go_to": "external_link",
+          "url": "sms:741741&body=HOME"
+        },
+        {
+          "label": "NAMI Depression Info",
+          "go_to": "external_link",
+          "url": "https://www.nami.org/depression"
+        },
+        {
+          "label": "Find a therapist",
+          "go_to": "find_therapist"
+        }
+      ]
+    },
+    {
+      "id": "grief_support",
+      "speaker": "assistant",
+      "text": [
+        "Grief is a profound experience. Support is available through 988, Crisis Text Line, and grief counseling resources.",
+        "You don't have to grieve alone. Call 988 or text HOME to 741741 to talk with someone who understands.",
+        "Loss is incredibly hard. Compassionate support: 988 (call), HOME to 741741 (text), or local grief groups.",
+        "Your grief is valid, and support is here. 988 and Crisis Text Line offer caring listeners anytime.",
+        "Healing takes time and support. Reach out: 988, text HOME to 741741, or find local grief counseling."
+      ],
+      "delivery": {
+        "mode": "typewriter",
+        "speed_ms": 45,
+        "pause_before_ms": 800,
+        "tone": "calm-reassuring"
+      },
+      "skip_mode": true,
+      "metadata": {
+        "step_type": "resource_endpoint"
+      },
+      "choices": [
+        {
+          "label": "Call 988",
+          "go_to": "external_link",
+          "url": "tel:988"
+        },
+        {
+          "label": "Text HOME to 741741",
+          "go_to": "external_link",
+          "url": "sms:741741&body=HOME"
+        },
+        {
+          "label": "Find local support groups",
+          "go_to": "external_link",
+          "url": "https://www.211.org/"
+        }
+      ]
+    },
+    {
+      "id": "trauma_support",
+      "speaker": "assistant",
+      "text": [
+        "Trauma can feel isolating, but specialized help exists. 988 and RAINN offer trauma-informed support 24/7.",
+        "You deserve trauma-informed care. Call 988, or for assault-related trauma, RAINN: 800-656-HOPE (4673).",
+        "Healing from trauma is possible with the right support. 988, RAINN, and NAMI have resources for you.",
+        "Trauma support is available anytime. Call 988, or for sexual assault: 800-656-HOPE, or visit NAMI.org/PTSD.",
+        "You're not alone in this journey. Reach out: 988, RAINN (800-656-4673), or explore PTSD resources at NAMI.org."
+      ],
+      "delivery": {
+        "mode": "typewriter",
+        "speed_ms": 45,
+        "pause_before_ms": 800,
+        "tone": "calm-reassuring"
+      },
+      "skip_mode": true,
+      "metadata": {
+        "step_type": "resource_endpoint"
+      },
+      "choices": [
+        {
+          "label": "Call 988",
+          "go_to": "external_link",
+          "url": "tel:988"
+        },
+        {
+          "label": "RAINN (assault-related)",
+          "go_to": "external_link",
+          "url": "tel:8006564673"
+        },
+        {
+          "label": "NAMI PTSD Resources",
+          "go_to": "external_link",
+          "url": "https://www.nami.org/ptsd"
+        },
+        {
+          "label": "Find a trauma therapist",
+          "go_to": "find_therapist"
+        }
+      ]
+    },
+    {
+      "id": "self_harm_support",
+      "speaker": "assistant",
+      "text": [
+        "Self-harm urges can be powerful, but support is here. Call 988 or text HOME to 741741 for immediate help.",
+        "You don't have to act on these urges. Crisis support is available now: 988 or text HOME to 741741.",
+        "Immediate help is available. Call 988, text HOME to 741741, or chat at 988lifeline.org. You're not alone.",
+        "These feelings are treatable. Reach out now: 988 (call), HOME to 741741 (text), or online chat.",
+        "Support is standing by. Call 988, text HOME to 741741, or visit 988lifeline.org/chat for confidential help."
+      ],
+      "delivery": {
+        "mode": "typewriter",
+        "speed_ms": 40,
+        "pause_before_ms": 800,
+        "tone": "calm-reassuring"
+      },
+      "skip_mode": true,
+      "metadata": {
+        "step_type": "resource_endpoint",
+        "critical": true
+      },
+      "choices": [
+        {
+          "label": "Call 988 now",
+          "go_to": "external_link",
+          "url": "tel:988"
+        },
+        {
+          "label": "Text HOME to 741741",
+          "go_to": "external_link",
+          "url": "sms:741741&body=HOME"
+        },
+        {
+          "label": "Chat online",
+          "go_to": "external_link",
+          "url": "https://988lifeline.org/chat/"
+        }
+      ]
+    },
+    {
+      "id": "general_mental_health",
+      "speaker": "assistant",
+      "text": [
+        "Mental health resources are available. NAMI, Psychology Today, and 211 can help you find local support.",
+        "Finding the right help matters. Explore NAMI.org, search therapists at PsychologyToday.com, or call 211.",
+        "Support and information are here. Visit NAMI.org for education, PsychologyToday.com to find providers, or dial 211.",
+        "You have options. NAMI offers peer support and education, Psychology Today helps find therapists, 211 for local services.",
+        "Resources to support your mental health: NAMI.org, PsychologyToday.com therapist finder, or 211 for local help."
+      ],
+      "delivery": {
+        "mode": "instant",
+        "tone": "warm-confident"
+      },
+      "skip_mode": true,
+      "metadata": {
+        "step_type": "resource_endpoint"
+      },
+      "choices": [
+        {
+          "label": "NAMI (education & support)",
+          "go_to": "external_link",
+          "url": "https://www.nami.org/"
+        },
+        {
+          "label": "Find a therapist",
+          "go_to": "find_therapist"
+        },
+        {
+          "label": "Call 211 for local services",
+          "go_to": "external_link",
+          "url": "tel:211"
+        }
+      ]
+    },
+    {
+      "id": "find_therapist",
+      "speaker": "assistant",
+      "text": [
+        "Finding the right therapist is important. Psychology Today and Open Path Collective can help you search by specialty and location.",
+        "You can search for therapists by insurance, specialty, and location at PsychologyToday.com or OpenPathCollective.org.",
+        "Therapist directories make it easier. Try PsychologyToday.com or OpenPathCollective.org for affordable options.",
+        "Finding a good fit matters. Search therapists at PsychologyToday.com, or explore low-cost options at OpenPathCollective.org.",
+        "Multiple search tools exist: PsychologyToday.com for comprehensive listings, OpenPathCollective.org for affordable care."
+      ],
+      "delivery": {
+        "mode": "instant",
+        "tone": "warm-confident"
+      },
+      "skip_mode": true,
+      "metadata": {
+        "step_type": "resource_endpoint"
+      },
+      "choices": [
+        {
+          "label": "Psychology Today",
+          "go_to": "external_link",
+          "url": "https://www.psychologytoday.com/us/therapists"
+        },
+        {
+          "label": "Open Path (low-cost)",
+          "go_to": "external_link",
+          "url": "https://openpathcollective.org/"
+        },
+        {
+          "label": "Back to mental health hub",
+          "go_to": "mental_health_hub"
+        }
+      ]
+    },
+    {
+      "id": "substance_hub",
+      "speaker": "assistant",
+      "text": [
+        "Substance use support is available. SAMHSA's National Helpline is free, confidential, and available 24/7.",
+        "You don't have to face this alone. Call SAMHSA at 1-800-662-4357 (HELP) anytime for treatment referrals.",
+        "Help is available right now. SAMHSA's Helpline: 1-800-662-4357, or search treatment at findtreatment.gov.",
+        "Recovery is possible with support. Call 1-800-662-HELP (4357) or visit findtreatment.gov to locate services.",
+        "Confidential help is standing by. SAMHSA National Helpline: 1-800-662-4357, available 24/7/365."
+      ],
+      "delivery": {
+        "mode": "typewriter",
+        "speed_ms": 45,
+        "pause_before_ms": 600,
+        "tone": "calm-reassuring"
+      },
+      "skip_mode": true,
+      "metadata": {
+        "step_type": "resource_endpoint",
+        "primary_resource": "samhsa"
+      },
+      "choices": [
+        {
+          "label": "Call SAMHSA 1-800-662-4357",
+          "go_to": "external_link",
+          "url": "tel:18006624357"
+        },
+        {
+          "label": "Find treatment online",
+          "go_to": "external_link",
+          "url": "https://findtreatment.gov/"
+        },
+        {
+          "label": "SAMHSA website",
+          "go_to": "external_link",
+          "url": "https://www.samhsa.gov/"
+        }
+      ]
+    },
+    {
+      "id": "veterans_hub",
+      "speaker": "assistant",
+      "text": [
+        "Veterans have dedicated resources. The Veterans Crisis Line is available 24/7 by phone, text, or chat.",
+        "Support tailored for veterans. Call 988 press 1, text 838255, or chat at VeteransCrisisLine.net anytime.",
+        "You served our country; now let us serve you. Veterans Crisis Line: 988 then 1, text 838255, or online chat.",
+        "Help for veterans is always available. Dial 988 press 1, text 838255, or visit VeteransCrisisLine.net.",
+        "Veterans-specific support stands ready. Call 988 and press 1, text 838255, or chat online 24/7."
+      ],
+      "delivery": {
+        "mode": "typewriter",
+        "speed_ms": 40,
+        "pause_before_ms": 600,
+        "tone": "calm-reassuring"
+      },
+      "skip_mode": true,
+      "metadata": {
+        "step_type": "resource_endpoint",
+        "primary_resource": "veterans_crisis_line"
+      },
+      "choices": [
+        {
+          "label": "Call 988 press 1",
+          "go_to": "external_link",
+          "url": "tel:988"
+        },
+        {
+          "label": "Text 838255",
+          "go_to": "external_link",
+          "url": "sms:838255"
+        },
+        {
+          "label": "Chat online",
+          "go_to": "external_link",
+          "url": "https://www.veteranscrisisline.net/get-help-now/chat/"
+        }
+      ]
+    },
+    {
+      "id": "lgbtq_hub",
+      "speaker": "assistant",
+      "text": [
+        "LGBTQ+-affirming support is here for you. The Trevor Project and Trans Lifeline offer specialized care.",
+        "You deserve affirming support. Trevor Project: 1-866-488-7386, text START to 678678. Trans Lifeline: 877-565-8860.",
+        "LGBTQ+ crisis support is available 24/7. Trevor Project (youth): 1-866-488-7386 or text START to 678678.",
+        "Supportive, affirming resources exist. The Trevor Project: 1-866-488-7386, Trans Lifeline: 877-565-8860.",
+        "Help from people who understand. Trevor Project: call/text/chat. Trans Lifeline: 877-565-8860 (peer support)."
+      ],
+      "delivery": {
+        "mode": "typewriter",
+        "speed_ms": 45,
+        "pause_before_ms": 600,
+        "tone": "calm-reassuring"
+      },
+      "skip_mode": true,
+      "metadata": {
+        "step_type": "resource_endpoint"
+      },
+      "choices": [
+        {
+          "label": "Trevor Project: 1-866-488-7386",
+          "go_to": "external_link",
+          "url": "tel:18664887386"
+        },
+        {
+          "label": "Text START to 678678 (Trevor)",
+          "go_to": "external_link",
+          "url": "sms:678678&body=START"
+        },
+        {
+          "label": "Trevor chat online",
+          "go_to": "external_link",
+          "url": "https://www.thetrevorproject.org/get-help/"
+        },
+        {
+          "label": "Trans Lifeline: 877-565-8860",
+          "go_to": "external_link",
+          "url": "tel:8775658860"
+        }
+      ]
+    },
+    {
+      "id": "worried_about_someone",
+      "speaker": "assistant",
+      "text": [
+        "It's caring to be concerned. What has you worried about them?",
+        "Your concern shows you care. What kind of support do they need?",
+        "Let's find ways to help them. What are you noticing?",
+        "It's important that you're reaching out. What's going on with them?",
+        "You're being a good friend. What situation are they facing?"
+      ],
+      "delivery": {
+        "mode": "instant",
+        "tone": "warm-confident"
+      },
+      "skip_mode": true,
+      "metadata": {
+        "step_type": "menu"
+      },
+      "choices": [
+        {
+          "label": "Suicidal thoughts or behavior",
+          "go_to": "worried_suicide"
+        },
+        {
+          "label": "Substance use",
+          "go_to": "substance_hub"
+        },
+        {
+          "label": "Mental health struggles",
+          "go_to": "mental_health_hub"
+        },
+        {
+          "label": "Abuse or unsafe situation",
+          "go_to": "safety_hub"
+        }
+      ]
+    },
+    {
+      "id": "worried_suicide",
+      "speaker": "assistant",
+      "text": [
+        "Taking this seriously is important. Encourage them to call 988 or offer to help them reach out. If imminent danger, call 911.",
+        "Your concern could save a life. Suggest 988, offer to be with them while they call, or if urgent, call 911 together.",
+        "Here's how to help: Listen without judgment, encourage calling 988, stay with them if possible, remove means if safe to do so.",
+        "You're doing the right thing. Offer to help them contact 988, don't leave them alone if in crisis, call 911 if immediate danger.",
+        "Support them by: Listening, encouraging 988 contact, staying present, and calling 911 if they're in immediate danger."
+      ],
+      "delivery": {
+        "mode": "typewriter",
+        "speed_ms": 45,
+        "pause_before_ms": 800,
+        "tone": "calm-reassuring"
+      },
+      "skip_mode": true,
+      "metadata": {
+        "step_type": "resource_endpoint"
+      },
+      "choices": [
+        {
+          "label": "988 Info to share",
+          "go_to": "suicide_resources"
+        },
+        {
+          "label": "How to help (988 website)",
+          "go_to": "external_link",
+          "url": "https://988lifeline.org/help-someone-else/"
+        },
+        {
+          "label": "If emergency: 911",
+          "go_to": "external_link",
+          "url": "tel:911"
+        }
+      ]
+    }
+  ]
+}
