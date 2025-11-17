@@ -400,9 +400,85 @@ window.LifelineWidgetConfig = {
 
 ### Manual Style Customization
 
-For quick customization, you can simply adjust the global widget variables to make macro changes across all the widget components. These primarily affect the color palette, borders, but can be expanded to influence other factors as well.
+**NEW: Comprehensive CSS Variable System** - The widget now includes 100+ CSS variables for fine-grained control over every visual aspect.
 
-<br>
+#### Variable Categories
+
+The widget provides hierarchical control through scoped CSS custom properties:
+
+- **Typography** - Font families, sizes, weights, line heights
+- **Spacing** - Consistent spacing scale (xs to 3xl)
+- **Border Radius** - Corner roundness for all components
+- **Borders** - Width, style, and color options
+- **Opacity** - Transparency levels for different states
+- **Shadows** - Elevation and depth control
+- **Transitions** - Animation timing and easing
+- **Component-Specific** - Dedicated variables for buttons, panels, etc.
+
+**Complete Reference:** See [docs/CSS_VARIABLES.md](docs/CSS_VARIABLES.md) for all 100+ variables with descriptions and examples.
+
+#### Quick Examples
+
+**Custom brand colors:**
+```css
+.lifeline-float-main {
+  --lifeline-global-primary: #your-brand-color;
+  --lifeline-global-secondary: #your-secondary-color;
+  --lifeline-global-accent: #your-accent-color;
+}
+```
+
+**Rounded design:**
+```css
+.lifeline-float-main {
+  --lifeline-radius-button: var(--lifeline-radius-full);  /* Fully rounded */
+  --lifeline-radius-panel: var(--lifeline-radius-2xl);    /* Extra rounded */
+}
+```
+
+**Larger text for accessibility:**
+```css
+.lifeline-float-main {
+  --lifeline-font-size-base: 1.125rem;     /* 18px instead of 16px */
+  --lifeline-line-height-normal: 1.75;     /* More relaxed spacing */
+  --lifeline-font-weight-normal: 500;      /* Slightly bolder */
+}
+```
+
+**Custom spacing:**
+```css
+.lifeline-float-main {
+  --lifeline-float-bottom-margin: var(--lifeline-space-xl);  /* 32px */
+  --lifeline-float-right-margin: var(--lifeline-space-lg);   /* 24px */
+  --lifeline-float-panel-padding: var(--lifeline-space-lg);  /* 24px */
+}
+```
+
+**Subtle shadows:**
+```css
+.lifeline-float-main {
+  --lifeline-float-shadow: var(--lifeline-shadow-sm);
+  --lifeline-float-shadow-hover: var(--lifeline-shadow-md);
+}
+```
+
+#### Per-Theme Customization
+
+Each theme automatically configures dozens of variables for a cohesive look:
+
+- **Calm** - Softer shadows, more rounded corners, relaxed spacing
+- **Contrast** - Bolder fonts, thicker borders, sharper edges for clarity
+- **Dark** - Layered shadows, modern radius, optimized for dark backgrounds
+- **Warm** - Friendly roundness, warm-toned shadows, inviting spacing
+- **Ocean** - Fluid curves, cool-toned shadows, wave-like styling
+- **Forest** - Organic roundness, natural shadows, calming aesthetics
+- **Purple** - Gentle curves, lavender-toned shadows, smooth transitions
+- **Neutral** - Professional, clean lines, subtle styling
+- **Auto** - Inherits from host site CSS variables
+
+#### Original Global Variables (Still Supported)
+
+For backward compatibility, the original simplified variables still work:
 
 ```css
 /*Global Widget Settings*/

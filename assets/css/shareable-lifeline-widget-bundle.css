@@ -10,41 +10,245 @@ Scoped Reset For Lifeline Widget
     margin: 0;
     padding: 0;
 
-/*Global Widget Settings (Default Theme)*/
+/* ========================================
+   GLOBAL COLOR PALETTE (Default Theme)
+   ======================================== */
   --lifeline-global-primary: rgb(0, 123, 255);
   --lifeline-global-secondary: rgb(51, 51, 51);
   --lifeline-global-accent: rgb(206, 206, 206);
-  --lifeline-global-border-base: 1px;
-  --lifeline-global-border-medium: calc(var(--lifeline-global-border-base) * 2);
-  --lifeline-global-border-large: calc(var(--lifeline-global-border-base) * 3);
+  --lifeline-global-success: #28a745;
+  --lifeline-global-warning: #ffc107;
+  --lifeline-global-danger: #dc3545;
+  --lifeline-global-info: #17a2b8;
 
-/*Float Widget Variables*/
+/* ========================================
+   TYPOGRAPHY
+   ======================================== */
+  /* Font Families */
+  --lifeline-font-primary: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --lifeline-font-heading: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --lifeline-font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  
+  /* Font Sizes */
+  --lifeline-font-size-xs: 0.75rem;    /* 12px */
+  --lifeline-font-size-sm: 0.875rem;   /* 14px */
+  --lifeline-font-size-base: 1rem;     /* 16px */
+  --lifeline-font-size-md: 1.125rem;   /* 18px */
+  --lifeline-font-size-lg: 1.25rem;    /* 20px */
+  --lifeline-font-size-xl: 1.5rem;     /* 24px */
+  --lifeline-font-size-2xl: 2rem;      /* 32px */
+  
+  /* Font Weights */
+  --lifeline-font-weight-light: 300;
+  --lifeline-font-weight-normal: 400;
+  --lifeline-font-weight-medium: 500;
+  --lifeline-font-weight-semibold: 600;
+  --lifeline-font-weight-bold: 700;
+  
+  /* Line Heights */
+  --lifeline-line-height-tight: 1.25;
+  --lifeline-line-height-normal: 1.5;
+  --lifeline-line-height-relaxed: 1.75;
+
+/* ========================================
+   SPACING SCALE
+   ======================================== */
+  --lifeline-space-xs: 0.25rem;   /* 4px */
+  --lifeline-space-sm: 0.5rem;    /* 8px */
+  --lifeline-space-md: 1rem;      /* 16px */
+  --lifeline-space-lg: 1.5rem;    /* 24px */
+  --lifeline-space-xl: 2rem;      /* 32px */
+  --lifeline-space-2xl: 3rem;     /* 48px */
+  --lifeline-space-3xl: 4rem;     /* 64px */
+
+/* ========================================
+   BORDER RADIUS
+   ======================================== */
+  --lifeline-radius-none: 0;
+  --lifeline-radius-sm: 0.25rem;   /* 4px */
+  --lifeline-radius-md: 0.5rem;    /* 8px */
+  --lifeline-radius-lg: 0.75rem;   /* 12px */
+  --lifeline-radius-xl: 1rem;      /* 16px */
+  --lifeline-radius-2xl: 1.5rem;   /* 24px */
+  --lifeline-radius-full: 9999px;  /* Fully rounded */
+  
+  /* Component-specific radius */
+  --lifeline-radius-button: var(--lifeline-radius-md);
+  --lifeline-radius-panel: var(--lifeline-radius-lg);
+  --lifeline-radius-bubble: var(--lifeline-radius-xl);
+  --lifeline-radius-input: var(--lifeline-radius-sm);
+
+/* ========================================
+   BORDERS
+   ======================================== */
+  --lifeline-border-width-thin: 1px;
+  --lifeline-border-width-medium: 2px;
+  --lifeline-border-width-thick: 3px;
+  --lifeline-border-width-heavy: 4px;
+  
+  --lifeline-border-style: solid;
+  --lifeline-border-color: var(--lifeline-global-accent);
+
+/* ========================================
+   OPACITY & TRANSPARENCY
+   ======================================== */
+  --lifeline-opacity-transparent: 0;
+  --lifeline-opacity-faint: 0.1;
+  --lifeline-opacity-light: 0.25;
+  --lifeline-opacity-medium: 0.5;
+  --lifeline-opacity-strong: 0.75;
+  --lifeline-opacity-opaque: 0.9;
+  --lifeline-opacity-full: 1;
+  
+  /* Component opacities */
+  --lifeline-opacity-panel-bg: 0.85;
+  --lifeline-opacity-overlay: 0.4;
+  --lifeline-opacity-disabled: 0.5;
+  --lifeline-opacity-hover: 0.8;
+
+/* ========================================
+   SHADOWS & ELEVATION
+   ======================================== */
+  --lifeline-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --lifeline-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  --lifeline-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+  --lifeline-shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  --lifeline-shadow-2xl: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  
+  /* Layered shadows for depth */
+  --lifeline-shadow-layered: 2px 4px 6px rgba(0,0,0,0.3), 4px 6px 10px rgba(0,0,0,0.2);
+  --lifeline-shadow-layered-strong: 2px 4px 12px rgba(0, 0, 0, 0.5), 4px 8px 24px rgba(0, 0, 0, 0.3);
+
+/* ========================================
+   TRANSITIONS & ANIMATIONS
+   ======================================== */
+  --lifeline-transition-fast: 150ms ease-in-out;
+  --lifeline-transition-base: 300ms ease-in-out;
+  --lifeline-transition-slow: 600ms ease-in-out;
+  --lifeline-transition-slower: 1000ms ease-in-out;
+  
+  /* Easing functions */
+  --lifeline-ease-in: cubic-bezier(0.4, 0, 1, 1);
+  --lifeline-ease-out: cubic-bezier(0, 0, 0.2, 1);
+  --lifeline-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+
+/* ========================================
+   Z-INDEX LAYERS
+   ======================================== */
+  --lifeline-z-base: 1;
+  --lifeline-z-dropdown: 1000;
+  --lifeline-z-sticky: 1020;
+  --lifeline-z-fixed: 1030;
+  --lifeline-z-modal-backdrop: 1040;
+  --lifeline-z-modal: 1050;
+  --lifeline-z-popover: 1060;
+  --lifeline-z-tooltip: 1070;
+  --lifeline-z-notification: 1080;
+  --lifeline-z-escape-button: 99999;
+
+/* ========================================
+   FLOAT WIDGET SPECIFIC VARIABLES
+   ======================================== */
+  /* Colors */
   --lifeline-float-button-bg: var(--lifeline-global-primary);
-  --lifeline-float-button-border: var(--lifeline-global-border-large) groove var(--lifeline-global-secondary);
-  --lifeline-float-shadow: 2px 4px 6px rgba(0,0,0,0.3), 4px 6px 10px rgba(0,0,0,0.2);
-  --lifeline-float-icon-pulse-interval: 15s;
   --lifeline-float-button-text: var(--lifeline-global-accent);
-  --lifeline-float-bubble-bg: var(--lifeline-global-accent);
-  --lifeline-float-bubble-border: var(--lifeline-global-border-medium) groove var(--lifeline-global-primary);
-  --lifeline-float-panel-width: 16.25rem;
-  --lifeline-float-panel-bg: rgba(175, 176, 177, 0.85);
+  --lifeline-float-button-border-color: var(--lifeline-global-secondary);
+  --lifeline-float-button-border-width: var(--lifeline-border-width-thick);
+  --lifeline-float-button-border-style: groove;
+  
+  --lifeline-float-panel-bg: rgba(175, 176, 177, var(--lifeline-opacity-panel-bg));
   --lifeline-float-panel-text: var(--lifeline-global-secondary);
+  
+  --lifeline-float-bubble-bg: var(--lifeline-global-accent);
+  --lifeline-float-bubble-text: var(--lifeline-global-secondary);
+  --lifeline-float-bubble-border-color: var(--lifeline-global-primary);
+  --lifeline-float-bubble-border-width: var(--lifeline-border-width-medium);
+  
+  /* Sizing */
+  --lifeline-float-button-size: 5rem;
+  --lifeline-float-icon-size: 3rem;
+  --lifeline-float-panel-width: 16.25rem;
+  --lifeline-float-panel-max-width: 90vw;
+  --lifeline-float-panel-max-height: 80vh;
+  
+  /* Spacing */
+  --lifeline-float-bottom-margin: var(--lifeline-space-2xl);
+  --lifeline-float-right-margin: var(--lifeline-space-md);
   --lifeline-float-panel-margin: 6.5rem;
-  --lifeline-float-transition: .6s ease-in-out;
-  --lifeline-float-icon-size: 5rem;
-  --lifeline-float-bottom-margin: 3rem;
-  --lifeline-float-right-margin: 1rem;
+  --lifeline-float-panel-padding: var(--lifeline-space-md);
+  --lifeline-float-button-padding: var(--lifeline-space-sm);
+  
+  /* Border Radius */
+  --lifeline-float-button-radius: var(--lifeline-radius-full);
+  --lifeline-float-panel-radius: var(--lifeline-radius-panel);
+  --lifeline-float-bubble-radius: var(--lifeline-radius-bubble);
+  
+  /* Shadows */
+  --lifeline-float-shadow: var(--lifeline-shadow-layered);
+  --lifeline-float-shadow-hover: var(--lifeline-shadow-xl);
+  
+  /* Animations */
+  --lifeline-float-transition: var(--lifeline-transition-slow);
+  --lifeline-float-icon-pulse-interval: 15s;
+  --lifeline-float-hover-lift: -2px;
 
-/*Banner Widget Variables*/
-  --lifeline-banner-width: 85%;
-  --lifeline-banner-bg: linear-gradient(#273533f2, #47607cdc); 
-  --lifeline-banner-text: var(--lifeline-global-accent);  
-  --lifeline-banner-border: var(--lifeline-global-border-medium) groove var(--lifeline-global-secondary);
-  --lifeline-banner-bottom: 0;    
+/* ========================================
+   BANNER WIDGET SPECIFIC VARIABLES
+   ======================================== */
+  /* Colors */
+  --lifeline-banner-bg: linear-gradient(#273533f2, #47607cdc);
+  --lifeline-banner-text: var(--lifeline-global-accent);
   --lifeline-banner-button-bg: var(--lifeline-global-secondary);
+  --lifeline-banner-button-text: var(--lifeline-global-accent);
+  --lifeline-banner-border-color: var(--lifeline-global-secondary);
+  --lifeline-banner-border-width: var(--lifeline-border-width-medium);
+  
+  /* Sizing */
+  --lifeline-banner-width: 85%;
+  --lifeline-banner-max-width: 1200px;
+  --lifeline-banner-min-height: 80px;
+  
+  /* Spacing */
+  --lifeline-banner-padding: var(--lifeline-space-lg);
+  --lifeline-banner-bottom: 0;
+  
+  /* Border Radius */
+  --lifeline-banner-radius: var(--lifeline-radius-none);
+  --lifeline-banner-button-radius: var(--lifeline-radius-button);
+  
+  /* Animations */
   --lifeline-banner-image-phonePop-Y: 25px;
   --lifeline-banner-image-phonePop-repeat: 2;
   --lifeline-banner-image-phonePop-idle-delay: 30s;
+
+/* ========================================
+   BUTTON SPECIFIC VARIABLES
+   ======================================== */
+  --lifeline-button-font-size: var(--lifeline-font-size-base);
+  --lifeline-button-font-weight: var(--lifeline-font-weight-medium);
+  --lifeline-button-padding-y: var(--lifeline-space-sm);
+  --lifeline-button-padding-x: var(--lifeline-space-md);
+  --lifeline-button-radius: var(--lifeline-radius-button);
+  --lifeline-button-transition: var(--lifeline-transition-base);
+  
+  /* Button sizes */
+  --lifeline-button-sm-font-size: var(--lifeline-font-size-sm);
+  --lifeline-button-sm-padding-y: var(--lifeline-space-xs);
+  --lifeline-button-sm-padding-x: var(--lifeline-space-sm);
+  
+  --lifeline-button-lg-font-size: var(--lifeline-font-size-lg);
+  --lifeline-button-lg-padding-y: var(--lifeline-space-md);
+  --lifeline-button-lg-padding-x: var(--lifeline-space-lg);
+
+/* ========================================
+   CHOICE/LINK SPECIFIC VARIABLES
+   ======================================== */
+  --lifeline-choice-bg: var(--lifeline-global-primary);
+  --lifeline-choice-text: white;
+  --lifeline-choice-bg-hover: var(--lifeline-global-secondary);
+  --lifeline-choice-padding: var(--lifeline-space-md);
+  --lifeline-choice-radius: var(--lifeline-radius-md);
+  --lifeline-choice-gap: var(--lifeline-space-sm);
 }
 
 /*====================================================
@@ -56,111 +260,239 @@ Theme Presets (Scoped to widget roots only)
 /* Calm Theme - Soft, friendly hues */
 .lifeline-float-main[data-theme="calm"],
 .lifeline-banner-main[data-theme="calm"] {
+  /* Colors */
   --lifeline-global-primary: #7ba7bc;
   --lifeline-global-secondary: #4a5859;
   --lifeline-global-accent: #e8f1f2;
-  --lifeline-float-button-bg: linear-gradient(135deg, #7ba7bc 0%, #9dc3d4 100%);
-  --lifeline-float-panel-bg: rgba(232, 241, 242, 0.92);
+  
+  /* Typography */
+  --lifeline-font-weight-normal: 400;
+  --lifeline-font-size-base: 1rem;
+  
+  /* Border Radius - Softer, more rounded */
+  --lifeline-radius-button: 0.75rem;
+  --lifeline-radius-panel: 1rem;
+  --lifeline-radius-bubble: 1.5rem;
+  
+  /* Opacity */
+  --lifeline-opacity-panel-bg: 0.92;
+  
+  /* Shadows - Softer, lighter */
   --lifeline-float-shadow: 2px 4px 8px rgba(123, 167, 188, 0.3), 4px 8px 16px rgba(74, 88, 89, 0.15);
+  --lifeline-float-shadow-hover: 4px 8px 16px rgba(123, 167, 188, 0.4), 8px 12px 24px rgba(74, 88, 89, 0.2);
+  
+  /* Component Colors */
+  --lifeline-float-button-bg: linear-gradient(135deg, #7ba7bc 0%, #9dc3d4 100%);
+  --lifeline-float-panel-bg: rgba(232, 241, 242, var(--lifeline-opacity-panel-bg));
+  --lifeline-float-panel-text: var(--lifeline-global-secondary);
   --lifeline-banner-bg: linear-gradient(135deg, #4a5859 0%, #7ba7bc 100%);
 }
 
 /* Contrast Theme - High-contrast AA/AAA emphasis */
 .lifeline-float-main[data-theme="contrast"],
 .lifeline-banner-main[data-theme="contrast"] {
+  /* Colors - Maximum contrast */
   --lifeline-global-primary: #0050a0;
   --lifeline-global-secondary: #000000;
   --lifeline-global-accent: #ffffff;
-  --lifeline-float-button-bg: #0050a0;
-  --lifeline-float-panel-bg: rgba(255, 255, 255, 0.98);
-  --lifeline-float-panel-text: #000000;
-  --lifeline-float-button-text: #ffffff;
+  
+  /* Typography - Bold for better readability */
+  --lifeline-font-weight-normal: 500;
+  --lifeline-font-weight-bold: 800;
+  --lifeline-line-height-normal: 1.6;
+  
+  /* Border Radius - Sharper edges for clarity */
+  --lifeline-radius-button: 0.25rem;
+  --lifeline-radius-panel: 0.5rem;
+  --lifeline-radius-bubble: 0.5rem;
+  
+  /* Borders - Thicker for visibility */
+  --lifeline-border-width-thin: 2px;
+  --lifeline-border-width-medium: 3px;
+  --lifeline-border-width-thick: 4px;
+  
+  /* Opacity */
+  --lifeline-opacity-panel-bg: 0.98;
+  
+  /* Shadows - Stronger for depth perception */
   --lifeline-float-shadow: 2px 4px 8px rgba(0, 0, 0, 0.4), 4px 8px 16px rgba(0, 0, 0, 0.25);
+  --lifeline-float-shadow-hover: 4px 8px 16px rgba(0, 0, 0, 0.5), 8px 12px 24px rgba(0, 0, 0, 0.3);
+  
+  /* Component Colors */
+  --lifeline-float-button-bg: var(--lifeline-global-primary);
+  --lifeline-float-button-text: var(--lifeline-global-accent);
+  --lifeline-float-panel-bg: rgba(255, 255, 255, var(--lifeline-opacity-panel-bg));
+  --lifeline-float-panel-text: var(--lifeline-global-secondary);
   --lifeline-banner-bg: linear-gradient(#000000, #0050a0);
-  --lifeline-banner-text: #ffffff;
+  --lifeline-banner-text: var(--lifeline-global-accent);
 }
 
 /* Neutral Theme - Gray/minimal brandless */
 .lifeline-float-main[data-theme="neutral"],
 .lifeline-banner-main[data-theme="neutral"] {
+  /* Colors - Professional gray palette */
   --lifeline-global-primary: #6c757d;
   --lifeline-global-secondary: #343a40;
   --lifeline-global-accent: #f8f9fa;
-  --lifeline-float-button-bg: linear-gradient(135deg, #6c757d 0%, #868e96 100%);
-  --lifeline-float-panel-bg: rgba(248, 249, 250, 0.9);
-  --lifeline-float-panel-text: #343a40;
+  
+  /* Border Radius - Clean, professional */
+  --lifeline-radius-button: 0.375rem;
+  --lifeline-radius-panel: 0.5rem;
+  
+  /* Opacity */
+  --lifeline-opacity-panel-bg: 0.9;
+  
+  /* Shadows - Subtle, professional */
   --lifeline-float-shadow: 2px 4px 6px rgba(108, 117, 125, 0.25), 4px 6px 12px rgba(52, 58, 64, 0.15);
+  --lifeline-float-shadow-hover: 4px 8px 12px rgba(108, 117, 125, 0.3), 8px 12px 20px rgba(52, 58, 64, 0.2);
+  
+  /* Component Colors */
+  --lifeline-float-button-bg: linear-gradient(135deg, #6c757d 0%, #868e96 100%);
+  --lifeline-float-panel-bg: rgba(248, 249, 250, var(--lifeline-opacity-panel-bg));
+  --lifeline-float-panel-text: var(--lifeline-global-secondary);
   --lifeline-banner-bg: linear-gradient(135deg, #343a40 0%, #6c757d 100%);
 }
 
 /* Dark Theme - Dark-friendly, layered, refined */
 .lifeline-float-main[data-theme="dark"],
 .lifeline-banner-main[data-theme="dark"] {
+  /* Colors - Modern dark palette */
   --lifeline-global-primary: #4a9eff;
   --lifeline-global-secondary: #1a1d23;
   --lifeline-global-accent: #e1e4e8;
-  --lifeline-float-button-bg: linear-gradient(135deg, #4a9eff 0%, #357abd 100%);
-  --lifeline-float-panel-bg: rgba(26, 29, 35, 0.95);
-  --lifeline-float-panel-text: #e1e4e8;
-  --lifeline-float-button-text: #ffffff;
-  --lifeline-float-bubble-bg: #2d333b;
+  
+  /* Border Radius - Modern, rounded */
+  --lifeline-radius-button: 0.625rem;
+  --lifeline-radius-panel: 1rem;
+  --lifeline-radius-bubble: 1.25rem;
+  
+  /* Opacity */
+  --lifeline-opacity-panel-bg: 0.95;
+  
+  /* Shadows - Layered, strong for dark backgrounds */
   --lifeline-float-shadow: 2px 4px 12px rgba(0, 0, 0, 0.5), 
                             4px 8px 24px rgba(0, 0, 0, 0.3),
                             0 0 0 1px rgba(255, 255, 255, 0.1);
+  --lifeline-float-shadow-hover: 4px 8px 20px rgba(0, 0, 0, 0.6), 
+                                  8px 16px 32px rgba(0, 0, 0, 0.4),
+                                  0 0 0 1px rgba(255, 255, 255, 0.15);
+  
+  /* Component Colors */
+  --lifeline-float-button-bg: linear-gradient(135deg, #4a9eff 0%, #357abd 100%);
+  --lifeline-float-button-text: #ffffff;
+  --lifeline-float-panel-bg: rgba(26, 29, 35, var(--lifeline-opacity-panel-bg));
+  --lifeline-float-panel-text: var(--lifeline-global-accent);
+  --lifeline-float-bubble-bg: #2d333b;
   --lifeline-banner-bg: linear-gradient(135deg, #1a1d23 0%, #2d333b 70%, #4a9eff 100%);
-  --lifeline-banner-text: #e1e4e8;
+  --lifeline-banner-text: var(--lifeline-global-accent);
   --lifeline-banner-button-bg: #2d333b;
 }
 
 /* Warm Theme - Warm, welcoming earth tones */
 .lifeline-float-main[data-theme="warm"],
 .lifeline-banner-main[data-theme="warm"] {
+  /* Colors - Warm, inviting palette */
   --lifeline-global-primary: #d97706;
   --lifeline-global-secondary: #78350f;
   --lifeline-global-accent: #fef3c7;
-  --lifeline-float-button-bg: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
-  --lifeline-float-panel-bg: rgba(254, 243, 199, 0.95);
-  --lifeline-float-panel-text: #78350f;
+  
+  /* Border Radius - Friendly, rounded */
+  --lifeline-radius-button: 0.75rem;
+  --lifeline-radius-panel: 1.125rem;
+  --lifeline-radius-bubble: 1.5rem;
+  
+  /* Opacity */
+  --lifeline-opacity-panel-bg: 0.95;
+  
+  /* Shadows - Warm-toned */
   --lifeline-float-shadow: 2px 4px 8px rgba(217, 119, 6, 0.3), 4px 8px 16px rgba(120, 53, 15, 0.15);
+  --lifeline-float-shadow-hover: 4px 8px 16px rgba(217, 119, 6, 0.4), 8px 12px 24px rgba(120, 53, 15, 0.2);
+  
+  /* Component Colors */
+  --lifeline-float-button-bg: linear-gradient(135deg, #d97706 0%, #f59e0b 100%);
+  --lifeline-float-panel-bg: rgba(254, 243, 199, var(--lifeline-opacity-panel-bg));
+  --lifeline-float-panel-text: var(--lifeline-global-secondary);
   --lifeline-banner-bg: linear-gradient(135deg, #78350f 0%, #d97706 100%);
 }
 
 /* Ocean Theme - Cool, serene blue-green tones */
 .lifeline-float-main[data-theme="ocean"],
 .lifeline-banner-main[data-theme="ocean"] {
+  /* Colors - Refreshing ocean palette */
   --lifeline-global-primary: #0891b2;
   --lifeline-global-secondary: #164e63;
   --lifeline-global-accent: #e0f2fe;
-  --lifeline-float-button-bg: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
-  --lifeline-float-panel-bg: rgba(224, 242, 254, 0.93);
-  --lifeline-float-panel-text: #164e63;
+  
+  /* Border Radius - Fluid, wave-like */
+  --lifeline-radius-button: 0.75rem;
+  --lifeline-radius-panel: 1rem;
+  --lifeline-radius-bubble: 1.5rem;
+  
+  /* Opacity */
+  --lifeline-opacity-panel-bg: 0.93;
+  
+  /* Shadows - Cool-toned */
   --lifeline-float-shadow: 2px 4px 8px rgba(8, 145, 178, 0.3), 4px 8px 16px rgba(22, 78, 99, 0.15);
+  --lifeline-float-shadow-hover: 4px 8px 16px rgba(8, 145, 178, 0.4), 8px 12px 24px rgba(22, 78, 99, 0.2);
+  
+  /* Component Colors */
+  --lifeline-float-button-bg: linear-gradient(135deg, #0891b2 0%, #06b6d4 100%);
+  --lifeline-float-panel-bg: rgba(224, 242, 254, var(--lifeline-opacity-panel-bg));
+  --lifeline-float-panel-text: var(--lifeline-global-secondary);
   --lifeline-banner-bg: linear-gradient(135deg, #164e63 0%, #0891b2 100%);
 }
 
 /* Forest Theme - Natural green tones */
 .lifeline-float-main[data-theme="forest"],
 .lifeline-banner-main[data-theme="forest"] {
+  /* Colors - Calming nature palette */
   --lifeline-global-primary: #059669;
   --lifeline-global-secondary: #064e3b;
   --lifeline-global-accent: #d1fae5;
-  --lifeline-float-button-bg: linear-gradient(135deg, #059669 0%, #10b981 100%);
-  --lifeline-float-panel-bg: rgba(209, 250, 229, 0.93);
-  --lifeline-float-panel-text: #064e3b;
+  
+  /* Border Radius - Organic, natural */
+  --lifeline-radius-button: 0.625rem;
+  --lifeline-radius-panel: 0.875rem;
+  --lifeline-radius-bubble: 1.25rem;
+  
+  /* Opacity */
+  --lifeline-opacity-panel-bg: 0.93;
+  
+  /* Shadows - Natural, soft */
   --lifeline-float-shadow: 2px 4px 8px rgba(5, 150, 105, 0.3), 4px 8px 16px rgba(6, 78, 59, 0.15);
+  --lifeline-float-shadow-hover: 4px 8px 16px rgba(5, 150, 105, 0.4), 8px 12px 24px rgba(6, 78, 59, 0.2);
+  
+  /* Component Colors */
+  --lifeline-float-button-bg: linear-gradient(135deg, #059669 0%, #10b981 100%);
+  --lifeline-float-panel-bg: rgba(209, 250, 229, var(--lifeline-opacity-panel-bg));
+  --lifeline-float-panel-text: var(--lifeline-global-secondary);
   --lifeline-banner-bg: linear-gradient(135deg, #064e3b 0%, #059669 100%);
 }
 
 /* Purple Theme - Calming purple/lavender */
 .lifeline-float-main[data-theme="purple"],
 .lifeline-banner-main[data-theme="purple"] {
+  /* Colors - Soothing lavender palette */
   --lifeline-global-primary: #7c3aed;
   --lifeline-global-secondary: #5b21b6;
   --lifeline-global-accent: #ede9fe;
-  --lifeline-float-button-bg: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 100%);
-  --lifeline-float-panel-bg: rgba(237, 233, 254, 0.93);
-  --lifeline-float-panel-text: #5b21b6;
+  
+  /* Border Radius - Gentle, smooth */
+  --lifeline-radius-button: 0.875rem;
+  --lifeline-radius-panel: 1.25rem;
+  --lifeline-radius-bubble: 1.75rem;
+  
+  /* Opacity */
+  --lifeline-opacity-panel-bg: 0.93;
+  
+  /* Shadows - Purple-toned */
   --lifeline-float-shadow: 2px 4px 8px rgba(124, 58, 237, 0.3), 4px 8px 16px rgba(91, 33, 182, 0.15);
+  --lifeline-float-shadow-hover: 4px 8px 16px rgba(124, 58, 237, 0.4), 8px 12px 24px rgba(91, 33, 182, 0.2);
+  
+  /* Component Colors */
+  --lifeline-float-button-bg: linear-gradient(135deg, #7c3aed 0%, #8b5cf6 100%);
+  --lifeline-float-panel-bg: rgba(237, 233, 254, var(--lifeline-opacity-panel-bg));
+  --lifeline-float-panel-text: var(--lifeline-global-secondary);
   --lifeline-banner-bg: linear-gradient(135deg, #5b21b6 0%, #7c3aed 100%);
 }
 
@@ -171,6 +503,9 @@ Theme Presets (Scoped to widget roots only)
   --lifeline-global-primary: var(--color-primary, var(--brand-primary, rgb(0, 123, 255)));
   --lifeline-global-secondary: var(--color-secondary, var(--brand-secondary, rgb(51, 51, 51)));
   --lifeline-global-accent: var(--color-accent, var(--brand-accent, rgb(206, 206, 206)));
+  
+  /* Use default sizing and spacing */
+  /* Typography, borders, and other properties inherit from host or use defaults */
 }
 
 /*====================================================
