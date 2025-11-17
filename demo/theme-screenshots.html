@@ -3,91 +3,166 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Lifeline Widget - Theme Screenshots</title>
+    <title>Theme Screenshot Generator</title>
     <link rel="stylesheet" href="../assets/css/shareable-lifeline-widget-bundle.css">
     <style>
         body {
             margin: 0;
-            padding: 20px;
-            font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            padding: 0;
             background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
         }
-        .container {
-            max-width: 700px;
-            background: white;
-            padding: 3rem;
-            border-radius: 16px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        
+        .screenshot-container {
+            width: 1280px;
+            height: 720px;
+            position: relative;
         }
-        h1 { 
-            color: #333; 
-            margin-top: 0;
-            font-size: 2rem;
-            margin-bottom: 1rem;
-        }
-        p { 
-            color: #666; 
-            line-height: 1.8;
-            font-size: 1.1rem;
-        }
-        .theme-info {
-            background: #f8f9fa;
-            padding: 1.5rem;
+        
+        .instructions {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
             border-radius: 8px;
-            margin-top: 1.5rem;
+            max-width: 400px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        
+        .instructions h2 {
+            margin-top: 0;
+            color: #333;
+        }
+        
+        .theme-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        
+        .theme-buttons button {
+            padding: 10px 16px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s ease;
+        }
+        
+        .theme-buttons button:hover {
+            background: #5568d3;
+            transform: translateY(-2px);
+        }
+        
+        .theme-buttons button.active {
+            background: #28a745;
+        }
+        
+        .current-theme {
+            margin-top: 15px;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 4px;
             border-left: 4px solid #667eea;
         }
-        .theme-name {
-            font-size: 1.5rem;
-            font-weight: 600;
+        
+        .current-theme strong {
             color: #667eea;
-            margin: 0;
+        }
+        
+        /* Force widget to be open and visible */
+        .lifeline-float-panel {
+            display: block !important;
+            opacity: 1 !important;
+            visibility: visible !important;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <h1>📱 Lifeline Crisis Support Widget</h1>
-        <p>This widget provides instant access to crisis resources and mental health support. Click the floating button in the bottom-right corner to explore the features.</p>
-        <div class="theme-info">
-            <p class="theme-name" id="current-theme">Default Theme</p>
+    <div class="screenshot-container">
+        <div class="instructions">
+            <h2>Theme Screenshot Generator</h2>
+            <p><strong>Instructions:</strong></p>
+            <ol>
+                <li>Click a theme button below</li>
+                <li>The widget will apply the theme colors</li>
+                <li>Take a screenshot (1280x720)</li>
+                <li>Save as <code>theme-{name}.png</code></li>
+            </ol>
+            
+            <div class="theme-buttons">
+                <button onclick="applyTheme('default')">Default</button>
+                <button onclick="applyTheme('calm')">Calm</button>
+                <button onclick="applyTheme('contrast')">Contrast</button>
+                <button onclick="applyTheme('neutral')">Neutral</button>
+                <button onclick="applyTheme('dark')">Dark</button>
+                <button onclick="applyTheme('warm')">Warm</button>
+                <button onclick="applyTheme('ocean')">Ocean</button>
+                <button onclick="applyTheme('forest')">Forest</button>
+                <button onclick="applyTheme('purple')">Purple</button>
+            </div>
+            
+            <div class="current-theme">
+                <strong>Current Theme:</strong> <span id="currentThemeName">default</span>
+            </div>
         </div>
     </div>
-
-    <!-- Include the widget container -->
-    <div id="lifeline-float-widget-container"></div>
-
+    
+    <!-- Widget HTML -->
+    <div class="lifeline-float-main" data-theme="default" id="widgetContainer">
+        <button class="lifeline-float-icon" aria-label="Open Resources">
+            <img src="../assets/images/lifeline-float-icon.svg" alt="">
+        </button>
+        
+        <div class="lifeline-float-panel" style="display: block; opacity: 1; visibility: visible;">
+            <button class="lifeline-float-panel-close-btn" aria-label="Close Panel">
+                <svg class="lifeline-float-panel-close-icon" fill="currentColor" viewBox="0 0 24 24">
+                    <path d="M12,2A10,10,0,1,0,22,12,10,10,0,0,0,12,2Zm3.71,12.29a1,1,0,0,1,0,1.42,1,1,0,0,1-1.42,0L12,13.42,9.71,15.71a1,1,0,0,1-1.42,0,1,1,0,0,1,0-1.42L10.58,12,8.29,9.71A1,1,0,0,1,9.71,8.29L12,10.58l2.29-2.29a1,1,0,0,1,1.42,1.42L13.42,12Z"></path>
+                </svg>
+            </button>
+            
+            <div class="lifeline-float-step active">
+                <p class="lifeline-float-message">What's Going On? I'm Here To Find Help For Whatever You May Be Going Through.</p>
+                <button class="lifeline-float-link">I'm feeling suicidal</button>
+                <button class="lifeline-float-link">Unsafe living situation</button>
+                <button class="lifeline-float-link">Worried about someone</button>
+            </div>
+        </div>
+    </div>
+    
     <script src="../assets/js/shareable-lifeline-widget-bundle.js"></script>
-    <script src="../assets/js/dynamic-widget-loader.js"></script>
     <script>
-        // This will be set by query parameter for screenshots
-        const urlParams = new URLSearchParams(window.location.search);
-        const themeParam = urlParams.get('theme') || 'default';
+        function applyTheme(themeName) {
+            const widget = document.getElementById('widgetContainer');
+            const themeDisplay = document.getElementById('currentThemeName');
+            
+            // Remove active class from all buttons
+            document.querySelectorAll('.theme-buttons button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            
+            // Add active class to clicked button
+            event.target.classList.add('active');
+            
+            // Apply theme
+            widget.setAttribute('data-theme', themeName);
+            themeDisplay.textContent = themeName;
+            
+            console.log('Applied theme:', themeName);
+        }
         
-        window.LifelineWidgetConfig = {
-            theme: themeParam
-        };
-        
-        // Update theme display
-        setTimeout(() => {
-            const themes = {
-                'default': 'Default Theme - Professional Blue',
-                'calm': 'Calm Theme - Soft Teal',
-                'contrast': 'Contrast Theme - WCAG AAA Navy',
-                'neutral': 'Neutral Theme - Minimal Gray',
-                'dark': 'Dark Theme - Purple Dark Mode',
-                'warm': 'Warm Theme - Orange Earth Tones',
-                'ocean': 'Ocean Theme - Cool Blues',
-                'forest': 'Forest Theme - Natural Green',
-                'purple': 'Purple Theme - Calming Lavender',
-                'auto': 'Auto Theme - Site-Adaptive'
-            };
-            document.getElementById('current-theme').textContent = themes[themeParam] || themes['default'];
-        }, 500);
+        // Initialize with default theme
+        window.addEventListener('DOMContentLoaded', function() {
+            console.log('Page loaded, widget should be visible');
+        });
     </script>
 </body>
 </html>
