@@ -1,0 +1,176 @@
+{
+  "food-assistance": {
+    "title": "Food Assistance",
+    "description": "Find places that provide meals, groceries, and other food support.",
+    "resources": [
+      {
+        "id": "soup-kitchens",
+        "title": "Soup Kitchens & Meal Programs",
+        "type": "directory"
+      },
+      {
+        "id": "food-pantries",
+        "title": "Food Pantries",
+        "type": "directory"
+      },
+      {
+        "id": "community-meals",
+        "title": "Community Meals",
+        "type": "directory"
+      }
+    ]
+  },
+  "shelter": {
+    "title": "Shelter & Safe Places To Stay",
+    "description": "Find temporary shelter options and emergency housing support.",
+    "resources": [
+      {
+        "id": "emergency-shelters",
+        "title": "Emergency Shelters",
+        "type": "directory"
+      },
+      {
+        "id": "day-shelters",
+        "title": "Day Shelters & Drop-In Centers",
+        "type": "directory"
+      },
+      {
+        "id": "overnight-shelters",
+        "title": "Night Shelters",
+        "type": "directory"
+      },
+      {
+        "id": "warming-centers",
+        "title": "Weather Emergency Shelters",
+        "type": "directory"
+      }
+    ]
+  },
+  "healthcare": {
+    "title": "Healthcare & Medical Support",
+    "description": "Find healthcare services that may assist people experiencing homelessness or financial hardship.",
+    "resources": [
+      {
+        "id": "community-clinics",
+        "title": "Community Health Clinics",
+        "type": "directory"
+      },
+      {
+        "id": "free-low-cost-medical",
+        "title": "Free or Low-Cost Medical Care",
+        "type": "directory"
+      },
+      {
+        "id": "mental-health-care",
+        "title": "Mental Health Services",
+        "type": "category-link",
+        "category": "mental-health"
+      },
+      {
+        "id": "mobile-clinics",
+        "title": "Mobile Health Clinics",
+        "type": "directory"
+      }
+    ]
+  },
+  "connectivity": {
+    "title": "Internet & Communication Access",
+    "description": "Find places where you may be able to access Wi-Fi, charging, and technology resources.",
+    "resources": [
+      {
+        "id": "wifi-hubs",
+        "title": "Free Wi-Fi Locations",
+        "type": "directory"
+      },
+      {
+        "id": "computer-access",
+        "title": "Computer & Technology Access",
+        "type": "directory"
+      },
+      {
+        "id": "phone-access",
+        "title": "Phone Charging & Communication Services",
+        "type": "directory"
+      }
+    ]
+  },
+  "basic-needs": {
+    "title": "Basic Needs Support",
+    "description": "Find additional resources that can help with daily needs.",
+    "resources": [
+      {
+        "id": "hygiene-services",
+        "title": "Hygiene & Personal Care",
+        "type": "directory"
+      },
+      {
+        "id": "laundry-services",
+        "title": "Laundry Services",
+        "type": "directory"
+      },
+      {
+        "id": "clothing-assistance",
+        "title": "Clothing Assistance",
+        "type": "directory"
+      },
+      {
+        "id": "storage-services",
+        "title": "Storage & Belongings Assistance",
+        "type": "directory"
+      }
+    ]
+  },
+  "employment": {
+    "title": "Employment & Financial Support",
+    "description": "Find services that can help with employment, income, and stability.",
+    "resources": [
+      {
+        "id": "job-assistance",
+        "title": "Job Search Assistance",
+        "type": "directory"
+      },
+      {
+        "id": "resume-help",
+        "title": "Resume & Career Support",
+        "type": "directory"
+      },
+      {
+        "id": "financial-assistance",
+        "title": "Financial Assistance Programs",
+        "type": "directory"
+      }
+    ]
+  },
+  "transportation": {
+    "title": "Transportation Assistance",
+    "description": "Find transportation resources that may help you reach services, appointments, or employment.",
+    "resources": [
+      {
+        "id": "public-transit-help",
+        "title": "Public Transportation Assistance",
+        "type": "directory"
+      },
+      {
+        "id": "medical-transportation",
+        "title": "Medical Transportation",
+        "type": "directory"
+      }
+    ]
+  },
+  "navigation": {
+    "title": "Finding Local Resources",
+    "description": "Connect with organizations that help identify available services in your area.",
+    "resources": [
+      {
+        "id": "211",
+        "title": "211 Community Resource Line",
+        "type": "national-resource"
+      },
+      {
+        "id": "local-resource-search",
+        "title": "Search Local Resources",
+        "type": "directory"
+      }
+    ]
+  }
+}

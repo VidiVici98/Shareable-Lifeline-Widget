@@ -1,0 +1,227 @@
+{
+  "version": "1.0",
+  "startStep": "start",
+
+  "steps": {
+    "start": {
+      "message": "I'm here to help you find support and resources. What would be most helpful right now?",
+      "options": [
+        {
+          "label": "I'm having thoughts of suicide or self-harm",
+          "next": "mental-health-crisis"
+        },
+        {
+          "label": "I'm worried about someone else",
+          "next": "worried-about-someone"
+        },
+        {
+          "label": "I don't feel safe where I live",
+          "next": "unsafe-living"
+        },
+        {
+          "label": "I need help with housing, food, or basic needs",
+          "next": "basic-needs"
+        },
+        {
+          "label": "I'm struggling with substance use",
+          "next": "substance-use"
+        },
+        {
+          "label": "I need someone to talk to",
+          "next": "emotional-support"
+        }
+      ]
+    },
+
+    "mental-health-crisis": {
+      "message": "If you are thinking about harming yourself or feel like you may be in immediate danger, support is available right now.",
+      "resources": [
+        {
+          "category": "mental-health",
+          "group": "crisis"
+        }
+      ],
+      "options": [
+        {
+          "label": "Find ongoing mental health support",
+          "next": "mental-health-support"
+        }
+      ],
+      "back": "start"
+    },
+
+    "mental-health-support": {
+      "message": "Finding the right support can make things feel more manageable. Here are options for connecting with people who can help.",
+      "resources": [
+        {
+          "category": "mental-health",
+          "group": "support"
+        }
+      ],
+      "back": "start"
+    },
+
+    "worried-about-someone": {
+      "message": "It can be difficult when someone you care about is struggling. What kind of support are you looking for?",
+      "options": [
+        {
+          "label": "I'm concerned about their mental health",
+          "next": "mental-health-crisis"
+        },
+        {
+          "label": "I'm concerned about substance use",
+          "next": "substance-use"
+        },
+        {
+          "label": "I need guidance on how to help someone",
+          "resources": [
+            {
+              "category": "mental-health",
+              "group": "helping-someone"
+            }
+          ]
+        }
+      ],
+      "back": "start"
+    },
+
+    "unsafe-living": {
+      "message": "Everyone deserves a safe place to live. What kind of situation are you dealing with?",
+      "options": [
+        {
+          "label": "Domestic violence or relationship safety",
+          "next": "domestic-violence"
+        },
+        {
+          "label": "I don't have stable housing",
+          "next": "homelessness"
+        },
+        {
+          "label": "My home situation is unsafe for another reason",
+          "resources": [
+            {
+              "category": "homelessness",
+              "group": "emergency"
+            }
+          ]
+        }
+      ],
+      "back": "start"
+    },
+
+    "domestic-violence": {
+      "message": "Your safety matters. Support is available for people experiencing unsafe or abusive situations.",
+      "resources": [
+        {
+          "category": "domestic-violence",
+          "group": "support"
+        }
+      ],
+      "back": "start"
+    },
+
+    "homelessness": {
+      "message": "Finding immediate support can be overwhelming. Here are resources that may help with housing and stability.",
+      "options": [
+        {
+          "label": "Emergency shelter or housing",
+          "resources": [
+            {
+              "category": "homelessness",
+              "group": "housing"
+            }
+          ]
+        },
+        {
+          "label": "Food assistance",
+          "resources": [
+            {
+              "category": "homelessness",
+              "group": "food"
+            }
+          ]
+        },
+        {
+          "label": "Transportation or basic needs",
+          "resources": [
+            {
+              "category": "homelessness",
+              "group": "basic-needs"
+            }
+          ]
+        }
+      ],
+      "back": "start"
+    },
+
+    "basic-needs": {
+      "message": "Let's find resources that can help with essential needs.",
+      "options": [
+        {
+          "label": "Food assistance",
+          "resources": [
+            {
+              "category": "homelessness",
+              "group": "food"
+            }
+          ]
+        },
+        {
+          "label": "Housing assistance",
+          "resources": [
+            {
+              "category": "homelessness",
+              "group": "housing"
+            }
+          ]
+        },
+        {
+          "label": "Financial or community assistance",
+          "resources": [
+            {
+              "category": "homelessness",
+              "group": "community"
+            }
+          ]
+        }
+      ],
+      "back": "start"
+    },
+
+    "substance-use": {
+      "message": "Support is available for people affected by substance use, whether you're looking for help for yourself or someone else.",
+      "options": [
+        {
+          "label": "I need immediate support",
+          "resources": [
+            {
+              "category": "substance-abuse",
+              "group": "crisis"
+            }
+          ]
+        },
+        {
+          "label": "Treatment and recovery resources",
+          "resources": [
+            {
+              "category": "substance-abuse",
+              "group": "recovery"
+            }
+          ]
+        }
+      ],
+      "back": "start"
+    },
+
+    "emotional-support": {
+      "message": "Sometimes having someone to talk with can help. Here are ways to connect with support.",
+      "resources": [
+        {
+          "category": "mental-health",
+          "group": "support"
+        }
+      ],
+      "back": "start"
+    }
+  }
+}
