@@ -1,135 +1,358 @@
-
 <!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="A Demo Webpage Intended To Showcase The Various Components Of The Shareable Lifeline Web-Widget In An Example Configuration.">
+    <meta name="description" content="A demonstration of the Shareable Lifeline Widget, an open-source toolkit designed to help websites connect visitors with community support resources.">
     <meta name="author" content="Modern Warrior School LLC">
     <title>Shareable Lifeline Widget Demo</title>
-<!--
-------------------------------
+<!--------------------------------
 Demo Page and Widget CSS
-------------------------------
--->     <link rel="preconnect" href="https://fonts.googleapis.com">
+-------------------------------->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="demo-assets/demo-css/demo-page.css">
     <link rel="stylesheet" href="../assets/css/shareable-lifeline-widget-bundle.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intro.js/minified/introjs.min.css">
   </head>
-<!--
-------------------------------
+<body>
+<!--------------------------------
 Demo Sticky Nav Header
-------------------------------
--->
-  <header class="widget-demo-header-area">
-        <nav class="widget-demo-main-nav">
-          <!-- ***** Menu ***** -->
-          <ul class="widget-demo-nav">
-            <li><a>Home</a></li>
-            <li><a> Services</a></li>
-            <li><a>About</a></li>
-            <li><a>Contact</a></li>        
-          </ul>
-        </nav>
-  </header>
-<!--
-------------------------------
+-------------------------------->
+<header class="widget-demo-header-area">
+  <nav class="widget-demo-main-nav">
+    <ul class="widget-demo-nav">
+      <li><button id="customize">Customize</button></li>
+      <li><button id="start-demo-tour">Interactive Demo</button></li>
+      <li><button id="docs">Documentation</button></li>
+    </ul>
+  </nav>
+</header>
+<!--------------------------------
 Demo Static Header
-------------------------------
--->
-  <div class="widget-demo-page-heading">
-        <div class="widget-demo-static-header-offset">
-          <div class="widget-demo-top-text widget-demo-header-text">
-            <h2>A Modular Crisis Intervention Toolkit</h2>
-          </div>
-        </div>
-  </div>
-<!--
-------------------------------
-Demo Floating Info Cards
-------------------------------
--->
-  <div class="widget-demo-cards">
-  <div class="widget-demo-card-container">
-    <div class="widget-demo-info-card">
-      <h3>Modular Components</h3>
-      <p>Use just the parts you need—banner, float, and more—all without breaking your site's layout.</p>
-    </div>
-    <div class="widget-demo-info-card">
-      <h3>Zero Style Hijacking</h3>
-      <p>Our widget respects your site’s design. It blends in or stands out, depending on your preference.</p>
-    </div>
-    <div class="widget-demo-info-card">
-      <h3>Install & Customize in Minutes</h3>
-      <p>Drop it into your site with just a few lines of code, no frameworks or extra dependencies required.</p>
+-------------------------------->
+<div class="widget-demo-page-heading">
+  <div class="widget-demo-static-header-offset">
+    <div class="widget-demo-top-text widget-demo-header-text">
+      <h1>A Simple Way To Connect People With Support</h1>
+      <p>The Shareable Lifeline Widget helps websites provide quick access
+        to food assistance, shelter information, healthcare services,
+        crisis support, and other community resources.</p>
     </div>
   </div>
 </div>
-<!--
-------------------------------
+<!--------------------------------
+Demo Floating Info Cards
+-------------------------------->
+<section id="features" class="widget-demo-cards">
+  <div class="widget-demo-card-container">
+    <div class="widget-demo-info-card">
+      <h3>Accessible By Design</h3>
+      <p>Help visitors discover important community resources through
+        simple, organized, and approachable interfaces.</p>
+    </div>
+    <div class="widget-demo-info-card">
+      <h3>Built For Any Website</h3>
+      <p>Lightweight, framework-independent components designed to integrate
+        without overriding your site's existing design.</p>
+    </div>
+    <div class="widget-demo-info-card">
+      <h3>Free & Customizable</h3>
+      <p>Use only the components you need. Extend, modify, and redistribute
+        the toolkit freely under the CC0 public domain license.</p>
+    </div>
+  </div>
+</section>
+<!--------------------------------
 Demo Text Section
-------------------------------
--->
-<div class="widget-demo-text-section">
+-------------------------------->
+<section class="widget-demo-text-section">
   <div class="widget-demo-text-content">
     <hr>
     <div class="widget-demo-text-content-inner">
-      <h2>Why It Matters</h2>
-      <p>Making mental health resources more available online can save lives, but site owners shouldn't have to choose between supporting thier patrons and preseving thier site's design or performance.This toolkit helps bridge that gap queitly, respectfully, and effectively without the need to develop these assets from scratch.</p>       <p><strong>What Responsibility Looks Like</strong></p>
-      <p>No one expects you to be personally accountable for everyone in need, but this modular toolkit makes it easy to make life saving resources more accessible on your existing website.
-      Built with ease of integration in mind, we included thorough documentaion on how to install and customize our widget components for your site. You are free to use any or all of our pre-configured building blocks without attribution, even for commercial purposes (CC0 1.0 Public Domain).</p>
+      <h2>Making Help Easier To Find</h2>
+      <p>When someone is searching for assistance, finding the right resource
+        can be overwhelming. Websites are often trusted points of contact
+        within communities, organizations, and businesses.</p>
+      <p>The Shareable Lifeline Widget helps transform those websites into
+        additional pathways toward support by making important information
+        easier to discover.</p>
+      <h2 id="resources">Resource Categories</h2>
+      <p>
+        The widget is designed to organize community resources into clear,
+        easy-to-understand categories such as:
+      </p>
+      <ul>
+        <li>
+          <strong>Food Assistance</strong><br>
+          Food pantries, soup kitchens, meal programs, and community kitchens.
+        </li>
+        <li>
+          <strong>Shelter & Housing</strong><br>
+          Emergency shelters, transitional housing, and housing assistance.
+        </li>
+        <li>
+          <strong>Healthcare</strong><br>
+          Clinics, medical assistance programs, and community health services.
+        </li>
+        <li>
+          <strong>Connectivity</strong><br>
+          Public WiFi locations, technology access, and digital resources.
+        </li>
+        <li>
+          <strong>Crisis Support</strong><br>
+          Immediate support options and emergency assistance contacts.
+        </li>
+      </ul>
+      <h2>Designed For Community Websites</h2>
+      <p>
+        Libraries, nonprofits, small businesses, healthcare providers,
+        schools, and community organizations can use the widget to provide
+        additional value to visitors without changing the purpose of their
+        existing website.
+      </p>
+      <p>
+        No organization can solve every challenge alone. However, making
+        reliable information easier to find can help people take the next
+        step toward the support they need.
+      </p>
     </div>
     <hr>
   </div>
-</div>
-<br>
-<!--
-------------------------------
+</section>
+<!--------------------------------
 Demo Footer
-------------------------------
--->
-  <footer>
-      <div class="row">
-        <div class="widget-demo-footer-columns">
-          <h4>Get Involved; Save A Life</h4>
-          <div>
-            <p>Use Our Free, Open-Source Widgets To Make Help More Accessible For Those Who Need It.</p>
-          </div>
+-------------------------------->
+<footer>
+  <div class="row">
+    <div class="widget-demo-footer-columns">
+      <h4>Help Make Resources Easier To Find</h4>
+      <div>
+        <p>
+          The Shareable Lifeline Widget is free, open-source software
+          created to help organizations connect people with available
+          community resources.
+        </p>
+      </div>
+    </div>
+    <div id="contact" class="widget-demo-footer-columns">
+      <div class="widget-demo-contact-us">
+        <h4>Project Information</h4>
+        <a href="mailto:instructorhickman98@gmail.com">
+          Contact Developer</a>
+        <a href="https://github.com/VidiVici98/Shareable-Lifeline-Widget">
+          View Source On GitHub</a>
+      </div>
+    </div>
+  </div>
+  <div class="widget-demo-sub-footer">
+    <p>
+      Copyright © 2026 Bryan G. Hickman |  All Rights Reserved</p>
+  </div>
+</footer>
+<!--------------------------------
+Float Widget Container
+-------------------------------->
+<div id="lifeline-float-widget-container" data-intro="This is the floating widget launcher that stays on the page and provides quick access to the Shareable Lifeline Widget." data-step="1"></div>
+<!--------------------------------
+Banner Widget Container
+-------------------------------->
+<div id="lifeline-banner-widget-container"></div>
+<!--------------------------------
+Customization Modal
+-------------------------------->
+<div id="lifeline-customization-modal-container" class="hidden">
+
+  <div class="lifeline-modal-overlay"></div>
+
+  <div class="lifeline-customization-modal" role="dialog" aria-modal="true" aria-labelledby="lifeline-customization-title">
+
+    <header class="lifeline-modal-header">
+      <div>
+        <h2 id="lifeline-customization-title">
+          Customize Your Widget
+        </h2>
+
+        <p>
+          Preview your changes in real time.
+        </p>
+      </div>
+
+      <button
+        type="button"
+        class="lifeline-modal-close"
+        aria-label="Close Customization Window">
+        ✕
+      </button>
+    </header>
+
+    <div class="lifeline-modal-body">
+
+      <!-- ================================================= -->
+      <!-- Theme -->
+      <!-- ================================================= -->
+
+      <section class="lifeline-custom-section">
+
+        <h3>Appearance</h3>
+
+        <div class="lifeline-control">
+
+          <label for="theme-select">
+            Theme
+          </label>
+
+          <select id="theme-select">
+
+            <option>Light</option>
+            <option>Dark</option>
+            <option>System</option>
+
+          </select>
+
         </div>
 
-            <div class="widget-demo-footer-columns">
-              <div class="widget-demo-contact-us">
-                <h4>Contact Widget Developer</h4>
-                <a href="mailto:CustomerService@ModrenWarriorSchool.com">CustomerService</a>
-                <a href="https://github.com/VidiVici98/Shareable-Lifeline-Widget">Or Download From GitHub Here</a>
-              </div>
-            </div>
-          </div>
-          <div class="widget-demo-sub-footer">
-            <p>Copyright © 2025 Modern Warrior School LLC,  CC0 1.0 Public Domain.</p>
-          </div>
+        <div class="lifeline-control">
+
+          <label for="style-select">
+            Widget Style
+          </label>
+
+          <select id="style-select">
+
+            <option>Modern</option>
+            <option>Minimal</option>
+            <option>Rounded</option>
+            <option>Flat</option>
+
+          </select>
+
         </div>
-      </div>
-  </footer>
-<!--
-------------------------------
-Float Widget Container
-------------------------------
--->
-<div id="lifeline-float-widget-container"></div>
-<!--
-------------------------------
-Banner Widget Container
-------------------------------
--->
-<div id="lifeline-banner-widget-container"></div>  
-<!--
-------------------------------
+
+        <div class="lifeline-control">
+
+          <label for="accent-color">
+            Accent Color
+          </label>
+
+          <input
+            id="accent-color"
+            type="color"
+            value="#4f7cff">
+
+        </div>
+
+      </section>
+
+      <!-- ================================================= -->
+      <!-- Layout -->
+      <!-- ================================================= -->
+
+      <section class="lifeline-custom-section">
+
+        <h3>Layout</h3>
+
+        <label class="lifeline-switch">
+
+          <input type="checkbox" checked>
+
+          <span>Show Header</span>
+
+        </label>
+
+        <label class="lifeline-switch">
+
+          <input type="checkbox" checked>
+
+          <span>Show Footer</span>
+
+        </label>
+
+        <label class="lifeline-switch">
+
+          <input type="checkbox">
+
+          <span>Compact Mode</span>
+
+        </label>
+
+      </section>
+
+      <!-- ================================================= -->
+      <!-- Behavior -->
+      <!-- ================================================= -->
+
+      <section class="lifeline-custom-section">
+
+        <h3>Behavior</h3>
+
+        <label class="lifeline-switch">
+
+          <input type="checkbox" checked>
+
+          <span>Enable Animations</span>
+
+        </label>
+
+        <label class="lifeline-switch">
+
+          <input type="checkbox">
+
+          <span>Auto Expand</span>
+
+        </label>
+
+        <label class="lifeline-switch">
+
+          <input type="checkbox" checked>
+
+          <span>Floating Action Button</span>
+
+        </label>
+
+      </section>
+
+      <!-- ================================================= -->
+      <!-- Advanced -->
+      <!-- ================================================= -->
+
+      <section class="lifeline-custom-section">
+
+        <h3>Advanced</h3>
+
+        <button type="button">
+          Reset to Defaults
+        </button>
+
+        <button type="button">
+          Export Configuration
+        </button>
+
+      </section>
+
+    </div>
+
+    <footer class="lifeline-modal-footer">
+
+      <button type="button">
+        Cancel
+      </button>
+
+      <button type="button" class="primary">
+        Apply Changes
+      </button>
+
+    </footer>
+
+  </div>
+
+</div>
+<!--------------------------------
 Demo Page and Widget Scripts
-------------------------------
--->
-  <script src="demo-assets/demo-js/demo-page.js"></script>
-  <script src="../assets/js/shareable-lifeline-widget-bundle.js"></script>
+-------------------------------->
+<script src="../assets/js/shareable-lifeline-widget-bundle.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/intro.js/minified/intro.min.js"></script>
+<script src="demo-assets/demo-js/demo-tour.js"></script>
 </body>
 </html>

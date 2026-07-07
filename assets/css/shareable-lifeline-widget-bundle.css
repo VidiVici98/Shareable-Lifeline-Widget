@@ -315,6 +315,70 @@ Lifeline Float Configuration
   border: 3px groove rgba(0, 0, 0, .1) !important;
 }
 
+/* Float Trail Bubbles */
+.lifeline-float-main .lifeline-float-trail {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+.lifeline-float-main .lifeline-float-trail-bubble {
+  position: fixed;
+  opacity: 0;
+  transform: translateY(10px) scale(0.85);
+  transform-origin: center;
+  filter: drop-shadow(1px 2px 2px rgba(0, 0, 0, 0.2));
+}
+
+.lifeline-float-main .lifeline-float-trail-bubble-1 {
+  width: 1.1rem;
+  right: calc(var(--lifeline-float-right-margin) + 3.8rem);
+  bottom: calc(var(--lifeline-float-bottom-margin) + 2rem);
+}
+
+.lifeline-float-main .lifeline-float-trail-bubble-2 {
+  width: 1.95rem;
+  right: calc(var(--lifeline-float-right-margin) + 4rem);
+  bottom: calc(var(--lifeline-float-bottom-margin) + 2.5rem);
+}
+
+.lifeline-float-main .lifeline-float-trail-bubble-3 {
+  width: 2.8rem;
+  right: calc(var(--lifeline-float-right-margin) + 5rem);
+  bottom: calc(var(--lifeline-float-bottom-margin) + 3rem);
+}
+
+.lifeline-float-main .lifeline-float-trail.is-visible .lifeline-float-trail-bubble {
+  animation: lifeline-float-trail-rise 1s ease-out forwards;
+}
+
+.lifeline-float-main .lifeline-float-trail.is-visible .lifeline-float-trail-bubble-1 {
+  animation-delay: 0.02s;
+}
+
+.lifeline-float-main .lifeline-float-trail.is-visible .lifeline-float-trail-bubble-2 {
+  animation-delay: 0.12s;
+}
+
+.lifeline-float-main .lifeline-float-trail.is-visible .lifeline-float-trail-bubble-3 {
+  animation-delay: 0.22s;
+}
+
+@keyframes lifeline-float-trail-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.8);
+  }
+  35% {
+    opacity: 0.95;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-12px) scale(1.1);
+  }
+}
+
 /* Float Bubble */
 .lifeline-float-main .lifeline-float-bubble {
   background: var(--lifeline-float-bubble-bg);
@@ -543,6 +607,18 @@ Lifeline Float Configuration
   .lifeline-float-main {
     bottom: calc(var(--lifeline-float-bottom-margin) / 4);
     right: calc(var(--lifeline-float-right-margin) / 4);
+  }
+  .lifeline-float-main .lifeline-float-trail-bubble-1 {
+    right: calc((var(--lifeline-float-right-margin) / 4) + 3rem);
+    bottom: calc((var(--lifeline-float-bottom-margin) / 4) + 1.5rem);
+  }
+  .lifeline-float-main .lifeline-float-trail-bubble-2 {
+    right: calc((var(--lifeline-float-right-margin) / 4) + 4.2rem);
+    bottom: calc((var(--lifeline-float-bottom-margin) / 4) + 2.7rem);
+  }
+  .lifeline-float-main .lifeline-float-trail-bubble-3 {
+    right: calc((var(--lifeline-float-right-margin) / 4) + 5.5rem);
+    bottom: calc((var(--lifeline-float-bottom-margin) / 4) + 4rem);
   }
   .lifeline-float-main .lifeline-float-bubble.show-intro {
     bottom: calc(var(--lifeline-float-bottom-margin) / 2);
