@@ -199,15 +199,32 @@ Customization Modal
 
         <div class="lifeline-control">
 
+          <label for="preset-select">
+            Preset Configuration
+          </label>
+
+          <select id="preset-select">
+
+            <option value="default">Default</option>
+            <option value="crisis-calm">Crisis Calm</option>
+            <option value="high-contrast">High Contrast</option>
+            <option value="compact-quick">Compact Quick Access</option>
+
+          </select>
+
+        </div>
+
+        <div class="lifeline-control">
+
           <label for="theme-select">
             Theme
           </label>
 
           <select id="theme-select">
 
-            <option>Light</option>
-            <option>Dark</option>
-            <option>System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+            <option value="system">System</option>
 
           </select>
 
@@ -221,10 +238,10 @@ Customization Modal
 
           <select id="style-select">
 
-            <option>Modern</option>
-            <option>Minimal</option>
-            <option>Rounded</option>
-            <option>Flat</option>
+            <option value="modern">Modern</option>
+            <option value="minimal">Minimal</option>
+            <option value="rounded">Rounded</option>
+            <option value="flat">Flat</option>
 
           </select>
 
@@ -255,7 +272,7 @@ Customization Modal
 
         <label class="lifeline-switch">
 
-          <input type="checkbox" checked>
+          <input id="toggle-show-header" type="checkbox" checked>
 
           <span>Show Header</span>
 
@@ -263,7 +280,7 @@ Customization Modal
 
         <label class="lifeline-switch">
 
-          <input type="checkbox" checked>
+          <input id="toggle-show-footer" type="checkbox" checked>
 
           <span>Show Footer</span>
 
@@ -271,7 +288,7 @@ Customization Modal
 
         <label class="lifeline-switch">
 
-          <input type="checkbox">
+          <input id="toggle-compact-mode" type="checkbox">
 
           <span>Compact Mode</span>
 
@@ -289,7 +306,7 @@ Customization Modal
 
         <label class="lifeline-switch">
 
-          <input type="checkbox" checked>
+          <input id="toggle-enable-animations" type="checkbox" checked>
 
           <span>Enable Animations</span>
 
@@ -297,7 +314,7 @@ Customization Modal
 
         <label class="lifeline-switch">
 
-          <input type="checkbox">
+          <input id="toggle-auto-expand" type="checkbox">
 
           <span>Auto Expand</span>
 
@@ -305,7 +322,7 @@ Customization Modal
 
         <label class="lifeline-switch">
 
-          <input type="checkbox" checked>
+          <input id="toggle-floating-action" type="checkbox" checked>
 
           <span>Floating Action Button</span>
 
@@ -321,11 +338,11 @@ Customization Modal
 
         <h3>Advanced</h3>
 
-        <button type="button">
+        <button id="reset-config-btn" type="button">
           Reset to Defaults
         </button>
 
-        <button type="button">
+        <button id="export-config-btn" type="button">
           Export Configuration
         </button>
 
@@ -335,11 +352,11 @@ Customization Modal
 
     <footer class="lifeline-modal-footer">
 
-      <button type="button">
+      <button id="cancel-config-btn" type="button">
         Cancel
       </button>
 
-      <button type="button" class="primary">
+      <button id="apply-config-btn" type="button" class="primary">
         Apply Changes
       </button>
 
@@ -354,5 +371,6 @@ Demo Page and Widget Scripts
 <script src="../assets/js/shareable-lifeline-widget-bundle.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/intro.js/minified/intro.min.js"></script>
 <script src="demo-assets/demo-js/demo-tour.js"></script>
+<script src="demo-assets/demo-js/demo-customization.js"></script>
 </body>
 </html>

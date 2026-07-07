@@ -277,6 +277,17 @@ function renderFloatWidget(container, config) {
         <button class="lifeline-float-panel-dismiss-all-btn" id="lifeline-float-panel-dismiss-all-btn" aria-label="Dismiss widgets"><svg aria-describedby="lifeline-float-panel-dismiss-all-btn-tooltip" class="lifeline-float-panel-dismiss-all-icon" fill="currentColor" viewBox="0 0 24 24"><g><path d="M12,2A10,10,0,1,0,22,12,10,10,0,0,0,12,2Zm0,16a1,1,0,1,1,1-1A1,1,0,0,1,12,18Zm1-5a1,1,0,0,1-2,0V7a1,1,0,0,1,2,0Z"></path></g></svg>
           <span class="lifeline-float-panel-dismiss-all-btn-tooltip" role="tooltip" id="lifeline-float-panel-dismiss-all-btn-tooltip">Dismiss All Widgets</span>
         </button>
+        <div class="lifeline-chat-shell" aria-label="Resource chat interface">
+          <div id="lifeline-chat-history" class="lifeline-chat-history" aria-live="polite"></div>
+          <div id="lifeline-chat-suggestions" class="lifeline-chat-suggestions" aria-label="Suggested commands"></div>
+          <div id="lifeline-chat-help" class="lifeline-chat-help" hidden></div>
+          <div id="lifeline-chat-interface" class="lifeline-chat-interface">
+            <button id="lifeline-chat-commands-btn" type="button" aria-expanded="false" aria-controls="lifeline-chat-help" title="Show commands">?</button>
+            <input type="text" id="lifeline-chat-input" aria-label="Type a command" placeholder="Type a command, or type help" list="lifeline-chat-command-list" autocomplete="off">
+            <datalist id="lifeline-chat-command-list"></datalist>
+            <button id="lifeline-chat-send-btn" type="button" aria-label="Send command">Go</button>
+          </div>
+        </div>
         ${stepsHTML}
       </div>
     </div>
@@ -409,6 +420,18 @@ function initFloatWidget(container, dismissAll, startStep) {
   const closePanelBtn = container.querySelector('#lifeline-float-panel-close-btn');
   const closeBubbleBtn = container.querySelector('#lifeline-float-bubble-dismiss-btn');
   const dismissAllBtn = container.querySelector('#lifeline-float-panel-dismiss-all-btn');
+  const chatHistory = container.querySelector('#lifeline-chat-history');
+  const chatSuggestions = container.querySelector('#lifeline-chat-suggestions');
+  const chatInput = container.querySelector('#lifeline-chat-input');
+  const chatSendBtn = container.querySelector('#lifeline-chat-send-btn');
+  const chatCommandsBtn = container.querySelector('#lifeline-chat-commands-btn');
+  const chatHelp = container.querySelector('#lifeline-chat-help');
+  const chatCommandList = container.querySelector('#lifeline-chat-command-list');
+  let lastAssistantMessage = '';
+  let assistantMessageQueue = Promise.resolve();
+  let assistantRunId = 0;
+
+  panel?.classList.add('chat-mode');
 
   const restartTrailAnimation = () => {
     if (!trail || !trail.children.length) {
@@ -428,7 +451,247 @@ function initFloatWidget(container, dismissAll, startStep) {
     const nextStep = container.querySelector(`.lifeline-float-step[data-step="${stepId}"]`);
     if (nextStep) {
       nextStep.classList.add('active');
+      const botMessage = nextStep.querySelector('.lifeline-float-message')?.textContent.trim();
+      if (botMessage && chatHistory && botMessage !== lastAssistantMessage) {
+        queueAssistantMessage(botMessage);
+        lastAssistantMessage = botMessage;
+      }
+      refreshSuggestions(chatInput?.value || '');
+      if (!chatHelp?.hasAttribute('hidden')) {
+        renderHelp();
+      }
     }
+  };
+
+  const appendChatMessage = (text, role) => {
+    if (!chatHistory || !text) {
+      return;
+    }
+
+    const messageElem = document.createElement('p');
+    messageElem.className = `lifeline-chat-message lifeline-chat-message-${role}`;
+    messageElem.textContent = text;
+    chatHistory.appendChild(messageElem);
+    chatHistory.scrollTop = chatHistory.scrollHeight;
+    return messageElem;
+  };
+
+  const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+  const queueAssistantMessage = (text) => {
+    assistantMessageQueue = assistantMessageQueue
+      .then(() => appendAssistantMessageWithTyping(text, assistantRunId))
+      .catch(() => {});
+  };
+
+  const appendAssistantMessageWithTyping = async (text, runId) => {
+    if (!chatHistory || !text || runId !== assistantRunId) {
+      return;
+    }
+
+    const thinkingElem = document.createElement('p');
+    thinkingElem.className = 'lifeline-chat-message lifeline-chat-message-assistant lifeline-chat-thinking';
+    thinkingElem.innerHTML = '<span class="lifeline-chat-thinking-dot"></span><span class="lifeline-chat-thinking-dot"></span><span class="lifeline-chat-thinking-dot"></span>';
+    chatHistory.appendChild(thinkingElem);
+    chatHistory.scrollTop = chatHistory.scrollHeight;
+
+    await wait(550);
+    if (runId !== assistantRunId) {
+      thinkingElem.remove();
+      return;
+    }
+
+    const messageElem = document.createElement('p');
+    messageElem.className = 'lifeline-chat-message lifeline-chat-message-assistant';
+    messageElem.textContent = '';
+    thinkingElem.replaceWith(messageElem);
+
+    const typeSpeed = 20;
+    for (let index = 0; index < text.length; index += 1) {
+      if (runId !== assistantRunId) {
+        messageElem.remove();
+        return;
+      }
+
+      messageElem.textContent += text.charAt(index);
+      chatHistory.scrollTop = chatHistory.scrollHeight;
+      await wait(typeSpeed);
+    }
+  };
+
+  const normalizeText = (text) => (text || '').toLowerCase().trim().replace(/\s+/g, ' ');
+  const escapeHTML = (text) => (text || '').replace(/[&<>"']/g, (char) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[char]));
+
+  const getActiveStep = () => panel.querySelector('.lifeline-float-step.active');
+
+  const getAvailableCommands = () => {
+    const activeStep = getActiveStep();
+    if (!activeStep) {
+      return [];
+    }
+
+    return Array.from(activeStep.querySelectorAll('.lifeline-float-link, .lifeline-float-back')).map((element) => ({
+      label: element.textContent.trim(),
+      next: element.getAttribute('data-next') || '',
+      href: element.getAttribute('href') || ''
+    }));
+  };
+
+  const renderHelp = () => {
+    if (!chatHelp) {
+      return;
+    }
+
+    const commands = getAvailableCommands();
+    const commandItems = commands.length
+      ? commands.map((command) => `<li>${escapeHTML(command.label)}</li>`).join('')
+      : '<li>No commands available in this step.</li>';
+
+    chatHelp.innerHTML = `
+      <p><strong>Available Commands</strong></p>
+      <ul>${commandItems}</ul>
+      <p><strong>Utility Commands</strong>: help, commands, ?, restart, clear</p>
+    `;
+  };
+
+  const setHelpVisible = (isVisible) => {
+    if (!chatHelp || !chatCommandsBtn) {
+      return;
+    }
+
+    if (isVisible) {
+      renderHelp();
+      chatHelp.removeAttribute('hidden');
+      chatCommandsBtn.setAttribute('aria-expanded', 'true');
+      return;
+    }
+
+    chatHelp.setAttribute('hidden', 'true');
+    chatCommandsBtn.setAttribute('aria-expanded', 'false');
+  };
+
+  const executeCommand = (command, typedValue) => {
+    const displayText = typedValue || command.label;
+    if (displayText) {
+      appendChatMessage(displayText, 'user');
+    }
+
+    if (command.next) {
+      showStep(command.next);
+      return;
+    }
+
+    if (!command.href) {
+      return;
+    }
+
+    const isExternal = command.href.startsWith('http');
+    if (isExternal) {
+      window.open(command.href, '_blank', 'noopener,noreferrer');
+      return;
+    }
+
+    window.location.href = command.href;
+  };
+
+  const refreshSuggestions = (query = '') => {
+    if (!chatSuggestions || !chatCommandList) {
+      return;
+    }
+
+    const commands = getAvailableCommands();
+    const normalizedQuery = normalizeText(query);
+    const filteredCommands = normalizedQuery
+      ? commands.filter((command) => normalizeText(command.label).includes(normalizedQuery))
+      : [];
+
+    if (!normalizedQuery || !filteredCommands.length) {
+      chatSuggestions.setAttribute('hidden', 'true');
+    } else {
+      chatSuggestions.removeAttribute('hidden');
+    }
+
+    chatSuggestions.innerHTML = '';
+    filteredCommands.forEach((command) => {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.className = 'lifeline-chat-suggestion';
+      chip.textContent = command.label;
+      chip.addEventListener('click', () => {
+        executeCommand(command, command.label);
+        if (chatInput) {
+          chatInput.value = '';
+        }
+        setHelpVisible(false);
+      });
+      chatSuggestions.appendChild(chip);
+    });
+
+    chatCommandList.innerHTML = commands
+      .map((command) => `<option value="${escapeHTML(command.label)}"></option>`)
+      .join('');
+  };
+
+  const runTypedCommand = () => {
+    const value = chatInput?.value?.trim() || '';
+    if (!value) {
+      refreshSuggestions('');
+      return;
+    }
+
+    const normalizedValue = normalizeText(value);
+    if (['help', 'commands', '?'].includes(normalizedValue)) {
+      setHelpVisible(true);
+      appendChatMessage(value, 'user');
+      queueAssistantMessage('Here are the commands available right now.');
+      chatInput.value = '';
+      refreshSuggestions('');
+      return;
+    }
+
+    if (normalizedValue === 'clear') {
+      if (chatHistory) {
+        chatHistory.innerHTML = '';
+      }
+      assistantRunId += 1;
+      assistantMessageQueue = Promise.resolve();
+      chatInput.value = '';
+      refreshSuggestions('');
+      return;
+    }
+
+    if (normalizedValue === 'restart' || normalizedValue === 'start' || normalizedValue === 'home') {
+      appendChatMessage(value, 'user');
+      showStep(startStep);
+      chatInput.value = '';
+      setHelpVisible(false);
+      return;
+    }
+
+    const commands = getAvailableCommands();
+    const exactMatch = commands.find((command) => normalizeText(command.label) === normalizedValue);
+    const partialMatch = commands.find((command) => normalizeText(command.label).includes(normalizedValue));
+    const bestMatch = exactMatch || partialMatch;
+
+    if (!bestMatch) {
+      appendChatMessage(value, 'user');
+      queueAssistantMessage('I could not match that command. Type help to see available options.');
+      setHelpVisible(true);
+      chatInput.value = '';
+      refreshSuggestions('');
+      return;
+    }
+
+    executeCommand(bestMatch, value);
+    chatInput.value = '';
+    setHelpVisible(false);
+    refreshSuggestions('');
   };
 
   closePanelBtn.addEventListener('click', () => {
@@ -482,8 +745,29 @@ function initFloatWidget(container, dismissAll, startStep) {
     }
   });
 
+  chatInput?.addEventListener('input', (event) => {
+    refreshSuggestions(event.target.value);
+  });
+
+  chatInput?.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter') {
+      return;
+    }
+
+    event.preventDefault();
+    runTypedCommand();
+  });
+
+  chatSendBtn?.addEventListener('click', runTypedCommand);
+
+  chatCommandsBtn?.addEventListener('click', () => {
+    const currentlyHidden = chatHelp?.hasAttribute('hidden');
+    setHelpVisible(currentlyHidden);
+  });
+
   runFloatBubbleAnimation(container);
   showStep(startStep);
+  refreshSuggestions('');
 }
 
 function runFloatBubbleAnimation(container) {

@@ -350,7 +350,7 @@ Lifeline Float Configuration
 }
 
 .lifeline-float-main .lifeline-float-trail.is-visible .lifeline-float-trail-bubble {
-  animation: lifeline-float-trail-rise 1s ease-out forwards;
+  animation: lifeline-float-trail-rise 1.7s ease-out forwards infinite;
 }
 
 .lifeline-float-main .lifeline-float-trail.is-visible .lifeline-float-trail-bubble-1 {
@@ -368,14 +368,18 @@ Lifeline Float Configuration
 @keyframes lifeline-float-trail-rise {
   0% {
     opacity: 0;
-    transform: translateY(10px) scale(0.8);
+    transform: translateY(10px) scale(0.8) rotate(0deg);
   }
   35% {
     opacity: 0.95;
   }
+  70% {
+    opacity: 0.5;
+    transform: translateY(-6px) scale(1.3) rotate(15deg);
+  }
   100% {
     opacity: 0;
-    transform: translateY(-12px) scale(1.1);
+    transform: translateY(-12px) scale(1.1) rotate(30deg);
   }
 }
 
@@ -462,6 +466,7 @@ Lifeline Float Configuration
   right: var(--lifeline-float-panel-margin);
   position: fixed;
   text-align: center;
+  height: 60vh;
 }
 
 .lifeline-float-main .lifeline-float-panel.active {
@@ -534,6 +539,152 @@ Lifeline Float Configuration
   border: none;
 }
 
+/* Float Chat Interface */
+.lifeline-float-main .lifeline-chat-shell {
+  margin-top: 20px;
+}
+
+.lifeline-float-main .lifeline-chat-history {
+  max-height: 140px;
+  overflow-y: auto;
+  padding: 6px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.5);
+  border: 1px solid rgba(20, 20, 20, 0.15);
+  margin-bottom: 8px;
+}
+
+.lifeline-float-main .lifeline-chat-message {
+  margin: 6px 0;
+  padding: 7px 9px;
+  border-radius: 8px;
+  line-height: 1.3;
+  font-size: 0.9rem;
+  text-align: left;
+}
+
+.lifeline-float-main .lifeline-chat-message-assistant {
+  background: transparent;
+  color: #1f2937;
+}
+
+.lifeline-float-main .lifeline-chat-message-user {
+  background: var(--lifeline-global-secondary);
+  color: var(--lifeline-float-button-text);
+}
+
+.lifeline-float-main .lifeline-chat-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 8px;
+}
+
+.lifeline-float-main .lifeline-chat-suggestions[hidden] {
+  display: none;
+}
+
+.lifeline-float-main .lifeline-chat-suggestion {
+  border: 1px solid rgba(20, 20, 20, 0.18);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.7);
+  color: var(--lifeline-global-secondary);
+  padding: 4px 10px;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.lifeline-float-main .lifeline-chat-suggestion:hover,
+.lifeline-float-main .lifeline-chat-suggestion:focus-visible {
+  background: var(--lifeline-global-secondary);
+  color: var(--lifeline-float-button-text);
+}
+
+.lifeline-float-main .lifeline-chat-thinking {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 1.75rem;
+}
+
+.lifeline-float-main .lifeline-chat-thinking-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #1f2937;
+  opacity: 0.25;
+  animation: lifeline-chat-thinking-dots 1s ease-in-out infinite;
+}
+
+.lifeline-float-main .lifeline-chat-thinking-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.lifeline-float-main .lifeline-chat-thinking-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes lifeline-chat-thinking-dots {
+  0%, 100% {
+    opacity: 0.2;
+    transform: translateY(0);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+.lifeline-float-main .lifeline-chat-help {
+  margin-bottom: 8px;
+  padding: 8px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(20, 20, 20, 0.18);
+  text-align: left;
+  font-size: 0.82rem;
+}
+
+.lifeline-float-main .lifeline-chat-help ul {
+  margin: 6px 0;
+  padding-left: 18px;
+}
+
+.lifeline-float-main .lifeline-chat-interface {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 6px;
+  bottom: 4px;
+  position: absolute;
+  left: 4px;
+  right: 4px;
+}
+
+.lifeline-float-main #lifeline-chat-input {
+  border: 1px solid rgba(20, 20, 20, 0.2);
+  border-radius: 8px;
+  padding: 8px 10px;
+  font-size: 0.9rem;
+  width: 100%;
+}
+
+.lifeline-float-main #lifeline-chat-commands-btn,
+.lifeline-float-main #lifeline-chat-send-btn {
+  border: 1px solid rgba(20, 20, 20, 0.35);
+  border-radius: 8px;
+  background: var(--lifeline-float-button-bg);
+  color: var(--lifeline-float-button-text);
+  font-weight: bold;
+  cursor: pointer;
+  min-width: 2.2rem;
+  padding: 0 10px;
+}
+
+.lifeline-float-main #lifeline-chat-commands-btn:hover,
+.lifeline-float-main #lifeline-chat-send-btn:hover {
+  background: var(--lifeline-global-secondary);
+}
+
 /* Float Panel Content */
 .lifeline-float-main .lifeline-float-step {
   display: none;
@@ -542,6 +693,11 @@ Lifeline Float Configuration
 .lifeline-float-main .lifeline-float-step.active {
   display: block;
   animation: lifeline-float-step-fadeIn var(--lifeline-float-transition);
+}
+
+.lifeline-float-main .lifeline-float-panel.chat-mode .lifeline-float-step,
+.lifeline-float-main .lifeline-float-panel.chat-mode .lifeline-float-step.active {
+  display: none;
 }
 
 @keyframes lifeline-float-step-fadeIn {
@@ -628,5 +784,8 @@ Lifeline Float Configuration
   .lifeline-float-main .lifeline-float-panel.active {
     bottom: calc(var(--lifeline-float-panel-margin) / 2);
     right: calc(var(--lifeline-float-panel-margin) / 2);
+  }
+  .lifeline-float-main .lifeline-chat-history {
+    max-height: 120px;
   }
 }

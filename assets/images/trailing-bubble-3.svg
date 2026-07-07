@@ -8,7 +8,7 @@
    version="1.1"
    id="svg5"
    inkscape:version="1.2.2 (b0a8486541, 2022-12-01)"
-   sodipodi:docname="trailing-buble-3.svg"
+   sodipodi:docname="trailing-bubble-3.svg"
    xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
    xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
    xmlns:xlink="http://www.w3.org/1999/xlink"
@@ -26,8 +26,8 @@
      inkscape:document-units="mm"
      showgrid="false"
      inkscape:zoom="0.56114724"
-     inkscape:cx="600.55539"
-     inkscape:cy="545.31143"
+     inkscape:cx="563.13206"
+     inkscape:cy="545.31142"
      inkscape:window-width="1366"
      inkscape:window-height="683"
      inkscape:window-x="0"
@@ -40,11 +40,11 @@
        inkscape:collect="always"
        id="linearGradient4487">
       <stop
-         style="stop-color:#f2f2f2;stop-opacity:0.89999998;"
+         style="stop-color:#ffffff;stop-opacity:1;"
          offset="0"
          id="stop4483" />
       <stop
-         style="stop-color:#cbd8e7;stop-opacity:0.94901961;"
+         style="stop-color:#f4f7fa;stop-opacity:1;"
          offset="1"
          id="stop4485" />
     </linearGradient>

@@ -12,7 +12,17 @@
     <button class="lifeline-float-panel-close-btn" id="lifeline-float-panel-close-btn" aria-label="Close Panel"><svg class="lifeline-float-panel-close-icon" fill="currentColor" viewBox="0 0 24 24"><g stroke-linecap="round" stroke-linejoin="round"></g><g><path d="M12,2A10,10,0,1,0,22,12,10,10,0,0,0,12,2Zm3.71,12.29a1,1,0,0,1,0,1.42,1,1,0,0,1-1.42,0L12,13.42,9.71,15.71a1,1,0,0,1-1.42,0,1,1,0,0,1,0-1.42L10.58,12,8.29,9.71A1,1,0,0,1,9.71,8.29L12,10.58l2.29-2.29a1,1,0,0,1,1.42,1.42L13.42,12Z"></path></g></svg></button>
     <button class="lifeline-float-panel-dismiss-all-btn" id="lifeline-float-panel-dismiss-all-btn"><svg aria-describedby="lifeline-float-panel-dismiss-all-btn-tooltip" class="lifeline-float-panel-dismiss-all-icon" fill="currentColor" viewBox="0 0 24 24"><g stroke-linecap="round" stroke-linejoin="round"></g><g><path d="M12,2A10,10,0,1,0,22,12,10,10,0,0,0,12,2Zm0,16a1,1,0,1,1,1-1A1,1,0,0,1,12,18Zm1-5a1,1,0,0,1-2,0V7a1,1,0,0,1,2,0Z"></path></g></svg>
     <span class="lifeline-float-panel-dismiss-all-btn-tooltip" role="tooltip" id="lifeline-float-panel-dismiss-all-btn-tooltip">Dismiss All Widgets</span></button>
-
+  <div class="lifeline-chat-shell" aria-label="Resource chat interface">
+    <div id="lifeline-chat-history" class="lifeline-chat-history" aria-live="polite"></div>
+    <div id="lifeline-chat-suggestions" class="lifeline-chat-suggestions" aria-label="Suggested commands"></div>
+    <div id="lifeline-chat-help" class="lifeline-chat-help" hidden></div>
+    <div id="lifeline-chat-interface" class="lifeline-chat-interface">
+      <input type="text" id="lifeline-chat-input" aria-label="Type a command" placeholder="Type a command, or type help" list="lifeline-chat-command-list" autocomplete="off">
+      <datalist id="lifeline-chat-command-list"></datalist>
+      <button id="lifeline-chat-commands-btn" type="button" aria-expanded="false" aria-controls="lifeline-chat-help" title="Show commands">?</button>
+      <button id="lifeline-chat-send-btn" type="button" aria-label="Send command">Go</button>
+    </div>
+  </div>
     <!--Initial Options-->
     <div class="lifeline-float-step active" data-step="start" role="region" aria-labelledby="lifeline-step-start-label">
       <p class="lifeline-float-message" id="lifeline-step-start-label">What's Going On? I'm Here To Find Help For Whatever You May Be Going Through.</p>
@@ -74,5 +84,4 @@
       <button class="lifeline-float-link" data-next="suicide">Mental Health</button>
       <button class="lifeline-float-back" data-next="start">Back to Start</button>
     </div>
-  </div>
 </div>

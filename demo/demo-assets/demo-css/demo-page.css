@@ -644,6 +644,20 @@ input[type="color"]{
     background:#3765f4;
 
 }
+
+body.lifeline-demo-no-motion [class^="lifeline-"],
+body.lifeline-demo-no-motion [class*=" lifeline-"] {
+  animation: none !important;
+  transition-duration: 0s !important;
+}
+
+body.lifeline-demo-compact .widget-demo-cards {
+  padding: 2.5rem 1.5rem;
+}
+
+body.lifeline-demo-compact .widget-demo-text-section .widget-demo-text-content {
+  margin: 3.5rem 6rem;
+}
 /* 
 ---------------------------------------------
 responsive
