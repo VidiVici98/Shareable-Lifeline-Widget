@@ -24,6 +24,13 @@ The **Shareable Lifeline Widget Collection** is a modular web toolkit designed t
 
 [*Return to Top*](#shareable-lifeline-widget-collection)
 
+
+## Background
+
+As someone who has experienced homelessness, addiction and mental crisis first-hand, a big goal  of mine is to make resources that change and save lives more accessible to those who need it. Whether that means making a widget to place accessible resources on public-facing sites, to advocating paper maps for local shelters, hospitals, soup kitchens and safe havens in public spaces, the only thing worse than being in an unsafe situation is not knowing how to find help.
+
+[*Return to Top*](#shareable-lifeline-widget-collection)
+
 <br><br>
 
 ## Modular Components

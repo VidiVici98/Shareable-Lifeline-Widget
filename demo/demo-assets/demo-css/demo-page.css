@@ -260,6 +260,12 @@ Page Heading
   margin-left: 25px;
 }
 
+.widget-demo-grid-2-column {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+}
+
 .widget-demo-cards {
   padding: 4rem 2rem;
   margin-top: 100px;
@@ -284,10 +290,60 @@ Page Heading
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.widget-demo-info-card:hover {
-  transform: translateY(-16px);
-  box-shadow: -5px 24px 16px rgba(3,5,0,.55);
-  border: 5px groove #daeaf2;
+.flip-card {
+  position: relative;
+  min-height: 260px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  perspective: 1000px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+
+.flip-card-inner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease;
+}
+
+.flip-card.is-flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-card-face {
+  position: absolute;
+  inset: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 2rem;
+  overflow: none;
+  border: 3px groove #c3d2d9;
+  border-radius: 8px;
+  background-color: #f3f5f6;
+  backface-visibility: hidden;
+}
+
+.flip-card-back {
+  transform: rotateY(180deg);
+  background-color: #e5eee9;
+  font-size: 0.9rem;
+  text-align: left;
+  font-weight: bold;
+}
+
+.flip-card-back li {
+  margin-bottom: 0.35rem;
+}
+
+.flip-card:focus-visible {
+  outline: 3px solid #264d36;
+  outline-offset: 4px;
 }
 
 .widget-demo-info-card h3 {
@@ -299,20 +355,21 @@ Page Heading
   text-shadow: 0 1px 1px #151515;
 }
 
-.widget-demo-info-card:hover h3 {
-  text-shadow: 0px 1px 1px #101214;
-}
-
 .widget-demo-info-card p {
   margin: 0;
   color: #636464;
   line-height: 1.5;
 }
 
-.widget-demo-info-card:hover p {
-  margin: 0;
-  line-height: 1.5;
-  text-shadow: 0 1px 0px #101214;
+.flip-card h3,
+.flip-card p,
+.flip-card:hover h3,
+.flip-card:hover p {
+  text-shadow: none;
+}
+
+.flip-card p {
+  color: #414a46;
 }
 
 .widget-demo-text-section .widget-demo-text-content {

@@ -165,11 +165,13 @@ document.addEventListener('DOMContentLoaded', async () => {
   if (floatContainer) {
     renderFloatWidget(floatContainer, {
       iconSrc: `${bundleBasePath}/assets/images/lifeline-float-icon.svg`,
+      /*
       trailBubbleSrcs: [
         `${bundleBasePath}/assets/images/trailing-bubble-1.svg`,
         `${bundleBasePath}/assets/images/trailing-bubble-2.svg`,
         `${bundleBasePath}/assets/images/trailing-bubble-3.svg`
       ],
+      */
       stepsData,
       resourceData
     });

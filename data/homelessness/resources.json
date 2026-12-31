@@ -6,17 +6,20 @@
       {
         "id": "soup-kitchens",
         "title": "Soup Kitchens & Meal Programs",
-        "type": "directory"
+        "type": "link",
+        "href": "https://www.211.org/"
       },
       {
         "id": "food-pantries",
         "title": "Food Pantries",
-        "type": "directory"
+        "type": "link",
+        "href": "https://www.feedingamerica.org/find-your-local-foodbank"
       },
       {
         "id": "community-meals",
         "title": "Community Meals",
-        "type": "directory"
+        "type": "link",
+        "href": "https://www.findhelp.org/"
       }
     ]
   },
@@ -27,22 +30,26 @@
       {
         "id": "emergency-shelters",
         "title": "Emergency Shelters",
-        "type": "directory"
+        "type": "link",
+        "href": "https://www.hud.gov/findshelter"
       },
       {
         "id": "day-shelters",
         "title": "Day Shelters & Drop-In Centers",
-        "type": "directory"
+        "type": "link",
+        "href": "https://www.211.org/"
       },
       {
         "id": "overnight-shelters",
         "title": "Night Shelters",
-        "type": "directory"
+        "type": "link",
+        "href": "https://www.hud.gov/findshelter"
       },
       {
         "id": "warming-centers",
         "title": "Weather Emergency Shelters",
-        "type": "directory"
+        "type": "link",
+        "href": "https://www.211.org/"
       }
     ]
   },
@@ -53,23 +60,26 @@
       {
         "id": "community-clinics",
         "title": "Community Health Clinics",
-        "type": "directory"
+        "type": "link",
+        "href": "https://findahealthcenter.hrsa.gov/"
       },
       {
         "id": "free-low-cost-medical",
         "title": "Free or Low-Cost Medical Care",
-        "type": "directory"
+        "type": "link",
+        "href": "https://www.findhelp.org/"
       },
       {
         "id": "mental-health-care",
         "title": "Mental Health Services",
-        "type": "category-link",
-        "category": "mental-health"
+        "type": "link",
+        "href": "https://findtreatment.gov/"
       },
       {
         "id": "mobile-clinics",
         "title": "Mobile Health Clinics",
-        "type": "directory"
+        "type": "link",
+        "href": "https://findahealthcenter.hrsa.gov/"
       }
     ]
   },
@@ -80,17 +90,20 @@
       {
         "id": "wifi-hubs",
         "title": "Free Wi-Fi Locations",
-        "type": "directory"
+        "type": "link",
+        "href": "https://www.211.org/"
       },
       {
         "id": "computer-access",
         "title": "Computer & Technology Access",
-        "type": "directory"
+        "type": "link",
+        "href": "https://www.211.org/"
       },
       {
         "id": "phone-access",
         "title": "Phone Charging & Communication Services",
-        "type": "directory"
+        "type": "link",
+        "href": "https://www.211.org/"
       }
     ]
   },
@@ -101,22 +114,26 @@
       {
         "id": "hygiene-services",
         "title": "Hygiene & Personal Care",
-        "type": "directory"
+        "type": "link",
+        "href": "https://www.findhelp.org/"
       },
       {
         "id": "laundry-services",
         "title": "Laundry Services",
-        "type": "directory"
+        "type": "link",
+        "href": "https://www.findhelp.org/"
       },
       {
         "id": "clothing-assistance",
         "title": "Clothing Assistance",
-        "type": "directory"
+        "type": "link",
+        "href": "https://www.hud.gov/findshelter"
       },
       {
         "id": "storage-services",
         "title": "Storage & Belongings Assistance",
-        "type": "directory"
+        "type": "link",
+        "href": "https://www.211.org/"
       }
     ]
   },
@@ -127,17 +144,20 @@
       {
         "id": "job-assistance",
         "title": "Job Search Assistance",
-        "type": "directory"
+        "type": "link",
+        "href": "https://www.findhelp.org/"
       },
       {
         "id": "resume-help",
         "title": "Resume & Career Support",
-        "type": "directory"
+        "type": "link",
+        "href": "https://www.211.org/"
       },
       {
         "id": "financial-assistance",
         "title": "Financial Assistance Programs",
-        "type": "directory"
+        "type": "link",
+        "href": "https://www.findhelp.org/"
       }
     ]
   },
@@ -148,12 +168,14 @@
       {
         "id": "public-transit-help",
         "title": "Public Transportation Assistance",
-        "type": "directory"
+        "type": "link",
+        "href": "https://www.211.org/"
       },
       {
         "id": "medical-transportation",
         "title": "Medical Transportation",
-        "type": "directory"
+        "type": "link",
+        "href": "https://www.findhelp.org/"
       }
     ]
   },
@@ -169,7 +191,8 @@
       {
         "id": "local-resource-search",
         "title": "Search Local Resources",
-        "type": "directory"
+        "type": "link",
+        "href": "https://www.findhelp.org/"
       }
     ]
   }

@@ -1,0 +1,50 @@
+{
+  "support": {
+    "title": "Domestic Violence & Sexual Assault Support",
+    "description": "Confidential national hotlines and directories for finding local survivor support.",
+    "resources": [
+      {
+        "id": "national-domestic-violence-hotline",
+        "title": "Call the National Domestic Violence Hotline (800-799-SAFE)",
+        "type": "link",
+        "href": "tel:+18007997233"
+      },
+      {
+        "id": "national-domestic-violence-text",
+        "title": "Text START to 88788",
+        "type": "link",
+        "href": "sms:88788?body=START"
+      },
+      {
+        "id": "national-domestic-violence-chat",
+        "title": "Chat with the National Domestic Violence Hotline",
+        "type": "link",
+        "href": "https://www.thehotline.org/"
+      },
+      {
+        "id": "local-domestic-violence-services",
+        "title": "Find Local Domestic Violence Services & Shelters",
+        "type": "link",
+        "href": "https://www.thehotline.org/get-help/directory-of-local-providers/"
+      },
+      {
+        "id": "rainn-hotline",
+        "title": "Call RAINN's National Sexual Assault Hotline (800-656-HOPE)",
+        "type": "link",
+        "href": "tel:+18006564673"
+      },
+      {
+        "id": "rainn-online-hotline",
+        "title": "Chat with RAINN's National Sexual Assault Hotline",
+        "type": "link",
+        "href": "https://rainn.org/hotline"
+      },
+      {
+        "id": "local-community-resources",
+        "title": "Find Other Local Support Through 211",
+        "type": "link",
+        "href": "https://www.211.org/"
+      }
+    ]
+  }
+}

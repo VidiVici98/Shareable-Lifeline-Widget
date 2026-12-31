@@ -11,7 +11,7 @@ Scoped Reset For Lifeline Widget
     padding: 0;
 
 /*Global Widget Settings*/
-  --lifeline-global-primary: rgb(0, 123, 255);
+  --lifeline-global-primary: hsl(211, 100%, 50%);
   --lifeline-global-secondary: rgb(51, 51, 51);
   --lifeline-global-accent: rgb(206, 206, 206);
   --lifeline-global-border-base: 1px;
@@ -316,6 +316,7 @@ Lifeline Float Configuration
 }
 
 /* Float Trail Bubbles */
+/*
 .lifeline-float-main .lifeline-float-trail {
   position: fixed;
   inset: 0;
@@ -323,7 +324,7 @@ Lifeline Float Configuration
   z-index: 9998;
 }
 
-.lifeline-float-main .lifeline-float-trail-bubble {
+ .lifeline-float-main .lifeline-float-trail-bubble {
   position: fixed;
   opacity: 0;
   transform: translateY(10px) scale(0.85);
@@ -382,6 +383,7 @@ Lifeline Float Configuration
     transform: translateY(-12px) scale(1.1) rotate(30deg);
   }
 }
+  */
 
 /* Float Bubble */
 .lifeline-float-main .lifeline-float-bubble {
@@ -457,7 +459,7 @@ Lifeline Float Configuration
   border: var(--lifeline-float-bubble-border);
   border-radius: 8px;
   box-shadow: var(--lifeline-float-shadow);
-  padding: 25px;
+  padding: 10px;
   opacity: 0;
   pointer-events: none;
   transition: opacity var(--lifeline-float-transition),
@@ -545,7 +547,7 @@ Lifeline Float Configuration
 }
 
 .lifeline-float-main .lifeline-chat-history {
-  max-height: 140px;
+  height: 340px;
   overflow-y: auto;
   padding: 6px;
   border-radius: 8px;
@@ -639,10 +641,11 @@ Lifeline Float Configuration
   margin-bottom: 8px;
   padding: 8px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.92);
   border: 1px solid rgba(20, 20, 20, 0.18);
   text-align: left;
   font-size: 0.82rem;
+  transform: translateX(-240px) translateY(-75px);  
 }
 
 .lifeline-float-main .lifeline-chat-help ul {

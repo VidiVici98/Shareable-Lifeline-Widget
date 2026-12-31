@@ -1,0 +1,87 @@
+{
+  "crisis": {
+    "title": "Immediate Mental Health Support",
+    "description": "Free, confidential crisis support is available by phone, text, and chat.",
+    "resources": [
+      {
+        "id": "988-call",
+        "title": "Call 988 Suicide & Crisis Lifeline",
+        "type": "link",
+        "href": "tel:988"
+      },
+      {
+        "id": "988-text",
+        "title": "Text 988 Suicide & Crisis Lifeline",
+        "type": "link",
+        "href": "sms:988"
+      },
+      {
+        "id": "988-chat",
+        "title": "Chat with 988 Suicide & Crisis Lifeline",
+        "type": "link",
+        "href": "https://988lifeline.org/chat/"
+      }
+
+    ]
+  },
+  "support": {
+    "title": "Mental Health Support",
+    "description": "Connect with national support organizations and find ongoing care.",
+    "resources": [
+      {
+        "id": "nami-helpline-call",
+        "title": "Call the NAMI HelpLine (800-950-6264)",
+        "type": "link",
+        "href": "tel:+18009506264"
+      },
+      {
+        "id": "nami-helpline-text",
+        "title": "Text NAMI to 62640",
+        "type": "link",
+        "href": "sms:62640?body=NAMI"
+      },
+      {
+        "id": "nami-helpline",
+        "title": "NAMI HelpLine: Hours, Information & Resources",
+        "type": "link",
+        "href": "https://www.nami.org/nami-helpline/"
+      },
+      {
+        "id": "samhsa-helpline",
+        "title": "Call SAMHSA's National Helpline (800-662-HELP)",
+        "type": "link",
+        "href": "tel:+18006624357"
+      },
+      {
+        "id": "samhsa-find-treatment",
+        "title": "Find Mental Health & Substance Use Treatment",
+        "type": "link",
+        "href": "https://findtreatment.gov/"
+      },
+      {
+        "id": "local-support",
+        "title": "Find Local Support Through 211",
+        "type": "link",
+        "href": "https://www.211.org/"
+      }
+    ]
+  },
+  "helping-someone": {
+    "title": "Guidance for Helping Someone",
+    "description": "Get guidance on supporting someone experiencing a mental health crisis.",
+    "resources": [
+      {
+        "id": "988-help-someone",
+        "title": "988: How to Help Someone Else",
+        "type": "link",
+        "href": "https://988lifeline.org/help-someone-else/"
+      },
+      {
+        "id": "nami-family-caregiver-helpline",
+        "title": "NAMI Family Caregiver HelpLine",
+        "type": "link",
+        "href": "https://www.nami.org/nami-helpline/family-caregiver-helpline/"
+      }
+    ]
+  }
+}

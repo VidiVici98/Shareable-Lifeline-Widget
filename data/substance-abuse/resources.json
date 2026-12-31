@@ -1,0 +1,69 @@
+{
+  "crisis": {
+    "title": "Immediate Substance Use Support",
+    "description": "Confidential national support is available for substance use concerns and emotional crises.",
+    "resources": [
+      {
+        "id": "samhsa-national-helpline-call",
+        "title": "Call SAMHSA's National Helpline (800-662-HELP)",
+        "type": "link",
+        "href": "tel:+18006624357"
+      },
+      {
+        "id": "samhsa-national-helpline",
+        "title": "SAMHSA National Helpline Information",
+        "type": "link",
+        "href": "https://www.samhsa.gov/find-help/national-helpline"
+      },
+      {
+        "id": "988-crisis-call",
+        "title": "Call 988 for Crisis Support",
+        "type": "link",
+        "href": "tel:988"
+      },
+      {
+        "id": "988-crisis-text",
+        "title": "Text 988 for Crisis Support",
+        "type": "link",
+        "href": "sms:988"
+      }
+
+    ]
+  },
+  "recovery": {
+    "title": "Treatment & Recovery",
+    "description": "Find treatment, local services, and peer support options.",
+    "resources": [
+      {
+        "id": "findtreatment",
+        "title": "Find Substance Use Treatment",
+        "type": "link",
+        "href": "https://findtreatment.gov/"
+      },
+      {
+        "id": "samhsa-helpline-call",
+        "title": "Call SAMHSA's National Helpline (800-662-HELP)",
+        "type": "link",
+        "href": "tel:+18006624357"
+      },
+      {
+        "id": "aa-meeting-finder",
+        "title": "Find an Alcoholics Anonymous Meeting",
+        "type": "link",
+        "href": "https://www.aa.org/find-aa"
+      },
+      {
+        "id": "na-meeting-search",
+        "title": "Find a Narcotics Anonymous Meeting",
+        "type": "link",
+        "href": "https://www.na.org/meetingsearch/"
+      },
+      {
+        "id": "local-recovery-support",
+        "title": "Find Local Recovery Support Through 211",
+        "type": "link",
+        "href": "https://www.211.org/"
+      }
+    ]
+  }
+}
